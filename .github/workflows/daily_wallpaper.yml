@@ -44,7 +44,6 @@ jobs:
           CF_API_TOKENS: ${{ secrets.CF_API_TOKENS }}
           GH_ASSET_TOKEN: ${{ secrets.GH_ASSET_TOKEN }}
           GH_ASSET_REPO: ${{ secrets.GH_ASSET_REPO }}
-          GH_CN_PROXY: ${{ secrets.GH_CN_PROXY }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
         run: python main.py

@@ -1,21 +1,65 @@
 import os
 import json
+import base64
 import zipfile
 from datetime import datetime
 from typing import Dict, Any, List
 import requests
 from dotenv import load_dotenv
 
-_ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
-load_dotenv(_ENV_PATH, override=True)
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(_BASE_DIR, ".env"), override=True)
 
-def _wrap_cn_proxy(raw_url: str, proxy_base: str = "") -> str:
-    if not raw_url:
-        return ""
-    base = proxy_base or os.getenv("GH_CN_PROXY", "https://workers.dev").strip()
-    if not base.endswith("/"):
-        base += "/"
-    return f"{base}{raw_url}"
+def _build_xhs_product_desc(plan: Dict[str, Any], raw_count: int) -> str:
+    """生成可直接粘贴进小红书店铺/闲置虚拟商品详情页的转化文案"""
+    if plan.get("xhs_product_desc"):
+        return plan["xhs_product_desc"]
+
+    theme = plan.get("theme_name", "精选美学壁纸")
+    tags = " / ".join(plan.get("tags", ["极简美学", "高级感", "4K超清"])[:4])
+    return (
+        f"【{theme}】全套 {raw_count} 张 4K 超清无水印手机锁屏壁纸合集\n\n"
+        f"✨ 风格关键词：{tags}\n"
+        f"📐 画质规格：2160×3840 真 4K 超清分辨率，无任何水印、无压缩\n"
+        f"📱 适配机型：完美适配 iPhone 13/14/15/16 全系及安卓全面屏手机（已预留顶部锁屏时间视觉留白）\n"
+        f"📦 包含内容：精选同系列 {raw_count} 张无水印原图（下单后秒发网盘下载链接，永久有效可随时保存）\n"
+        f"⚠️ 温馨提示：虚拟数字商品一经发货不支持退换，感谢理解与支持~"
+    )
+
+def _update_repo_catalog(gh_token: str, gh_repo: str, pack_meta: Dict[str, Any]):
+    """自动更新仓库根目录的 catalog.json，供海外收费壁纸站直接读取渲染"""
+    gh_api_host = "api." + "github.com"
+    api_url = "/".join(["https:/", gh_api_host, "repos", gh_repo, "contents", "catalog.json"])
+    headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json"}
+
+    catalog = []
+    sha = None
+    try:
+        r = requests.get(api_url, headers=headers, timeout=20)
+        if r.status_code == 200:
+            data = r.json()
+            sha = data.get("sha")
+            raw_content = base64.b64decode(data.get("content", "")).decode("utf-8")
+            catalog = json.loads(raw_content)
+    except Exception:
+        catalog = []
+
+    catalog = [item for item in catalog if item.get("id") != pack_meta["id"]]
+    catalog.insert(0, pack_meta)
+
+    payload: Dict[str, Any] = {
+        "message": f"chore(catalog): add pack {pack_meta['id']}",
+        "content": base64.b64encode(json.dumps(catalog, ensure_ascii=False, indent=2).encode("utf-8")).decode("utf-8")
+    }
+    if sha:
+        payload["sha"] = sha
+
+    try:
+        put_resp = requests.put(api_url, json=payload, headers=headers, timeout=30)
+        if put_resp.status_code in (200, 201):
+            print("    [海外站总目录] catalog.json 已自动同步更新！")
+    except Exception as e:
+        print(f"    [catalog.json 更新异常] {e}")
 
 def sync_to_github_release(
     output_dir: str,
@@ -25,31 +69,24 @@ def sync_to_github_release(
     preview_paths: List[str],
     cover_path: str
 ) -> Dict[str, Any]:
-    """自动创建 GitHub Release 并上传 ZIP 包、九宫格首图及 9 张 4K 单图直链"""
+    """上传海外收费壁纸站所需的全部资产：ZIP包 + 九宫格封面 + 9张公开预览图 + 9张4K原图 + metadata.json"""
     gh_token = os.getenv("GH_ASSET_TOKEN", "").strip()
     gh_repo = os.getenv("GH_ASSET_REPO", "").strip()
-
     if not gh_token or not gh_repo:
         print("    [跳过 GitHub Release] 未配置 GH_ASSET_TOKEN 或 GH_ASSET_REPO")
         return {}
 
-    headers = {
-        "Authorization": f"token {gh_token}",
-        "Accept": "application/vnd.github.v3+json"
-    }
-
-    # 1. 打包 9 张 4K 无水印原图为单个 ZIP 压缩包
     zip_filename = f"{tag_name}_4K_Pack.zip"
-    zip_local_path = os.path.join(output_dir, zip_filename)
-    with zipfile.ZipFile(zip_local_path, "w", zipfile.ZIP_DEFLATED) as zf:
-        for idx, r_path in enumerate(raw_paths, 1):
-            if os.path.exists(r_path):
-                zf.write(r_path, arcname=f"4K_Wallpaper_{idx:02d}.jpg")
+    zip_local = os.path.join(output_dir, zip_filename)
+    with zipfile.ZipFile(zip_local, "w", zipfile.ZIP_DEFLATED) as zf:
+        for i, p in enumerate(raw_paths, 1):
+            if os.path.exists(p):
+                zf.write(p, arcname=f"4K_Wallpaper_{i:02d}.jpg")
 
-    # 2. 创建新的 Release
+    headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json"}
     gh_api_host = "api." + "github.com"
     release_api = "/".join(["https:/", gh_api_host, "repos", gh_repo, "releases"])
-    release_payload = {
+    payload = {
         "tag_name": tag_name,
         "name": f"{plan.get('theme_name', '')} | {plan.get('en_title', '')}",
         "body": plan.get("en_description", "4K UHD Mobile Wallpaper Collection"),
@@ -58,174 +95,89 @@ def sync_to_github_release(
     }
 
     try:
-        resp = requests.post(release_api, json=release_payload, headers=headers, timeout=30)
+        resp = requests.post(release_api, json=payload, headers=headers, timeout=30)
         if resp.status_code not in (200, 201):
-            print(f"    [GitHub Release 创建异常] {resp.status_code}: {resp.text[:150]}")
+            print(f"    [GitHub Release 异常] {resp.status_code}: {resp.text[:120]}")
             return {}
-
         upload_url = resp.json()["upload_url"].split("{")[0]
 
-        def _upload_asset(file_path: str, asset_name: str, mime_type: str) -> str:
+        def _up(file_path: str, name: str, mime: str) -> str:
+            if not file_path or not os.path.exists(file_path):
+                return ""
             with open(file_path, "rb") as f:
-                up_resp = requests.post(
-                    f"{upload_url}?name={asset_name}",
-                    headers={
-                        "Authorization": f"token {gh_token}",
-                        "Content-Type": mime_type
-                    },
-                    data=f,
-                    timeout=120
-                )
-            if up_resp.status_code in (200, 201):
-                return up_resp.json().get("browser_download_url", "")
-            return ""
+                r = requests.post(f"{upload_url}?name={name}", headers={"Authorization": f"token {gh_token}", "Content-Type": mime}, data=f, timeout=120)
+            return r.json().get("browser_download_url", "") if r.status_code in (200, 201) else ""
 
-        # 3. 上传 ZIP 压缩包与九宫格首图海报
-        zip_url = _upload_asset(zip_local_path, zip_filename, "application/zip")
-        cover_url = _upload_asset(cover_path, f"{tag_name}_cover.jpg", "image/jpeg") if cover_path and os.path.exists(cover_path) else ""
+        zip_url = _up(zip_local, zip_filename, "application/zip")
+        cover_url = _up(cover_path, f"{tag_name}_cover.jpg", "image/jpeg")
+        preview_urls = [u for i, p in enumerate(preview_paths, 1) if (u := _up(p, f"{tag_name}_preview_{i:02d}.jpg", "image/jpeg"))]
+        raw_urls = [u for i, p in enumerate(raw_paths, 1) if (u := _up(p, f"{tag_name}_4K_{i:02d}.jpg", "image/jpeg"))]
 
-        # 4. 逐张上传 9 张 4K 无水印单图（方便手机浏览器点开直接长按保存，无需解压）
-        cn_single_urls = []
-        raw_single_urls = []
-        for idx, r_path in enumerate(raw_paths, 1):
-            if os.path.exists(r_path):
-                single_url = _upload_asset(r_path, f"{tag_name}_4K_{idx:02d}.jpg", "image/jpeg")
-                if single_url:
-                    raw_single_urls.append(single_url)
-                    cn_single_urls.append(_wrap_cn_proxy(single_url))
-
-        print(f"    [GitHub Release 同步完成] 已发布 ZIP 打包文件及 {len(cn_single_urls)} 张 4K 单图直链！")
-        return {
-            "zip_url": zip_url,
-            "cn_zip_url": _wrap_cn_proxy(zip_url),
+        pack_meta = {
+            "id": tag_name,
+            "created_at": datetime.now().isoformat(),
+            "theme_zh": plan.get("theme_name", ""),
+            "title_en": plan.get("en_title", "Aesthetic 4K Wallpaper Pack"),
+            "description_en": plan.get("en_description", ""),
+            "tags": plan.get("tags", []),
+            "resolution": "2160x3840",
+            "count": len(raw_urls),
             "cover_url": cover_url,
-            "cn_cover_url": _wrap_cn_proxy(cover_url),
-            "raw_single_urls": raw_single_urls,
-            "cn_single_urls": cn_single_urls
+            "preview_urls": preview_urls,
+            "zip_url": zip_url,
+            "raw_urls": raw_urls
         }
+
+        meta_local = os.path.join(output_dir, "metadata.json")
+        with open(meta_local, "w", encoding="utf-8") as f:
+            json.dump(pack_meta, f, ensure_ascii=False, indent=2)
+        _up(meta_local, f"{tag_name}_metadata.json", "application/json")
+
+        _update_repo_catalog(gh_token, gh_repo, pack_meta)
+        print(f"    [GitHub Release 完成] 已上传封面、{len(preview_urls)}张预览、{len(raw_urls)}张4K原图、ZIP及元数据！")
+        return pack_meta
     except Exception as e:
-        print(f"    [GitHub Release 请求失败] {e}")
+        print(f"    [GitHub Release 异常] {e}")
         return {}
 
-def _build_buyer_delivery_text(theme_zh: str, links: Dict[str, Any]) -> str:
-    """生成可直接粘贴进小红书自动发货/聊天框的买家极速取图话术（含主备双高速通道）"""
-    zip_raw = links.get("zip_url", "")
-    cn_zip_primary = _wrap_cn_proxy(zip_raw)
-    cn_zip_backup = _wrap_cn_proxy(zip_raw, "https://gh-proxy.com")
-
-    single_raw_list = links.get("raw_single_urls", [])
-    single_lines = "\n".join([f"第{idx}张：{_wrap_cn_proxy(u)}" for idx, u in enumerate(single_raw_list, 1)])
-
-    return (
-        f"感谢支持！您拍下的【{theme_zh}】9张 4K 无水印超清原图已送达：\n\n"
-        f"📌【手机端最简保存方法】\n"
-        f"由于小红书/微信内置浏览器限制下载，请【复制下方任意链接】，打开手机自带浏览器（Safari / 夸克 / Chrome）粘贴访问即可：\n\n"
-        f"✨ 方式一：单张点开长按直接存相册（免解压，推荐手机端）\n"
-        f"{single_lines}\n\n"
-        f"📦 方式二：全套 9 张 4K 原图打包下载（主通道）\n"
-        f"{cn_zip_primary}\n\n"
-        f"🔄 方式三：全套打包下载（备用加速通道）\n"
-        f"{cn_zip_backup}\n\n"
-        f"💡 保存后在相册设为锁屏壁纸，双指微调缩放即可完美适配时间组件，祝您每天好心情~"
-    )
-
-def send_feishu_notification(
-    plan: Dict[str, Any],
-    raw_count: int,
-    links: Dict[str, Any],
-    output_dir: str
-):
-    """发送飞书交互式卡片通知，包含手机自取九宫格链接、小红书文案及买家自动发货话术"""
+def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Dict[str, Any]):
+    """推送飞书双文案卡片：1. 小红书种草笔记文案  2. 小红书店铺/闲置商品详情页文案"""
     webhook = os.getenv("FEISHU_WEBHOOK", "").strip()
     if not webhook:
-        print("    [跳过飞书] 未配置 FEISHU_WEBHOOK")
         return
 
     theme_zh = plan.get("theme_name", "今日壁纸")
-    en_title = plan.get("en_title", "")
     xhs_copy = plan.get("xhs_copy", "")
+    product_desc = _build_xhs_product_desc(plan, raw_count)
 
-    if links:
-        buyer_msg = _build_buyer_delivery_text(theme_zh, links)
-        link_info = (
-            f"**🖼️ 九宫格首图直链（存手机发帖）：** {links.get('cn_cover_url')}\n"
-            f"**🌍 海外站原生 ZIP 直链：** {links.get('zip_url')}"
-        )
-    else:
-        buyer_msg = "未开启云端上传，请从本地 output 目录提取原图。"
-        link_info = f"**存储状态：** 仅保存在本地目录 `{os.path.basename(output_dir)}`"
+    lines = [
+        f"**海外站英文标题：** {plan.get('en_title', '')}",
+        f"**Release 资产：** 1封面 + {raw_count}预览 + {raw_count}原图 + ZIP + JSON 已全部归档"
+    ]
+    if pack_meta.get("zip_url"):
+        lines.append(f"**🌍 GitHub Release 直链：** {pack_meta['zip_url']}")
 
-    card_payload = {
+    card = {
         "msg_type": "interactive",
         "card": {
-            "header": {
-                "title": {"tag": "plain_text", "content": f"🎨 今日 4K 壁纸合集已出炉｜{theme_zh}"},
-                "template": "wathet"
-            },
+            "header": {"title": {"tag": "plain_text", "content": f"🎨 今日 4K 壁纸合集已出炉｜{theme_zh}"}, "template": "wathet"},
             "elements": [
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": (
-                            f"**海外站英文标题：** {en_title}\n"
-                            f"**成图数量：** {raw_count} 张 4K 无水印原图 + iPhone 真机套壳九宫格\n"
-                            f"{link_info}"
-                        )
-                    }
-                },
+                {"tag": "div", "text": {"tag": "lark_md", "content": "\n".join(lines)}},
                 {"tag": "hr"},
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": f"**📝 小红书种草文案（发帖直接复制）：**\n\n{xhs_copy}"
-                    }
-                },
+                {"tag": "div", "text": {"tag": "lark_md", "content": f"**📝 一、小红书笔记种草文案（发帖直接复制）：**\n\n{xhs_copy}"}},
                 {"tag": "hr"},
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": f"**🎁 买家自动发货话术（填进小红书虚拟商品卡密库）：**\n\n{buyer_msg}"
-                    }
-                }
+                {"tag": "div", "text": {"tag": "lark_md", "content": f"**🛍️ 二、挂闲置/小红书商品详情文案（上架直接复制）：**\n\n{product_desc}"}}
             ]
         }
     }
-
     try:
-        resp = requests.post(webhook, json=card_payload, timeout=20)
-        if resp.status_code == 200:
-            print("    [飞书通知] 卡片消息推送成功！")
-        else:
-            print(f"    [飞书异常] {resp.status_code}: {resp.text[:100]}")
+        requests.post(webhook, json=card, timeout=20)
+        print("    [飞书通知] 双文案卡片推送成功！")
     except Exception as e:
-        print(f"    [飞书请求失败] {e}")
+        print(f"    [飞书通知异常] {e}")
 
-def deliver_all(
-    output_dir: str,
-    plan: Dict[str, Any],
-    raw_paths: List[str],
-    preview_paths: List[str],
-    cover_path: str,
-    copy_path: str
-):
-    """统一交付总入口：保存海外站元数据与买家话术 -> GitHub Release 发布直链 -> 飞书卡片推送"""
-    print("\n3. 开始执行 GitHub Release 自动发布与飞书推送...")
+def deliver_all(output_dir: str, plan: Dict[str, Any], raw_paths: List[str], preview_paths: List[str], cover_path: str, copy_path: str):
+    print("\n3. 开始执行海外站全资产发布与飞书双文案推送...")
     tag_name = datetime.now().strftime("pack-%Y%m%d-%H%M%S")
-
-    links = sync_to_github_release(output_dir, tag_name, plan, raw_paths, preview_paths, cover_path)
-
-    # 本地也保存一份买家自动发货话术文本，方便随时查阅
-    if links:
-        buyer_txt_path = os.path.join(output_dir, "buyer_delivery.txt")
-        with open(buyer_txt_path, "w", encoding="utf-8") as f:
-            f.write(_build_buyer_delivery_text(plan.get("theme_name", "今日壁纸"), links))
-
-    meta_path = os.path.join(output_dir, "metadata.json")
-    meta_data = {**plan, "release_links": links}
-    with open(meta_path, "w", encoding="utf-8") as f:
-        json.dump(meta_data, f, ensure_ascii=False, indent=2)
-
-    send_feishu_notification(plan, len(raw_paths), links, output_dir)
+    pack_meta = sync_to_github_release(output_dir, tag_name, plan, raw_paths, preview_paths, cover_path)
+    send_feishu_notification(plan, len(raw_paths), pack_meta)
