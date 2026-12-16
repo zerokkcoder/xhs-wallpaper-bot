@@ -1,58 +1,58 @@
 import os
+import re
 from datetime import datetime
-from dotenv import load_dotenv
 from trend_engine import discover_and_generate_plan
 from image_studio import generate_single_wallpaper, render_lockscreen_preview, render_cover_grid
+from delivery_engine import deliver_all
 
-load_dotenv()
-
+def _safe_filename(name: str) -> str:
+    return re.sub(r'[\\/:*?"<>|\s]+', "_", name).strip("_") or "wallpaper"
 
 def main():
-    watermark = os.getenv("WATERMARK_TEXT", "@壁纸灵感社")
-    today_tag = datetime.now().strftime("%Y%m%d_%H%M")
-
     print("1. 正在分析审美趋势并发掘今日爆款主题...")
     plan = discover_and_generate_plan()
     theme_name = plan["theme_name"]
     prompts = plan["prompts"]
     xhs_copy = plan["xhs_copy"]
-
     print(f"   今日锁定主题：【{theme_name}】")
 
-    # 创建输出目录
-    base_dir = os.path.join("output", f"{today_tag}_{theme_name}")
-    raw_dir = os.path.join(base_dir, "raw")          # 无水印原图（传网盘交付买家）
-    preview_dir = os.path.join(base_dir, "preview")  # 样机预览图（发小红书笔记）
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M")
+    folder_name = f"{timestamp}_{_safe_filename(theme_name)}"
+    output_dir = os.path.join("output", folder_name)
+    raw_dir = os.path.join(output_dir, "raw")
+    preview_dir = os.path.join(output_dir, "preview")
     os.makedirs(raw_dir, exist_ok=True)
     os.makedirs(preview_dir, exist_ok=True)
 
-    # 保存小红书文案
-    copy_path = os.path.join(base_dir, "xiaohongshu_post.txt")
+    copy_path = os.path.join(output_dir, "xhs_copy.txt")
     with open(copy_path, "w", encoding="utf-8") as f:
         f.write(xhs_copy)
 
-    # 批量生成 9 张壁纸及锁屏预览
-    print("2. 开始批量生成 9 张竖屏高清壁纸与锁屏样机图...")
-    preview_files = []
-    for i, prompt in enumerate(prompts):
-        idx_str = f"{i+1:02d}"
-        raw_path = os.path.join(raw_dir, f"wallpaper_{idx_str}.jpg")
-        preview_path = os.path.join(preview_dir, f"preview_{idx_str}.jpg")
+    watermark = os.getenv("WATERMARK_TEXT", "@每日壁纸美学").strip()
+    raw_paths = []
+    preview_paths = []
 
-        print(f"   正在生成第 {i+1}/9 张...")
+    print("2. 开始批量生成 9 张竖屏高清壁纸与锁屏样机图...")
+    for idx, prompt in enumerate(prompts, 1):
+        print(f"   正在生成第 {idx}/{len(prompts)} 张...")
+        raw_path = os.path.join(raw_dir, f"wallpaper_{idx:02d}.jpg")
+        preview_path = os.path.join(preview_dir, f"preview_{idx:02d}.jpg")
+
         if generate_single_wallpaper(prompt, raw_path):
             render_lockscreen_preview(raw_path, preview_path, watermark)
-            preview_files.append(preview_path)
+            raw_paths.append(raw_path)
+            preview_paths.append(preview_path)
         else:
-            print(f"   [警告] 第 {i+1} 张生成失败，已跳过。")
+            print(f"   [警告] 第 {idx} 张生成失败，已跳过。")
 
-    # 合成九宫格首图海报
-    if len(preview_files) >= 6:
+    if len(raw_paths) == 9:
         cover_path = os.path.join(preview_dir, "00_cover_grid.jpg")
-        render_cover_grid(preview_files, cover_path, theme_name)
+        render_cover_grid(preview_paths, cover_path, theme_name)
         print(f"3. 小红书九宫格首图海报合成完毕: {cover_path}")
-
-    print(f"\n全部完成！输出目录：{base_dir}")
+        print(f"\n本地生成完成！输出目录：{output_dir}")
+        deliver_all(output_dir, plan, raw_paths, preview_paths, cover_path, copy_path)
+    else:
+        print(f"\n[防残次熔断] 本次仅生成 {len(raw_paths)}/9 张（账号每日额度已耗尽），已自动跳过发布与飞书通知。")
 
 
 if __name__ == "__main__":

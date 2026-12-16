@@ -1,0 +1,59 @@
+name: Daily 4K Wallpaper Auto Pipeline
+
+on:
+  schedule:
+    # 每天北京时间 08:30、10:00、11:30、13:00、15:00、17:00、19:00、21:00、22:30 自动触发（共9次，刚好用满2个账号每日免费额度）
+    - cron: '30 0 * * *'
+    - cron: '0 2 * * *'
+    - cron: '30 3 * * *'
+    - cron: '0 5 * * *'
+    - cron: '0 7 * * *'
+    - cron: '0 9 * * *'
+    - cron: '0 11 * * *'
+    - cron: '0 13 * * *'
+    - cron: '30 14 * * *'
+  workflow_dispatch: # 支持随时在 GitHub 网页端手动点击运行
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-deliver:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. 拉取最新代码与去重历史
+        uses: actions/checkout@v4
+
+      - name: 2. 安装中文字体（确保锁屏日期与九宫格标题正常渲染）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+
+      - name: 3. 配置 Python 3.11 与依赖
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+
+      - name: 4. 运行单套壁纸生成、真机套壳与自动交付
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          CF_ACCOUNT_IDS: ${{ secrets.CF_ACCOUNT_IDS }}
+          CF_API_TOKENS: ${{ secrets.CF_API_TOKENS }}
+          GH_ASSET_TOKEN: ${{ secrets.GH_ASSET_TOKEN }}
+          GH_ASSET_REPO: ${{ secrets.GH_ASSET_REPO }}
+          GH_CN_PROXY: ${{ secrets.GH_CN_PROXY }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
+        run: python main.py
+
+      - name: 5. 自动提交更新后的 history.json 去重记录
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git pull --rebase origin main || true
+          git add history.json
+          git diff --staged --quiet || git commit -m "chore: update generated wallpaper history"
+          git push
