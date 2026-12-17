@@ -39,6 +39,12 @@ def _save_history(history: List[str]):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history[-300:], f, ensure_ascii=False, indent=2)
 
+def record_generated_theme(theme_name: str, en_title: str):
+    """仅在壁纸真正生成成功后记录主题，避免失败任务占用历史名额。"""
+    history = _load_history()
+    history.append(f"{theme_name} ({en_title})")
+    _save_history(history)
+
 def _normalize_copy(raw_copy: Any) -> str:
     if isinstance(raw_copy, str):
         return raw_copy.strip()
@@ -110,9 +116,6 @@ def discover_and_generate_plan() -> Dict[str, Any]:
 
     if not isinstance(prompts, list) or len(prompts) < 9:
         raise ValueError(f"提示词数量不足 9 条: {len(prompts)}")
-
-    history.append(f"{theme_name} ({en_title})")
-    _save_history(history)
 
     return {
         "theme_name": theme_name,

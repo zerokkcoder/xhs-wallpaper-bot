@@ -1,7 +1,7 @@
 import os
 import re
 from datetime import datetime
-from trend_engine import discover_and_generate_plan
+from trend_engine import discover_and_generate_plan, record_generated_theme
 from image_studio import generate_single_wallpaper, render_lockscreen_preview, render_cover_grid
 from delivery_engine import deliver_all
 
@@ -12,6 +12,7 @@ def main():
     print("1. 正在分析审美趋势并发掘今日爆款主题...")
     plan = discover_and_generate_plan()
     theme_name = plan["theme_name"]
+    en_title = plan["en_title"]
     prompts = plan["prompts"]
     xhs_copy = plan["xhs_copy"]
     print(f"   今日锁定主题：【{theme_name}】")
@@ -46,6 +47,7 @@ def main():
             print(f"   [警告] 第 {idx} 张生成失败，已跳过。")
 
     if len(raw_paths) == 9:
+        record_generated_theme(theme_name, en_title)
         cover_path = os.path.join(preview_dir, "00_cover_grid.jpg")
         render_cover_grid(preview_paths, cover_path, theme_name)
         print(f"3. 小红书九宫格首图海报合成完毕: {cover_path}")
