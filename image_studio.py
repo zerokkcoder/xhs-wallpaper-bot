@@ -266,15 +266,19 @@ def render_lockscreen_preview(raw_path: str, preview_path: str, watermark: str):
     canvas.convert("RGB").save(preview_path, "JPEG", quality=94)
 
 
-def render_cover_grid(preview_paths: List[str], output_cover_path: str, theme_name: str):
+def render_cover_grid(preview_paths: List[str], output_cover_path: str, theme_name: str, en_title: str = ""):
     if not preview_paths:
         return
     cw, ch = 1500, 2000
     canvas = Image.new("RGB", (cw, ch), (242, 240, 235))
     d = ImageDraw.Draw(canvas)
     tf, sf = get_font(68), get_font(34)
-    t_txt = f"今日壁纸｜{theme_name}"
-    s_txt = "9张4K无水印原图合集 · iPhone锁屏已适配"
+    if en_title:
+        t_txt = en_title
+        s_txt = "9 x 4K UHD Wallpapers | iPhone Lock Screen Ready"
+    else:
+        t_txt = f"今日壁纸｜{theme_name}"
+        s_txt = "9张4K无水印原图合集 · iPhone锁屏已适配"
     d.text(((cw - _text_w(d, t_txt, tf)) / 2, 58), t_txt, font=tf, fill=(32, 30, 28))
     d.text(((cw - _text_w(d, s_txt, sf)) / 2, 146), s_txt, font=sf, fill=(115, 110, 104))
 

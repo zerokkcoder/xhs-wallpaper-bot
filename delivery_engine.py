@@ -67,9 +67,10 @@ def sync_to_github_release(
     plan: Dict[str, Any],
     raw_paths: List[str],
     preview_paths: List[str],
-    cover_path: str
+    cover_path: str,
+    cover_en_path: str = ""
 ) -> Dict[str, Any]:
-    """上传海外收费壁纸站所需的全部资产：ZIP包 + 九宫格封面 + 9张公开预览图 + 9张4K原图 + metadata.json"""
+    """上传海外收费壁纸站所需的全部资产：ZIP包 + 中英文九宫格封面 + 9张公开预览图 + 9张4K原图 + metadata.json"""
     gh_token = os.getenv("GH_ASSET_TOKEN", "").strip()
     gh_repo = os.getenv("GH_ASSET_REPO", "").strip()
     if not gh_token or not gh_repo:
@@ -88,6 +89,8 @@ def sync_to_github_release(
     with zipfile.ZipFile(preview_zip_local, "w", zipfile.ZIP_DEFLATED) as zf:
         if cover_path and os.path.exists(cover_path):
             zf.write(cover_path, arcname="00_Cover_Grid.jpg")
+        if cover_en_path and os.path.exists(cover_en_path):
+            zf.write(cover_en_path, arcname="00_Cover_Grid_EN.jpg")
         for i, p in enumerate(preview_paths, 1):
             if os.path.exists(p):
                 zf.write(p, arcname=f"Preview_{i:02d}.jpg")
@@ -120,6 +123,7 @@ def sync_to_github_release(
         zip_url = _up(zip_local, zip_filename, "application/zip")
         preview_zip_url = _up(preview_zip_local, preview_zip_filename, "application/zip")
         cover_url = _up(cover_path, f"{tag_name}_cover.jpg", "image/jpeg")
+        cover_en_url = _up(cover_en_path, f"{tag_name}_cover_en.jpg", "image/jpeg")
         preview_urls = [u for i, p in enumerate(preview_paths, 1) if (u := _up(p, f"{tag_name}_preview_{i:02d}.jpg", "image/jpeg"))]
         raw_urls = [u for i, p in enumerate(raw_paths, 1) if (u := _up(p, f"{tag_name}_4K_{i:02d}.jpg", "image/jpeg"))]
 
@@ -133,6 +137,7 @@ def sync_to_github_release(
             "resolution": "2160x3840",
             "count": len(raw_urls),
             "cover_url": cover_url,
+            "cover_en_url": cover_en_url,
             "preview_urls": preview_urls,
             "zip_url": zip_url,
             "preview_zip_url": preview_zip_url,
@@ -145,7 +150,7 @@ def sync_to_github_release(
         _up(meta_local, f"{tag_name}_metadata.json", "application/json")
 
         _update_repo_catalog(gh_token, gh_repo, pack_meta)
-        print(f"    [GitHub Release 完成] 已上传封面、{len(preview_urls)}张预览、{len(raw_urls)}张4K原图、原图ZIP、预览ZIP及元数据！")
+        print(f"    [GitHub Release 完成] 已上传中英文封面、{len(preview_urls)}张预览、{len(raw_urls)}张4K原图、原图ZIP、预览ZIP及元数据！")
         return pack_meta
     except Exception as e:
         print(f"    [GitHub Release 异常] {e}")
@@ -163,7 +168,7 @@ def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Di
 
     lines = [
         f"**海外站英文标题：** {plan.get('en_title', '')}",
-        f"**Release 资产：** 1封面 + {raw_count}预览 + {raw_count}原图 + 2个ZIP + JSON 已全部归档"
+        f"**Release 资产：** 2封面 + {raw_count}预览 + {raw_count}原图 + 2个ZIP + JSON 已全部归档"
     ]
     if pack_meta.get("zip_url"):
         lines.append(f"**🌍 4K 原图 ZIP：** {pack_meta['zip_url']}")
@@ -189,8 +194,8 @@ def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Di
     except Exception as e:
         print(f"    [飞书通知异常] {e}")
 
-def deliver_all(output_dir: str, plan: Dict[str, Any], raw_paths: List[str], preview_paths: List[str], cover_path: str, copy_path: str):
+def deliver_all(output_dir: str, plan: Dict[str, Any], raw_paths: List[str], preview_paths: List[str], cover_path: str, copy_path: str, cover_en_path: str = ""):
     print("\n3. 开始执行海外站全资产发布与飞书双文案推送...")
     tag_name = datetime.now().strftime("pack-%Y%m%d-%H%M%S")
-    pack_meta = sync_to_github_release(output_dir, tag_name, plan, raw_paths, preview_paths, cover_path)
+    pack_meta = sync_to_github_release(output_dir, tag_name, plan, raw_paths, preview_paths, cover_path, cover_en_path)
     send_feishu_notification(plan, len(raw_paths), pack_meta)

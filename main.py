@@ -49,10 +49,12 @@ def main():
     if len(raw_paths) == 9:
         record_generated_theme(theme_name, en_title)
         cover_path = os.path.join(preview_dir, "00_cover_grid.jpg")
+        cover_en_path = os.path.join(preview_dir, "00_cover_grid_en.jpg")
         render_cover_grid(preview_paths, cover_path, theme_name)
-        print(f"3. 小红书九宫格首图海报合成完毕: {cover_path}")
+        render_cover_grid(preview_paths, cover_en_path, theme_name, en_title=en_title)
+        print(f"3. 中英文九宫格首图海报合成完毕: {cover_path} / {cover_en_path}")
         print(f"\n本地生成完成！输出目录：{output_dir}")
-        deliver_all(output_dir, plan, raw_paths, preview_paths, cover_path, copy_path)
+        deliver_all(output_dir, plan, raw_paths, preview_paths, cover_path, copy_path, cover_en_path)
     else:
         print(f"\n[防残次熔断] 本次仅生成 {len(raw_paths)}/9 张（账号每日额度已耗尽），已自动跳过发布与飞书通知。")
 
