@@ -1,4 +1,5 @@
 import os
+import re
 import base64
 from io import BytesIO
 from datetime import datetime
@@ -9,6 +10,18 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 _ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
 load_dotenv(_ENV_PATH, override=True)
+
+
+def _log(msg: str):
+    """实时刷新标准输出，确保 GitHub Actions 能完整显示日志"""
+    print(msg, flush=True)
+
+
+def _mask_id(account_id: str) -> str:
+    if len(account_id) <= 8:
+        return account_id
+    return f"{account_id[:4]}...{account_id[-4:]}"
+
 
 def get_font(size: int) -> ImageFont.FreeTypeFont:
     candidates = [
@@ -26,9 +39,11 @@ def get_font(size: int) -> ImageFont.FreeTypeFont:
                 continue
     return ImageFont.load_default()
 
+
 def _text_w(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont) -> int:
     b = draw.textbbox((0, 0), text, font=font)
     return b[2] - b[0]
+
 
 def _enhance_to_4k(im: Image.Image) -> Image.Image:
     im = im.convert("RGB")
@@ -44,17 +59,18 @@ def _enhance_to_4k(im: Image.Image) -> Image.Image:
     im_4k = im.resize((2160, 3840), Image.Resampling.LANCZOS)
     return im_4k.filter(ImageFilter.UnsharpMask(radius=1.8, percent=115, threshold=3))
 
+
 def _sanitize_prompt_for_cf(prompt: str) -> str:
-    """过滤易触发 Cloudflare 审核器误判的敏感/隐喻英文词汇"""
+    """按单词边界过滤易触发 Cloudflare 审核器误判的敏感/隐喻英文词汇"""
     risky_words = [
         "intimate", "sensual", "flesh", "naked", "nude", "bare", "skin",
         "curves", "curvy", "erotic", "seductive", "passion", "desire",
         "blood", "bleeding", "darkness", "abyss", "skull", "dead", "death"
     ]
-    cleaned = prompt
-    for w in risky_words:
-        cleaned = cleaned.replace(w, "serene").replace(w.capitalize(), "Serene")
-    return cleaned
+    pattern = r"\b(" + "|".join(re.escape(w) for w in risky_words) + r")\b"
+    cleaned = re.sub(pattern, "serene", prompt, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
 
 def generate_single_wallpaper(prompt: str, save_path: str) -> bool:
     # 支持多账号逗号分隔轮询，同时向下兼容单账号配置
@@ -65,10 +81,15 @@ def generate_single_wallpaper(prompt: str, save_path: str) -> bool:
     api_tokens = [x.strip().strip('"').strip("'") for x in tokens_raw.split(",") if x.strip()]
 
     if not account_ids or len(account_ids) != len(api_tokens):
-        print(f"    [配置错误] Cloudflare 账号与 Token 数量不匹配或为空: {_ENV_PATH}")
+        _log(
+            f"    [配置错误] Cloudflare 账号与 Token 数量不匹配或为空: "
+            f"ids={len(account_ids)}, tokens={len(api_tokens)}, env_path={_ENV_PATH}"
+        )
         return False
 
-    host = "api." + "cloudflare.com"
+    _log(f"    [CF 配置检查] 已加载 {len(account_ids)} 个 Cloudflare 账号")
+
+    host = "api.cloudflare.com"
     safe_base = _sanitize_prompt_for_cf(prompt[:400])
     attempts = [
         f"{safe_base}, soft atmospheric lighting, rich subtle color transitions, fine art digital illustration, full bleed edge-to-edge, pure artwork with zero text and zero numbers",
@@ -76,44 +97,69 @@ def generate_single_wallpaper(prompt: str, save_path: str) -> bool:
     ]
 
     for acc_idx, (account_id, api_token) in enumerate(zip(account_ids, api_tokens)):
-        url = "/".join(["https:/", host, "client", "v4", "accounts", account_id, "ai", "run", "@cf/black-forest-labs/flux-1-schnell"])
-        headers = {"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"}
+        acc_tag = f"账号 #{acc_idx + 1} ({_mask_id(account_id)})"
+        url = f"https://{host}/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+        headers = {
+            "Authorization": f"Bearer {api_token}",
+            "Content-Type": "application/json",
+        }
 
         for idx, final_prompt in enumerate(attempts):
             try:
+                _log(f"    [请求生图] {acc_tag} | 尝试 #{idx + 1}")
                 # FLUX.1-schnell 官方推荐 4 步，画质一致且每日免费额度翻倍
-                resp = requests.post(url, json={"prompt": final_prompt, "steps": 4}, headers=headers, timeout=90)
+                resp = requests.post(
+                    url,
+                    json={"prompt": final_prompt, "steps": 4},
+                    headers=headers,
+                    timeout=90,
+                )
+
                 if resp.status_code == 200:
-                    if "image/" in resp.headers.get("Content-Type", ""):
+                    content_type = resp.headers.get("Content-Type", "")
+                    if "image/" in content_type:
                         img_bytes = resp.content
                     else:
-                        b64 = resp.json().get("result", {}).get("image")
+                        try:
+                            data = resp.json()
+                        except Exception as je:
+                            _log(f"    [响应解析失败] {acc_tag} | 200 但 JSON 解析失败: {je} | 内容: {resp.text[:300]}")
+                            continue
+                        b64 = data.get("result", {}).get("image")
                         if not b64:
-                            return False
+                            _log(f"    [响应无图] {acc_tag} | 200 但缺少 result.image | 内容: {resp.text[:300]}")
+                            continue
                         img_bytes = base64.b64decode(b64)
+
                     with Image.open(BytesIO(img_bytes)) as im:
                         _enhance_to_4k(im).save(save_path, "JPEG", quality=98, subsampling=0)
+                    _log(f"    [生图成功] {acc_tag} | 已保存至 {save_path}")
                     return True
 
-                err_msg = resp.text[:150]
+                full_err = resp.text
+                err_preview = full_err[:500]
                 if resp.status_code == 429:
-                    print(f"    [额度切换] 账号 #{acc_idx + 1} 今日免费额度已满，尝试下一个账号...")
-                    break  # 跳出当前账号，自动切换下一个账号
-                print(f"    [Cloudflare 异常] {resp.status_code}: {err_msg}")
-                if resp.status_code == 400 and "NSFW" in err_msg and idx == 0:
-                    print("    [自动恢复] 触发安全词误判，正在使用纯净风景提示词自动重试...")
+                    _log(f"    [HTTP 429 限流/额度] {acc_tag} | 完整响应: {full_err}")
+                    _log(f"    [额度切换] {acc_tag} 不可用，尝试下一个账号...")
+                    break
+
+                _log(f"    [Cloudflare 异常] {acc_tag} | HTTP {resp.status_code} | 响应: {err_preview}")
+                if resp.status_code == 400 and "NSFW" in full_err and idx == 0:
+                    _log("    [自动恢复] 触发安全词误判，正在使用纯净风景提示词自动重试...")
                     continue
                 break
             except Exception as e:
-                print(f"    [Cloudflare 请求失败] {e}")
+                _log(f"    [Cloudflare 请求异常] {acc_tag} | {type(e).__name__}: {e}")
                 break
 
-    print("    [提示] 所有 Cloudflare 账号今日免费额度均已耗尽，将于明早 08:00 (UTC 00:00) 自动重置。")
+    _log("    [提示] 所有 Cloudflare 账号本次均未成功出图，请查看上方各账号的 HTTP 状态码与完整响应。")
     return False
+
 
 def _draw_iphone_screen(raw_4k_path: str, watermark: str) -> Image.Image:
     sw, sh = 1179, 2556
-    raw = Image.open(raw_4k_path).convert("RGBA")
+    with Image.open(raw_4k_path) as raw_im:
+        raw = raw_im.convert("RGBA")
     rw, rh = raw.size
     trw = int(rh * (sw / sh))
     left = max(0, (rw - trw) // 2)
@@ -165,19 +211,19 @@ def _draw_iphone_screen(raw_4k_path: str, watermark: str) -> Image.Image:
         # 毛玻璃暗色压底 + 玻璃边缘高光环
         d.ellipse(box, fill=(15, 15, 20, 105), outline=(255, 255, 255, 65), width=2)
 
-    # 精细绘制左侧【手电筒】图标（灯头光束 + 梯形灯罩 + 圆角手柄 + 开关按钮）
+    # 精细绘制左侧【手电筒】图标
     w_main = (255, 255, 255, 240)
-    d.rounded_rectangle([lcx - 16, by - 30, lcx + 16, by - 24], radius=2, fill=w_main)  # 顶部透镜玻璃
-    d.polygon([(lcx - 16, by - 21), (lcx + 16, by - 21), (lcx + 9, by - 8), (lcx - 9, by - 8)], fill=w_main)  # 梯形灯头
-    d.rounded_rectangle([lcx - 9, by - 7, lcx + 9, by + 30], radius=4, fill=w_main)  # 手柄主体
-    d.rounded_rectangle([lcx - 3, by + 2, lcx + 3, by + 13], radius=2, fill=(30, 30, 35, 210))  # 开关滑块镂空
+    d.rounded_rectangle([lcx - 16, by - 30, lcx + 16, by - 24], radius=2, fill=w_main)
+    d.polygon([(lcx - 16, by - 21), (lcx + 16, by - 21), (lcx + 9, by - 8), (lcx - 9, by - 8)], fill=w_main)
+    d.rounded_rectangle([lcx - 9, by - 7, lcx + 9, by + 30], radius=4, fill=w_main)
+    d.rounded_rectangle([lcx - 3, by + 2, lcx + 3, by + 13], radius=2, fill=(30, 30, 35, 210))
 
-    # 精细绘制右侧【相机】图标（顶部取景器凸起 + 圆角机身 + 双层镜头光圈 + 闪光灯点）
-    d.polygon([(rcx - 11, by - 23), (rcx + 11, by - 23), (rcx + 15, by - 16), (rcx - 15, by - 16)], fill=w_main)  # 机顶棱镜
-    d.rounded_rectangle([rcx - 28, by - 16, rcx + 28, by + 22], radius=8, fill=w_main)  # 相机机身
-    d.ellipse([rcx - 13, by - 10, rcx + 13, by + 16], fill=(35, 35, 40, 220))  # 镜头外环镂空
-    d.ellipse([rcx - 8, by - 5, rcx + 8, by + 11], fill=w_main)  # 镜头内芯
-    d.ellipse([rcx + 16, by - 11, rcx + 21, by - 6], fill=(35, 35, 40, 220))  # 闪光灯孔
+    # 精细绘制右侧【相机】图标
+    d.polygon([(rcx - 11, by - 23), (rcx + 11, by - 23), (rcx + 15, by - 16), (rcx - 15, by - 16)], fill=w_main)
+    d.rounded_rectangle([rcx - 28, by - 16, rcx + 28, by + 22], radius=8, fill=w_main)
+    d.ellipse([rcx - 13, by - 10, rcx + 13, by + 16], fill=(35, 35, 40, 220))
+    d.ellipse([rcx - 8, by - 5, rcx + 8, by + 11], fill=w_main)
+    d.ellipse([rcx + 16, by - 11, rcx + 21, by - 6], fill=(35, 35, 40, 220))
 
     # 底部 Home 横条
     d.rounded_rectangle([(sw - 420) // 2, sh - 42, (sw + 420) // 2, sh - 28], radius=7, fill=(255, 255, 255, 235))
@@ -187,6 +233,7 @@ def _draw_iphone_screen(raw_4k_path: str, watermark: str) -> Image.Image:
         d.text(((sw - _text_w(d, watermark, wf)) / 2, int(sh * 0.53)), watermark, font=wf, fill=(255, 255, 255, 115))
 
     return Image.alpha_composite(screen, ov)
+
 
 def render_lockscreen_preview(raw_path: str, preview_path: str, watermark: str):
     scr = _draw_iphone_screen(raw_path, watermark)
@@ -218,6 +265,7 @@ def render_lockscreen_preview(raw_path: str, preview_path: str, watermark: str):
     canvas.paste(scr, (bx + bezel, by + bezel), mask)
     canvas.convert("RGB").save(preview_path, "JPEG", quality=94)
 
+
 def render_cover_grid(preview_paths: List[str], output_cover_path: str, theme_name: str):
     if not preview_paths:
         return
@@ -243,7 +291,8 @@ def render_cover_grid(preview_paths: List[str], output_cover_path: str, theme_na
     sx = (cw - (cols * cell_w + (cols - 1) * gx)) // 2
     for idx, p in enumerate(preview_paths[:9]):
         r, c = idx // cols, idx % cols
-        thumb = Image.open(p).resize((cell_w, cell_h), Image.Resampling.LANCZOS)
+        with Image.open(p) as im:
+            thumb = im.resize((cell_w, cell_h), Image.Resampling.LANCZOS)
         canvas.paste(thumb, (sx + c * (cell_w + gx), top + r * (cell_h + gy)))
 
     canvas.save(output_cover_path, "JPEG", quality=96)
