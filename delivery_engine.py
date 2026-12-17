@@ -83,6 +83,15 @@ def sync_to_github_release(
             if os.path.exists(p):
                 zf.write(p, arcname=f"4K_Wallpaper_{i:02d}.jpg")
 
+    preview_zip_filename = f"{tag_name}_Preview_Pack.zip"
+    preview_zip_local = os.path.join(output_dir, preview_zip_filename)
+    with zipfile.ZipFile(preview_zip_local, "w", zipfile.ZIP_DEFLATED) as zf:
+        if cover_path and os.path.exists(cover_path):
+            zf.write(cover_path, arcname="00_Cover_Grid.jpg")
+        for i, p in enumerate(preview_paths, 1):
+            if os.path.exists(p):
+                zf.write(p, arcname=f"Preview_{i:02d}.jpg")
+
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json"}
     gh_api_host = "api." + "github.com"
     release_api = "/".join(["https:/", gh_api_host, "repos", gh_repo, "releases"])
@@ -109,6 +118,7 @@ def sync_to_github_release(
             return r.json().get("browser_download_url", "") if r.status_code in (200, 201) else ""
 
         zip_url = _up(zip_local, zip_filename, "application/zip")
+        preview_zip_url = _up(preview_zip_local, preview_zip_filename, "application/zip")
         cover_url = _up(cover_path, f"{tag_name}_cover.jpg", "image/jpeg")
         preview_urls = [u for i, p in enumerate(preview_paths, 1) if (u := _up(p, f"{tag_name}_preview_{i:02d}.jpg", "image/jpeg"))]
         raw_urls = [u for i, p in enumerate(raw_paths, 1) if (u := _up(p, f"{tag_name}_4K_{i:02d}.jpg", "image/jpeg"))]
@@ -125,6 +135,7 @@ def sync_to_github_release(
             "cover_url": cover_url,
             "preview_urls": preview_urls,
             "zip_url": zip_url,
+            "preview_zip_url": preview_zip_url,
             "raw_urls": raw_urls
         }
 
@@ -134,7 +145,7 @@ def sync_to_github_release(
         _up(meta_local, f"{tag_name}_metadata.json", "application/json")
 
         _update_repo_catalog(gh_token, gh_repo, pack_meta)
-        print(f"    [GitHub Release 完成] 已上传封面、{len(preview_urls)}张预览、{len(raw_urls)}张4K原图、ZIP及元数据！")
+        print(f"    [GitHub Release 完成] 已上传封面、{len(preview_urls)}张预览、{len(raw_urls)}张4K原图、原图ZIP、预览ZIP及元数据！")
         return pack_meta
     except Exception as e:
         print(f"    [GitHub Release 异常] {e}")
@@ -152,10 +163,12 @@ def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Di
 
     lines = [
         f"**海外站英文标题：** {plan.get('en_title', '')}",
-        f"**Release 资产：** 1封面 + {raw_count}预览 + {raw_count}原图 + ZIP + JSON 已全部归档"
+        f"**Release 资产：** 1封面 + {raw_count}预览 + {raw_count}原图 + 2个ZIP + JSON 已全部归档"
     ]
     if pack_meta.get("zip_url"):
-        lines.append(f"**🌍 GitHub Release 直链：** {pack_meta['zip_url']}")
+        lines.append(f"**🌍 4K 原图 ZIP：** {pack_meta['zip_url']}")
+    if pack_meta.get("preview_zip_url"):
+        lines.append(f"**🖼️ 九宫格+预览图 ZIP：** {pack_meta['preview_zip_url']}")
 
     card = {
         "msg_type": "interactive",
