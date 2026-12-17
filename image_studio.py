@@ -193,10 +193,10 @@ def _draw_iphone_screen(raw_4k_path: str, watermark: str) -> Image.Image:
     d.ellipse([cx - 18, cy - 18, cx + 18, cy + 18], fill=(22, 28, 42, 255))
     d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=(45, 75, 135, 180))
 
-    # 日期与锁屏大时钟
-    weekdays = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
+    # 日期与锁屏大时钟（英文日期与星期，适配海外站预览）
+    weekdays_en = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     now = datetime.now()
-    date_txt = f"{now.month}月{now.day}日 {weekdays[now.weekday()]}"
+    date_txt = f"{weekdays_en[now.weekday()]}, {now.strftime('%B')} {now.day}"
     df, tf = get_font(48), get_font(225)
     d.text(((sw - _text_w(d, date_txt, df)) / 2, 215), date_txt, font=df, fill=(255, 255, 255, 235))
     d.text(((sw - _text_w(d, "09:41", tf)) / 2, 275), "09:41", font=tf, fill=(255, 255, 255, 245))
