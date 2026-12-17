@@ -48,11 +48,12 @@ jobs:
           WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
         run: python main.py
 
-      - name: 5. 自动提交更新后的 history.json 去重记录
+      - name: 5. 提交 history 并保活
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .last_run.txt
+          git add history.json .last_run.txt
+          git commit -m "chore: update history & heartbeat" || true
           git pull --rebase origin main || true
-          git add history.json
-          git diff --staged --quiet || git commit -m "chore: update generated wallpaper history"
-          git push
+          git push || true
