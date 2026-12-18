@@ -45,11 +45,16 @@ jobs:
           GH_ASSET_TOKEN: ${{ secrets.GH_ASSET_TOKEN }}
           GH_ASSET_REPO: ${{ secrets.GH_ASSET_REPO }}
           DODO_PAYMENTS_API_KEY: ${{ secrets.DODO_PAYMENTS_API_KEY }}
-          DODO_WALLPAPER_PRICE_CENTS: ${{ vars.DODO_WALLPAPER_PRICE_CENTS }}
-          DODO_PAYMENTS_ENVIRONMENT: ${{ vars.DODO_PAYMENTS_ENVIRONMENT }}
+          DODO_WALLPAPER_PRICE_CENTS: ${{ secrets.DODO_WALLPAPER_PRICE_CENTS }}
+          DODO_PAYMENTS_ENVIRONMENT: ${{ secrets.DODO_PAYMENTS_ENVIRONMENT }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
-        run: python main.py
+        run: |
+          if [[ -z "${DODO_WALLPAPER_PRICE_CENTS//[[:space:]]/}" ]]; then
+            echo "::error::Set DODO_WALLPAPER_PRICE_CENTS in repository Actions Secrets (299 for USD 2.99)."
+            exit 1
+          fi
+          python main.py
 
       - name: 5. 提交 history 并保活
         run: |
