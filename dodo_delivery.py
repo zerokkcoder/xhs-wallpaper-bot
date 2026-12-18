@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from typing import TypedDict
 
 import requests
 
@@ -11,9 +12,15 @@ DODO_API_HOSTS = {
 MAX_FILE_SIZE = 500 * 1024 * 1024
 
 
+class PublishedProduct(TypedDict):
+    dodo_product_id: str
+    price_cents: int
+    currency: str
+
+
 def publish_dodo_pack(
     pack_id: str, title: str, description: str, zip_path: Path, environment: str
-) -> str:
+) -> PublishedProduct:
     """Upload the ZIP before creating the one-time product that grants access."""
     if environment not in DODO_API_HOSTS:
         raise ValueError("DODO_PAYMENTS_ENVIRONMENT must be live_mode or test_mode")
@@ -83,6 +90,17 @@ def publish_dodo_pack(
             "metadata": {"pack_id": pack_id},
         },
     )
-    if not product.get("product_id"):
+    product_id = product.get("product_id")
+    if not isinstance(product_id, str) or not product_id:
         raise RuntimeError("Dodo did not return a product ID")
-    return product["product_id"]
+
+    confirmed_price = product.get("price")
+    if not isinstance(confirmed_price, dict):
+        raise RuntimeError("Dodo did not return the product price")
+    confirmed_cents = confirmed_price.get("price")
+    currency = confirmed_price.get("currency")
+    if type(confirmed_cents) is not int or confirmed_cents <= 0:
+        raise RuntimeError("Dodo returned an invalid product price")
+    if not isinstance(currency, str) or not (len(currency) == 3 and currency.isascii() and currency.isalpha() and currency.isupper()):
+        raise RuntimeError("Dodo returned an invalid product currency")
+    return {"dodo_product_id": product_id, "price_cents": confirmed_cents, "currency": currency}

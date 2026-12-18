@@ -100,8 +100,8 @@ def sync_to_github_release(
 
     title = plan.get("en_title") or "Aesthetic 4K Wallpaper Pack"
     description = plan.get("en_description") or "4K UHD Mobile Wallpaper Collection"
-    product_id = publish_dodo_pack(tag_name, title, description, zip_path, dodo_environment)
-    print(f"    [Dodo] 原图 ZIP 已绑定到商品 {product_id}")
+    product = publish_dodo_pack(tag_name, title, description, zip_path, dodo_environment)
+    print(f"    [Dodo] 原图 ZIP 已绑定到商品 {product['dodo_product_id']}")
     if dodo_environment == "test_mode":
         print("    [Dodo 测试模式] 请在测试后台打开商品并验证支付与下载")
 
@@ -169,7 +169,7 @@ def sync_to_github_release(
         "cover_url": cover_url,
         "cover_en_url": cover_en_url,
         "preview_urls": preview_urls,
-        "dodo_product_id": product_id,
+        **product,
         "dodo_environment": dodo_environment,
     }
 
