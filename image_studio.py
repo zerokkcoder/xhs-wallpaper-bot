@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import List
 import requests
 from dotenv import load_dotenv
+from creative_tracks import IMMERSIVE_TRACKS
 from wallpaper_quality import SIZE, enhance_to_4k, inspect_candidate
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
@@ -113,7 +114,8 @@ class WallpaperBatch:
         for attempt in range(3):
             if self.requests_left <= 9 - position or len(self.disabled) == len(self.accounts):
                 return False
-            reference = self.reference if position in (3, 4, 7) and attempt == 0 else None
+            use_reference = self.track not in IMMERSIVE_TRACKS and position in (3, 7) and attempt == 0
+            reference = self.reference if use_reference else None
             image = self._request(prompt, reference)
             if image is None:
                 continue
@@ -121,13 +123,13 @@ class WallpaperBatch:
             if reason:
                 _log(f"[质检] 第 {position} 张候选 {attempt + 1} 未通过：{reason}")
                 correction = {
-                    "焦点偏出窄屏": "Pull back, center the whole focal shape and leave broad side margins.",
-                    "暗部高光过密": "Simplify to a single smooth form with broad reflections and soft highlights.",
+                    "焦点偏出窄屏": "Move the focal transition inward while extending the surrounding scene to both edges.",
+                    "暗部高光过密": "Use broad sweeping reflections and soft continuous highlights.",
                     "套内画面近似重复": "Change the viewpoint and scale, creating a clearly different silhouette.",
                 }.get(reason, "Create a distinct focal shape with clean contours and clear tonal separation.")
                 prompt = f"{correction} {original}"
                 continue
-            if position == 1:
+            if position == 1 and self.track not in IMMERSIVE_TRACKS:
                 buffer = BytesIO()
                 image.resize((288, 512), Image.Resampling.LANCZOS).save(buffer, "JPEG", quality=92)
                 self.reference = buffer.getvalue()

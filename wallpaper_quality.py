@@ -37,11 +37,16 @@ def inspect_candidate(image, accepted, track):
         if gray.mean() < 50 and density.max() > 0.10 and highlights.sum() > count * 0.24:
             return "暗部高光过密"
 
-    signature = np.asarray(thumb.resize((36, 64)), dtype=np.float32)
-    for previous in accepted:
-        if np.mean((signature - previous) ** 2) < 36:
+    small = thumb.resize((36, 64))
+    signature = np.asarray(small, dtype=np.float32)
+    # 去掉大范围亮度变化，识别换色、换光后仍然重合的主要轮廓。
+    luma = np.asarray(small.convert("L"), dtype=np.float32)
+    contours = luma - cv2.GaussianBlur(luma, (0, 0), 3)
+    contours = cv2.normalize(contours, None).ravel()
+    for previous, previous_contours in accepted:
+        if np.mean((signature - previous) ** 2) < 36 or contours @ previous_contours > 0.60:
             return "套内画面近似重复"
-    accepted.append(signature)
+    accepted.append((signature, contours))
     return None
 
 
