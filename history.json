@@ -13,5 +13,15 @@
   "朱砂风阶花园 (Cinnabar Cliff Terraces)",
   "正弦胶片穹 (Analog Sine Observatory)",
   "雾廊悬钟 (Vesper Mist Arcade)",
-  "苔痕雾龛 (Moss Veil Stone Court)"
+  "苔痕雾龛 (Moss Veil Stone Court)",
+  {
+    "title": "悬露透镜渊 (Suspended Lens Hollow)",
+    "track": "液态玻璃与光学折射",
+    "medium": "光线追踪渲染",
+    "audience": "偏爱暗色极简与玻璃折射质感的手机用户，用来替换锁屏和桌面，获得安静而锐利的视觉焦点。",
+    "subject": "suspended molten-glass droplets forming a vertical lens column",
+    "setting": "dark studio void with diffused reflections",
+    "palette": "ink black, glacier cyan, violet magenta, smoke silver",
+    "composition": "centered vertical droplet stack with caustic ribbons and open dark margins"
+  }
 ]
