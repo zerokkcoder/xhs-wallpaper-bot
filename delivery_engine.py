@@ -24,10 +24,9 @@ def _build_xhs_product_desc(plan: Dict[str, Any], raw_count: int) -> str:
     return (
         f"【{theme}】全套 {raw_count} 张 4K 超清无水印手机锁屏壁纸合集\n\n"
         f"✨ 风格关键词：{tags}\n"
-        f"📐 画质规格：2160×3840 真 4K 超清分辨率，无任何水印、无压缩\n"
-        f"📱 适配机型：完美适配 iPhone 13/14/15/16 全系及安卓全面屏手机（已预留顶部锁屏时间视觉留白）\n"
-        f"📦 包含内容：精选同系列 {raw_count} 张无水印原图（下单后秒发网盘下载链接，永久有效可随时保存）\n"
-        f"⚠️ 温馨提示：虚拟数字商品一经发货不支持退换，感谢理解与支持~"
+        "📐 文件规格：2160×3840 像素，9:16 竖版 JPEG\n"
+        "📱 适合手机锁屏和桌面，可根据屏幕比例调整显示范围\n"
+        f"📦 包含内容：同系列 {raw_count} 张无水印壁纸，ZIP 压缩包"
     )
 
 def _update_repo_catalog(gh_token: str, gh_repo: str, pack_meta: Dict[str, Any]):

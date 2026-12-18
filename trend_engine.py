@@ -18,13 +18,13 @@ ROLES = {
     "accent": "第二主色", "home": "低干扰桌面", "finale": "全新视角",
 }
 
-SYSTEM_PROMPT = """为手机创作全年龄原创艺术壁纸，输出 JSON。先比较五种构想，选出缩小后仍醒目、能展开九幅作品的一种。
-从视觉线索提取光色关系，自创场景与主体。让画面铺满竖屏，重心留在画内，上方安静。避免商品陈列。九张共用色彩语言，每张改变视角与形态，避免重复旧作。
+SYSTEM_PROMPT = """创作缩略图醒目的全年龄原创手机壁纸。输出单个 JSON 对象，以下字段必填，除 shots 和 tags 外均为字符串。
+从视觉线索提取光色，自创主体与环境，避开近期组合。竖屏满版，上方安静，避免商品陈列。九张共享色板，改变视角与形态。
 theme_name：4至7个汉字。en_title：2至5个英文单词。audience：中文使用动机。
 subject、setting、palette、composition：分别用简短英文描述主体、环境、色板、构图。
-anchor：共用的媒介与光色，约15个英文词。shots：使用给定九个键，每项约25个英文词，只描述可见画面。
-en_description：一两句英文介绍画面和用途。tags：6个不同英文搜索短语。
-xhs_copy：中文字符串，含emoji标题、种草短句、下方闲置商品拍下秒发9张4K无水印原图引导、5个中文标签。
+anchor：共用媒介与光色，约12个英文词。shots：对象，键与九张分工完全一致，值为约22词的英文字符串，只描述可见画面。
+en_description：一两句英文介绍画面和用途。tags：6个不同英文搜索短语的数组。
+xhs_copy：中文笔记，含emoji标题、画面短句、5个中文标签，省略交易话术。
 """
 
 
@@ -74,12 +74,17 @@ def _check_history(history, theme, title, creative):
             _key(entry.get(field, "")) == _key(creative[field])
             for field in ("subject", "setting")
         ):
-            raise ValueError(f"主体和环境已重复：{creative['subject']} / {creative['setting']}")
+            raise ValueError(f"请换一组意象，避开 subject={entry['subject'][:65]} 与 setting={entry['setting'][:65]} 的组合")
 
 
 def _build_plan(data, track, medium, history):
     if not isinstance(data, dict) or not isinstance(data.get("shots"), dict):
         raise ValueError("必须输出包含 shots 对象的完整方案")
+    shots = data["shots"]
+    if shots.keys() != ROLES.keys():
+        missing = sorted(ROLES.keys() - shots.keys())
+        extra = sorted(shots.keys() - ROLES.keys())
+        raise ValueError(f"shots 键名错误，缺少 {missing}，多出 {extra}")
     theme = _required(data, "theme_name")
     title = _required(data, "en_title")
     creative = {"track": track.name, "medium": medium}
@@ -90,21 +95,24 @@ def _build_plan(data, track, medium, history):
     tags = data.get("tags")
     if not isinstance(tags, list) or not all(isinstance(tag, str) and tag.strip() for tag in tags):
         raise ValueError("tags 必须是英文字符串列表")
-    tags = list(dict.fromkeys(tag.strip().lower() for tag in tags))
+    tags = list(dict.fromkeys(" ".join(tag.lower().split()) for tag in tags))
     if len(tags) != 6:
-        raise ValueError("tags 必须有 6 个不同的英文搜索短语")
+        raise ValueError(f"tags 去重后有 {len(tags)} 个，需 6 个不同的英文短语，当前为 {tags[:6]}")
 
     anchor = _required(data, "anchor")
     prompts = []
-    seen = set()
+    seen = {}
     for role in ROLES:
-        shot = _required(data["shots"], role)
-        if _key(shot) in seen:
-            raise ValueError(f"{role} 画面描述与前面重复")
-        seen.add(_key(shot))
+        shot = _required(shots, role)
+        key = _key(shot)
+        if key in seen:
+            raise ValueError(f"shots.{role} 与 shots.{seen[key]} 重复，请改变视角和形态")
+        seen[key] = role
         scene = f"{shot.rstrip('.')}. {anchor.rstrip('.')}"
-        if len(scene.split()) > 55 or not re.search("[a-zA-Z]", shot):
-            raise ValueError(f"{role} 请使用简洁英文，anchor 和单张描述合计不超过 55 词")
+        if not re.search("[a-zA-Z]", shot):
+            raise ValueError(f"shots.{role} 请使用英文")
+        if len(scene.split()) > 55:
+            raise ValueError(f"anchor {len(anchor.split())} 词，shots.{role} {len(shot.split())} 词，合计请压到 55 词以内")
         prompts.append(
             f"{scene}. Full bleed, quiet upper third with {track.upper}. No lettering."
         )
@@ -124,14 +132,15 @@ def discover_and_generate_plan() -> dict:
     if not api_key:
         raise ValueError("未配置 LLM_API_KEY，请检查 .env 文件")
 
-    client = OpenAI(api_key=api_key, base_url=os.getenv("LLM_BASE_URL", "https://deepseek.com").strip())
+    base_url = os.getenv("LLM_BASE_URL", "").strip() or "https://api.deepseek.com"
+    client = OpenAI(api_key=api_key, base_url=base_url)
     history = _load_history()
     track, medium = choose_direction(history)
     brief = {
         "方向": track.name,
         "媒介": medium,
         "视觉线索": track.vision,
-        "构图": "沉浸抽象，形态出画" if track.immersive else "全幅场景，焦点留在画内",
+        "构图": "抽象形态延伸至画外，光色转折留在画内" if track.immersive else "全幅场景，主焦点留在画内",
         "九张分工": ROLES,
         "近期同类": [
             f"{item.get('subject', '')[:80]} / {item.get('setting', '')[:80]}"
@@ -156,4 +165,4 @@ def discover_and_generate_plan() -> dict:
         except ValueError as error:
             if attempt == 2:
                 raise
-            brief["上次校验失败"] = str(error)[:120]
+            brief["上次校验失败"] = str(error)[:180]
