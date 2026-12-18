@@ -9,6 +9,7 @@ import requests
 from dotenv import load_dotenv
 
 from dodo_delivery import publish_dodo_pack
+from image_studio import render_dodo_product_image
 
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(_BASE_DIR, ".env"), override=True)
@@ -100,8 +101,12 @@ def sync_to_github_release(
 
     title = plan.get("en_title") or "Aesthetic 4K Wallpaper Pack"
     description = plan.get("en_description") or "4K UHD Mobile Wallpaper Collection"
-    product = publish_dodo_pack(tag_name, title, description, zip_path, dodo_environment)
-    print(f"    [Dodo] 原图 ZIP 已绑定到商品 {product['dodo_product_id']}")
+    image_path = Path(output_dir) / f"{tag_name}_Dodo_Product.jpg"
+    render_dodo_product_image(cover_en_path or cover_path, str(image_path))
+    product = publish_dodo_pack(
+        tag_name, title, description, zip_path, dodo_environment, image_path=image_path,
+    )
+    print(f"    [Dodo] 原图 ZIP 和 1:1 商品图已上传到商品 {product['dodo_product_id']}")
     if dodo_environment == "test_mode":
         print("    [Dodo 测试模式] 请在测试后台打开商品并验证支付与下载")
 

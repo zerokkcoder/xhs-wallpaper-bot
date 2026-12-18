@@ -12,7 +12,7 @@ xhs-wallpaper-bot/
 ```
 ## 海外站的 Dodo 交付
 
-每个壁纸包的 4K 原图 ZIP 上传到独立的 Dodo Digital Files 权益，再创建绑定该权益的单次购买商品。GitHub Release 归档中英文封面、单张预览、两个独立的 ZIP 和公开元数据。`*_Preview_Pack.zip` 包含两张封面和 9 张样机预览。`*_4K_Pack.zip` 包含 9 张原图，下载后可单独从 Release 删除，再用于百度网盘交付。在删除之前，公开 Release 的访问者也能下载原图 ZIP。公开目录在 Dodo 商品创建成功后才更新，新增条目记录 `dodo_product_id` 和 `dodo_environment`，并将 Dodo 返回的实际价格写入 `price_cents`（最小货币单位）和 `currency`。
+每个壁纸包的 4K 原图 ZIP 上传到独立的 Dodo Digital Files 权益，再创建绑定该权益的单次购买商品。发布时还会把英文九宫格封面等比放进 1200 × 1200 的 JPG，上传为 Dodo 商品图。GitHub Release 归档中英文封面、单张预览、两个独立的 ZIP 和公开元数据。`*_Preview_Pack.zip` 包含两张封面和 9 张样机预览。`*_4K_Pack.zip` 包含 9 张原图，下载后可单独从 Release 删除，再用于百度网盘交付。在删除之前，公开 Release 的访问者也能下载原图 ZIP。公开目录在 Dodo 商品创建成功后才更新，新增条目记录 `dodo_product_id` 和 `dodo_environment`，并将 Dodo 返回的实际价格写入 `price_cents`（最小货币单位）和 `currency`。
 
 - Actions Secret 使用 `DODO_PAYMENTS_API_KEY`。
 - `DODO_WALLPAPER_PRICE_CENTS` 使用仓库的 Actions Secret。填写实际售价对应的 USD 美分正整数，例如 `299`。

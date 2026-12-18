@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import List
 import requests
 from dotenv import load_dotenv
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 _ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
 load_dotenv(_ENV_PATH, override=True)
@@ -304,3 +304,14 @@ def render_cover_grid(preview_paths: List[str], output_cover_path: str, theme_na
         canvas.paste(thumb, (sx + c * (cell_w + gx), top + r * (cell_h + gy)))
 
     canvas.save(output_cover_path, "JPEG", quality=96)
+
+
+def render_dodo_product_image(cover_path: str, output_path: str):
+    """Place the full cover on a square background for Dodo checkout."""
+    with Image.open(cover_path) as source:
+        cover = ImageOps.exif_transpose(source).convert("RGB")
+
+    square = ImageOps.pad(
+        cover, (1200, 1200), method=Image.Resampling.LANCZOS, color=cover.getpixel((0, 0))
+    )
+    square.save(output_path, "JPEG", quality=92, optimize=True)

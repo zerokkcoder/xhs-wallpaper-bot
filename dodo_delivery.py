@@ -10,6 +10,7 @@ DODO_API_HOSTS = {
     "test_mode": "https://test.dodopayments.com",
 }
 MAX_FILE_SIZE = 500 * 1024 * 1024
+MAX_PRODUCT_IMAGE_SIZE = 3_000_000
 
 
 class PublishedProduct(TypedDict):
@@ -19,7 +20,13 @@ class PublishedProduct(TypedDict):
 
 
 def publish_dodo_pack(
-    pack_id: str, title: str, description: str, zip_path: Path, environment: str
+    pack_id: str,
+    title: str,
+    description: str,
+    zip_path: Path,
+    environment: str,
+    *,
+    image_path: Path | None = None,
 ) -> PublishedProduct:
     """Upload the ZIP before creating the one-time product that grants access."""
     if environment not in DODO_API_HOSTS:
@@ -37,12 +44,17 @@ def publish_dodo_pack(
         raise ValueError("DODO_WALLPAPER_PRICE_CENTS must be a positive integer")
     if zip_path.stat().st_size > MAX_FILE_SIZE:
         raise ValueError("The original ZIP exceeds Dodo's 500 MiB file limit")
+    if image_path is not None and image_path.stat().st_size > MAX_PRODUCT_IMAGE_SIZE:
+        raise ValueError("The product JPG exceeds Dodo's 3 MB image limit")
+
+    api_host = DODO_API_HOSTS[environment]
+    authorization = {"Authorization": f"Bearer {api_key}"}
 
     def post(path: str, operation: str, **kwargs) -> dict:
         response = requests.post(
-            f"{DODO_API_HOSTS[environment]}{path}",
+            f"{api_host}{path}",
             headers={
-                "Authorization": f"Bearer {api_key}",
+                **authorization,
                 "Idempotency-Key": f"wallpaper-{pack_id}-{operation}",
             },
             timeout=(10, 180),
@@ -103,4 +115,29 @@ def publish_dodo_pack(
         raise RuntimeError("Dodo returned an invalid product price")
     if not isinstance(currency, str) or not (len(currency) == 3 and currency.isascii() and currency.isalpha() and currency.isupper()):
         raise RuntimeError("Dodo returned an invalid product currency")
+    if image_path is not None:
+        image_slot = requests.put(
+            f"{api_host}/products/{product_id}/images",
+            headers=authorization,
+            timeout=(10, 30),
+        )
+        image_slot.raise_for_status()
+        upload_url = image_slot.json().get("url")
+        if not isinstance(upload_url, str) or not upload_url.startswith("https://"):
+            raise RuntimeError("Dodo did not return an HTTPS URL for the product image")
+
+        with image_path.open("rb") as image:
+            try:
+                upload = requests.put(
+                    upload_url,
+                    headers={"Content-Type": "image/jpeg"},
+                    data=image,
+                    timeout=(10, 45),
+                    allow_redirects=False,
+                )
+            except requests.RequestException as error:
+                raise RuntimeError(f"Dodo product image upload failed ({type(error).__name__})") from None
+        if not 200 <= upload.status_code < 300:
+            raise RuntimeError(f"Dodo product image upload returned HTTP {upload.status_code}")
+
     return {"dodo_product_id": product_id, "price_cents": confirmed_cents, "currency": currency}
