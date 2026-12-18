@@ -9,13 +9,16 @@ def _safe_filename(name: str) -> str:
     return re.sub(r'[\\/:*?"<>|\s]+', "_", name).strip("_") or "wallpaper"
 
 def main():
-    print("1. 正在分析审美趋势并发掘今日爆款主题...")
+    print("1. 正在结合历史作品策划本次壁纸系列...")
     plan = discover_and_generate_plan()
     theme_name = plan["theme_name"]
     en_title = plan["en_title"]
     prompts = plan["prompts"]
     xhs_copy = plan["xhs_copy"]
     print(f"   今日锁定主题：【{theme_name}】")
+    creative = plan.get("creative")
+    if creative:
+        print(f"   创作方向：{creative['track']} / {creative['medium']}，{creative['audience']}")
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M")
     folder_name = f"{timestamp}_{_safe_filename(theme_name)}"
@@ -47,7 +50,7 @@ def main():
             print(f"   [警告] 第 {idx} 张生成失败，已跳过。")
 
     if len(raw_paths) == 9:
-        record_generated_theme(theme_name, en_title)
+        record_generated_theme(theme_name, en_title, creative)
         cover_path = os.path.join(preview_dir, "00_cover_grid.jpg")
         cover_en_path = os.path.join(preview_dir, "00_cover_grid_en.jpg")
         render_cover_grid(preview_paths, cover_path, theme_name)

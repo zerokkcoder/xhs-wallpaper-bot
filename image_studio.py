@@ -90,10 +90,10 @@ def generate_single_wallpaper(prompt: str, save_path: str) -> bool:
     _log(f"    [CF 配置检查] 已加载 {len(account_ids)} 个 Cloudflare 账号")
 
     host = "api.cloudflare.com"
-    safe_base = _sanitize_prompt_for_cf(prompt[:400])
+    safe_base = _sanitize_prompt_for_cf(prompt)
     attempts = [
-        f"{safe_base}, soft atmospheric lighting, rich subtle color transitions, fine art digital illustration, full bleed edge-to-edge, pure artwork with zero text and zero numbers",
-        "Serene minimalist pastel sky gradient over tranquil mountain lake horizon, soft twilight clouds, calm atmospheric lighting, fine art landscape wallpaper, pure scenery with no text"
+        safe_base,
+        f"Family-friendly artwork. {safe_base}",
     ]
 
     for acc_idx, (account_id, api_token) in enumerate(zip(account_ids, api_tokens)):
@@ -145,7 +145,7 @@ def generate_single_wallpaper(prompt: str, save_path: str) -> bool:
 
                 _log(f"    [Cloudflare 异常] {acc_tag} | HTTP {resp.status_code} | 响应: {err_preview}")
                 if resp.status_code == 400 and "NSFW" in full_err and idx == 0:
-                    _log("    [自动恢复] 触发安全词误判，正在使用纯净风景提示词自动重试...")
+                    _log("    [自动恢复] 正在按原主题重试...")
                     continue
                 break
             except Exception as e:

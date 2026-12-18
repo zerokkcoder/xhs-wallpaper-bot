@@ -1,127 +1,173 @@
-import os
 import json
-import random
-from datetime import datetime
-from typing import Dict, Any, List
-from openai import OpenAI
+import os
+import re
+import tempfile
+from pathlib import Path
+
 from dotenv import load_dotenv
+from openai import OpenAI
 
-_ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
-load_dotenv(_ENV_PATH, override=True)
+from creative_tracks import choose_direction
 
-HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "history.json")
+load_dotenv(Path(__file__).with_name(".env"), override=True)
+HISTORY_FILE = Path(__file__).with_name("history.json")
 
-# 面向全球海外收费壁纸站的 10 大高客单价宏观美学赛道（不限制具体物体，由模型自由发明创意）
-GLOBAL_AESTHETIC_TRACKS = [
-    "OLED 极致暗黑与微光流金美学（Deep pitch-black OLED luxury minimalism with subtle liquid gold, obsidian glass, and rim lighting）",
-    "包豪斯与现代极简建筑光影（Minimalist brutalist architecture, warm terracotta concrete, dramatic geometric sunlight shadows, serene sky）",
-    "超现实主义梦境与漂浮秘境（Surrealist poetic dreamscape, floating monoliths, mirror lakes, atmospheric fog, Rene Magritte meets modern digital art）",
-    "深海与森林生物荧光奇观（Ethereal bioluminescent nature at twilight, glowing botanicals, deep teal and sapphire atmospheric depth）",
-    "复古 70/80 年代模拟合成器与柯达胶片感（Nostalgic analog 35mm film grain aesthetic, warm Kodak Portra tones, retro coastal horizon, soft lens flare）",
-    "侘寂风自然肌理与东方禅意留白（Wabi-sabi organic textures, weathered stone, misty mountain silhouettes, tranquil muted earth tones）",
-    "液态玻璃与全息棱镜光学艺术（Translucent frosted glassmorphism, iridescent prism light refraction, soft pastel gradients, futuristic editorial art）",
-    "印象派与野兽派高饱和厚涂油画（Vibrant expressive impasto oil painting, rich textured brushstrokes, sunlit botanical gardens and coastal cliffs）",
-    "宇宙星云与极简科幻地平线（Minimalist sci-fi planetary horizon, colossal crescent planet in pastel twilight sky, lone traveler silhouette）",
-    "北欧静谧冬日与极地冰川光影（Nordic arctic minimalism, glacier ice formations, soft pink polar dawn, calm reflective fjord waters）"
-]
+ROLES = {
+    "hero": "封面主视觉，最鲜明的主题轮廓",
+    "minimal": "日常极简，减少元素，保留主题识别点",
+    "shadow": "暗部层次或低亮度版本",
+    "light": "增强局部光感，OLED 仍以纯黑为主",
+    "detail": "局部特写，展现独特纹理或笔触",
+    "wide": "拉远或缩小图形，展示整体空间关系",
+    "accent": "改变点缀色的分布或主次关系",
+    "home": "桌面版，中部也保持低细节和低对比",
+    "experimental": "以非常规视角或构成重新表达核心意象",
+}
 
-def _load_history() -> List[str]:
-    if os.path.exists(HISTORY_FILE):
-        try:
-            with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                return data if isinstance(data, list) else []
-        except Exception:
-            return []
-    return []
+SYSTEM_PROMPT = """你为全球手机用户策划原创付费壁纸合集。输出一个 JSON 对象。
+根据指定方向与媒介，构思一个具体使用场景和目标人群，为其设计一套可辨认的原创视觉系列。
+避免重复历史中的主体、环境和构图组合，即使换色或改名也算重复。抽象题材用形态、层次关系代替实物和地点。
+避免现成 IP、品牌标识、文字、数字、界面、人物正脸、手部特写和复杂人群。画面应适合全年龄用户。
+保留纵向中心区域的关键细节，适应窄屏裁切。顶部三分之一低细节，避免高亮干扰白色时间显示。
+按媒介决定光照和背景，只有题材需要时才出现天空、地平线、雾气或体积光。
 
-def _save_history(history: List[str]):
-    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(history[-300:], f, ensure_ascii=False, indent=2)
+字段要求：
+theme_name 为 4 至 7 个汉字，en_title 为 2 至 5 个英文单词，两者都要原创且简短。
+audience 用一句中文描述具体用户和使用动机。
+subject、setting、palette、composition 分别用简短英文概括核心主体、环境、2 至 4 个主色、标志性构图。
+anchor 为 12 至 28 词英文短语，写明指定媒介、可见主体特征与共同色板，供九张图共用，不限定镜头和亮度。
+shots 为对象，严格使用给定的九个英文键，每个值是 15 至 35 词的独立英文画面描述，接在 anchor 之后。
+每张都写出具体可见的环境、构图、材质或光影变化，至少两个维度有区别。避免只换形容词或写用途。
+anchor 和 shots 仅写画面，不写设备、用途、尺寸、禁令或角色键名。程序统一补充顶部布局、画幅和无文字约束。
+en_description 用 1 至 2 句自然英文说明画面特色及不同版本的用途，不虚构实拍来源、设备认证或原生分辨率。
+tags 为 6 个不同的英文搜索短语，覆盖具体主体、风格、配色和用途，避免无关系统版本和泛词堆砌。
+xhs_copy 为中文字符串，含 emoji 标题、种草短句、下方闲置商品拍下秒发 9 张 4K 无水印原图的引导和 5 个中文标签。
+"""
 
-def record_generated_theme(theme_name: str, en_title: str):
-    """仅在壁纸真正生成成功后记录主题，避免失败任务占用历史名额。"""
+
+def _load_history() -> list:
+    path = Path(HISTORY_FILE)
+    if not path.exists():
+        return []
+    history = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(history, list):
+        raise ValueError("history.json 应为列表")
+    return history
+
+
+def record_generated_theme(theme_name: str, en_title: str, creative: dict | None = None):
+    """九张生成成功后记录。兼容原有的双参数调用及字符串历史。"""
     history = _load_history()
-    history.append(f"{theme_name} ({en_title})")
-    _save_history(history)
+    title = f"{theme_name} ({en_title})"
+    history.append({"title": title, **creative} if creative else title)
+    path = Path(HISTORY_FILE)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        temp_path = Path(tmp.name)
+    try:
+        temp_path.write_text(json.dumps(history[-300:], ensure_ascii=False, indent=2), encoding="utf-8")
+        temp_path.replace(path)
+    finally:
+        temp_path.unlink(missing_ok=True)
 
-def _normalize_copy(raw_copy: Any) -> str:
-    if isinstance(raw_copy, str):
-        return raw_copy.strip()
-    if isinstance(raw_copy, dict):
-        parts = []
-        for v in raw_copy.values():
-            parts.append(" ".join(str(x) for x in v) if isinstance(v, list) else str(v))
-        return "\n\n".join(parts).strip()
-    return str(raw_copy).strip()
 
-def discover_and_generate_plan() -> Dict[str, Any]:
+def _key(value: str) -> str:
+    return re.sub(r"[\W_]+", "", value.casefold())
+
+
+def _required(data: dict, field: str) -> str:
+    value = data.get(field)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} 必须是非空字符串")
+    return value.strip()
+
+
+def _check_history(history, theme, title, creative):
+    for entry in history:
+        name = entry.get("title", "") if isinstance(entry, dict) else entry
+        zh, _, en = name.partition("(")
+        if _key(zh) == _key(theme) or _key(en) == _key(title):
+            raise ValueError(f"标题已使用：{name}，请重新构思")
+        if isinstance(entry, dict) and all(
+            _key(entry.get(field, "")) == _key(creative[field])
+            for field in ("subject", "setting")
+        ):
+            raise ValueError(f"主体和环境已重复：{creative['subject']} / {creative['setting']}")
+
+
+def _build_plan(data, track, medium, history):
+    if not isinstance(data, dict) or not isinstance(data.get("shots"), dict):
+        raise ValueError("必须输出包含 shots 对象的完整方案")
+    theme = _required(data, "theme_name")
+    title = _required(data, "en_title")
+    creative = {"track": track.name, "medium": medium}
+    for field in ("audience", "subject", "setting", "palette", "composition"):
+        creative[field] = _required(data, field)
+    _check_history(history, theme, title, creative)
+
+    tags = data.get("tags")
+    if not isinstance(tags, list) or not all(isinstance(tag, str) and tag.strip() for tag in tags):
+        raise ValueError("tags 必须是英文字符串列表")
+    tags = list(dict.fromkeys(tag.strip().lower() for tag in tags))
+    if len(tags) != 6:
+        raise ValueError("tags 必须有 6 个不同的英文搜索短语")
+
+    anchor = _required(data, "anchor")
+    prompts = []
+    seen = set()
+    for role in ROLES:
+        shot = _required(data["shots"], role)
+        if _key(shot) in seen:
+            raise ValueError(f"{role} 画面描述与前面重复")
+        seen.add(_key(shot))
+        scene = f"{anchor}. {shot}"
+        if len(scene.split()) > 75 or not re.search("[a-zA-Z]", shot):
+            raise ValueError(f"{role} 请使用简洁英文，anchor 和单张描述合计不超过 75 词")
+        prompts.append(
+            f"{scene}. Vertical 9:16, full bleed, key details within the central width. "
+            f"Quiet low-contrast upper third with {track.upper}. No text, numbers or logos."
+        )
+    return {
+        "theme_name": theme,
+        "en_title": title,
+        "en_description": _required(data, "en_description"),
+        "tags": tags,
+        "prompts": prompts,
+        "xhs_copy": _required(data, "xhs_copy"),
+        "creative": creative,
+    }
+
+
+def discover_and_generate_plan() -> dict:
     api_key = os.getenv("LLM_API_KEY", "").strip()
-    base_url = os.getenv("LLM_BASE_URL", "https://deepseek.com").strip()
-    model = os.getenv("LLM_MODEL", "deepseek-chat").strip()
-
     if not api_key:
         raise ValueError("未配置 LLM_API_KEY，请检查 .env 文件")
 
-    client = OpenAI(api_key=api_key, base_url=base_url)
+    client = OpenAI(api_key=api_key, base_url=os.getenv("LLM_BASE_URL", "https://deepseek.com").strip())
     history = _load_history()
-
-    selected_track = random.choice(GLOBAL_AESTHETIC_TRACKS)
-    random_seed = random.randint(10000, 99999)
-    current_date = datetime.now().strftime("%Y-%m-%d")
-
-    system_prompt = (
-        "你是一位服务于全球顶尖数字艺术与独立付费壁纸站（面向欧美、日韩及全球 iOS 审美用户）的艺术总监兼 FLUX 提示词架构师。\n"
-        "请根据给定的宏观美学赛道，**完全自由发挥创造力**，独立发明一个极具商业售卖价值、绝不落俗套的 9 张手机锁屏壁纸合集，并严格输出 JSON。\n\n"
-        "【商业级 FLUX 提示词铁律（必须 100% 遵守）】\n"
-        "1. 绝不出现死白背景与界面文字：严禁在英文提示词中出现 'lockscreen'、'clock'、'time'、'UI'、'empty space' 或 'negative space'（否则 AI 会把时间数字画进图里，或导致背景死白）。\n"
-        "2. 顶部自然留白写法：统一通过描绘【上方三分之一为开阔柔和的渐变天空/深邃暗调夜空/淡薄云雾】实现自然留白，视觉主体放在画面中下部。\n"
-        "3. 规避模型穿帮短板：严禁出现人物正脸、手部特写、复杂多人物。聚焦于自然奇观、建筑几何、抽象光影、静谧剪影与材质纹理。\n"
-        "4. 全套 9 张必须围绕同一个原创核心主题与统一高级色板展开，通过切换不同景别、角度与光影层次形成完整的视觉叙事。\n\n"
-        "5. 安全审核铁律：提示词必须使用纯净、客观的自然风景、建筑几何或光影色彩词汇，严禁出现任何可能触发内容审核误判的模糊词汇（如 intimate, bare, curves, flesh, blood, dark abyss 等）。\n\n"
-        "【JSON 输出字段（同时兼顾国内小红书与海外独立站入库）】\n"
-        "1. 'theme_name': 4~7个字的唯美中文主题名，严禁与历史主题重复。\n"
-        "2. 'en_title': 2~5个英文单词的高级感英文系列标题（例如：'Obsidian Gold Horizon'、'Solitude in Terracotta'），用于海外壁纸站上架。\n"
-        "3. 'en_description': 1~2句优雅的英文商品介绍（适合 Gumroad / 海外独立站展示）。\n"
-        "4. 'tags': 包含 6 个英文 SEO 标签的列表（如 ['minimalist', 'oled', '4k', 'aesthetic', 'ios18', 'architecture']）。\n"
-        "5. 'prompts': 包含 9 个英文提示词的列表，每个 50~75 词，必须包含细腻的材质、光影和色彩分级描述，并以 'expansive soft atmospheric sky in the upper third, main subject positioned in the lower half, vertical 9:16 composition, volumetric lighting, fine art aesthetic, pure artwork with no text and no numbers' 结尾。\n"
-        "6. 'xhs_copy': 纯字符串格式的小红书爆款种草文案（含带Emoji吸睛标题 + 高级感短句 + 引导点击下方闲置商品拍下秒发9张4K无水印原图话术 + 5个中文标签）。"
-    )
-
-    user_prompt = (
-        f"当前日期：{current_date} | 创意随机因子：#{random_seed}\n"
-        f"本次宏观美学赛道方向：【{selected_track}】\n"
-        f"注意：不要局限于常规套路，请在这个赛道下自由构思一个耳目一新的具体视觉意象！\n"
-        f"历史已生成过的主题（严禁重复）：{', '.join(history[-40:]) if history else '无'}\n"
-        "请立即输出完整 JSON。"
-    )
-
-    resp = client.chat.completions.create(
-        model=model,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ],
-        response_format={"type": "json_object"},
-        temperature=1.0
-    )
-
-    plan = json.loads(resp.choices[0].message.content)
-    theme_name = str(plan.get("theme_name", "极简光影壁纸")).strip()
-    en_title = str(plan.get("en_title", "Aesthetic Horizon")).strip()
-    en_description = str(plan.get("en_description", "Curated 4K mobile wallpaper collection.")).strip()
-    tags = plan.get("tags", ["4k", "wallpaper", "minimalist"])
-    prompts = plan.get("prompts", [])
-    xhs_copy = _normalize_copy(plan.get("xhs_copy", ""))
-
-    if not isinstance(prompts, list) or len(prompts) < 9:
-        raise ValueError(f"提示词数量不足 9 条: {len(prompts)}")
-
-    return {
-        "theme_name": theme_name,
-        "en_title": en_title,
-        "en_description": en_description,
-        "tags": tags,
-        "prompts": prompts[:9],
-        "xhs_copy": xhs_copy
+    track, medium = choose_direction(history)
+    brief = {
+        "方向": track.name,
+        "媒介": medium,
+        "顶部处理": track.upper,
+        "九张分工": ROLES,
+        "近期作品": history[-40:],
     }
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": json.dumps(brief, ensure_ascii=False)},
+    ]
+    for attempt in range(3):
+        response = client.chat.completions.create(
+            model=os.getenv("LLM_MODEL", "deepseek-chat").strip(),
+            messages=messages,
+            response_format={"type": "json_object"},
+            temperature=1.0,
+        )
+        content = response.choices[0].message.content or ""
+        try:
+            return _build_plan(json.loads(content), track, medium, history)
+        except ValueError as error:
+            if attempt == 2:
+                raise
+            messages.append({"role": "assistant", "content": content})
+            messages.append({"role": "user", "content": f"校验失败：{error}。请修正并重新输出完整 JSON。"})
