@@ -2,7 +2,7 @@ import os
 import re
 from datetime import datetime
 from trend_engine import discover_and_generate_plan, record_generated_theme
-from image_studio import generate_single_wallpaper, render_lockscreen_preview, render_cover_grid
+from image_studio import WallpaperBatch, render_lockscreen_preview, render_cover_grid
 from delivery_engine import deliver_all
 
 def _safe_filename(name: str) -> str:
@@ -35,6 +35,7 @@ def main():
     watermark = os.getenv("WATERMARK_TEXT", "@每日壁纸美学").strip()
     raw_paths = []
     preview_paths = []
+    batch = WallpaperBatch((creative or {}).get("track", ""))
 
     print("2. 开始批量生成 9 张竖屏高清壁纸与锁屏样机图...")
     for idx, prompt in enumerate(prompts, 1):
@@ -42,12 +43,11 @@ def main():
         raw_path = os.path.join(raw_dir, f"wallpaper_{idx:02d}.jpg")
         preview_path = os.path.join(preview_dir, f"preview_{idx:02d}.jpg")
 
-        if generate_single_wallpaper(prompt, raw_path):
-            render_lockscreen_preview(raw_path, preview_path, watermark)
-            raw_paths.append(raw_path)
-            preview_paths.append(preview_path)
-        else:
-            print(f"   [警告] 第 {idx} 张生成失败，已跳过。")
+        if not batch.generate(prompt, raw_path):
+            raise RuntimeError(f"第 {idx} 张未能生成合格作品，本套停止发布")
+        render_lockscreen_preview(raw_path, preview_path, watermark)
+        raw_paths.append(raw_path)
+        preview_paths.append(preview_path)
 
     if len(raw_paths) == 9:
         record_generated_theme(theme_name, en_title, creative)
@@ -59,7 +59,7 @@ def main():
         print(f"\n本地生成完成！输出目录：{output_dir}")
         deliver_all(output_dir, plan, raw_paths, preview_paths, cover_path, copy_path, cover_en_path)
     else:
-        print(f"\n[防残次熔断] 本次仅生成 {len(raw_paths)}/9 张（账号每日额度已耗尽），已自动跳过发布与飞书通知。")
+        raise RuntimeError(f"本套仅有 {len(raw_paths)}/9 张，停止发布")
 
 
 if __name__ == "__main__":

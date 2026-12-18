@@ -2,3 +2,4 @@ requests
 python-dotenv
 Pillow
 openai
+opencv-contrib-python-headless==4.12.0.88

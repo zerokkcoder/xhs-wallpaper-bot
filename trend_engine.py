@@ -19,16 +19,18 @@ ROLES = {
     "light": "增强局部光感，OLED 仍以纯黑为主",
     "detail": "局部特写，展现独特纹理或笔触",
     "wide": "拉远或缩小图形，展示整体空间关系",
-    "accent": "改变点缀色的分布或主次关系",
+    "accent": "保持主体轮廓完整，以局部反射或材质对比引入第二主色，焦点靠近中轴",
     "home": "桌面版，中部也保持低细节和低对比",
-    "experimental": "以非常规视角或构成重新表达核心意象",
+    "finale": "收尾画面，以单一清晰轮廓和新的光线方向表达核心意象",
 }
 
 SYSTEM_PROMPT = """你为全球手机用户策划原创付费壁纸合集。输出一个 JSON 对象。
 根据指定方向与媒介，构思一个具体使用场景和目标人群，为其设计一套可辨认的原创视觉系列。
 避免重复历史中的主体、环境和构图组合，即使换色或改名也算重复。抽象题材用形态、层次关系代替实物和地点。
 避免现成 IP、品牌标识、文字、数字、界面、人物正脸、手部特写和复杂人群。画面应适合全年龄用户。
-保留纵向中心区域的关键细节，适应窄屏裁切。顶部三分之一低细节，避免高亮干扰白色时间显示。
+先根据题材选择九种有辨识度的画面。抽象设计改变形态和色块关系，风景改变前中远景，静物改变姿态与光源。
+主焦点在画面横向中央六成内，完整轮廓与左右边缘保持距离。顶部三分之一平静且偏暗，便于阅读白色时间。
+hero 用清晰完整的主体建立系列风格。每张的主体形状或空间排列应有差异，避免连续多张相同的居中近景。
 按媒介决定光照和背景，只有题材需要时才出现天空、地平线、雾气或体积光。
 
 字段要求：
@@ -123,7 +125,8 @@ def _build_plan(data, track, medium, history):
         if len(scene.split()) > 75 or not re.search("[a-zA-Z]", shot):
             raise ValueError(f"{role} 请使用简洁英文，anchor 和单张描述合计不超过 75 词")
         prompts.append(
-            f"{scene}. Vertical 9:16, full bleed, key details within the central width. "
+            f"{scene.rstrip('.')}. Vertical full bleed, clear focal shape in the middle or lower half, "
+            "comfortably framed with open margins on both sides. "
             f"Quiet low-contrast upper third with {track.upper}. No text, numbers or logos."
         )
     return {
@@ -145,11 +148,21 @@ def discover_and_generate_plan() -> dict:
     client = OpenAI(api_key=api_key, base_url=os.getenv("LLM_BASE_URL", "https://deepseek.com").strip())
     history = _load_history()
     track, medium = choose_direction(history)
+    roles = ROLES.copy()
+    if track.name in {"液态玻璃与光学折射", "高级三维材质", "OLED 暗黑极简"}:
+        roles.update(
+            detail="用一处连续曲面展示边缘与反射，控制亮部，避免密集碎点和成团气泡",
+            finale="独立的完整形体与柔和投影形成呼应，用大块暗部衬托轮廓，控制零碎高光",
+        )
+    elif track.name in {"渐变与流体抽象", "包豪斯与现代几何设计"}:
+        roles.update(detail="以两种色块交界的纹理为焦点", wide="舒展的大色面与少量几何形态")
+    elif "风光" in track.name or "旅行" in track.name or "海洋" in track.name:
+        roles.update(detail="以前景自然纹理引向远景", finale="换到俯视角度，以环境中的自然线条收尾")
     brief = {
         "方向": track.name,
         "媒介": medium,
         "顶部处理": track.upper,
-        "九张分工": ROLES,
+        "九张分工": roles,
         "近期作品": history[-40:],
     }
     messages = [

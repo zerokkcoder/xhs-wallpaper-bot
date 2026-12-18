@@ -2,20 +2,16 @@ name: Daily 4K Wallpaper Auto Pipeline
 
 on:
   schedule:
-    # 每天北京时间 08:30、10:00、11:30、13:00、15:00、17:00、19:00、21:00、22:30 自动触发（共9次，刚好用满2个账号每日免费额度）
-    - cron: '30 0 * * *'
-    - cron: '0 2 * * *'
-    - cron: '30 3 * * *'
-    - cron: '0 5 * * *'
-    - cron: '0 7 * * *'
-    - cron: '0 9 * * *'
-    - cron: '0 11 * * *'
-    - cron: '0 13 * * *'
-    - cron: '30 14 * * *'
+    # 北京时间 08:30、11:30、14:30、17:30、20:30，一次一套
+    - cron: '30 0,3,6,9,12 * * *'
   workflow_dispatch: # 支持随时在 GitHub 网页端手动点击运行
 
 permissions:
   contents: write
+
+concurrency:
+  group: wallpaper-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   generate-and-deliver:
@@ -23,6 +19,8 @@ jobs:
     steps:
       - name: 1. 拉取最新代码与去重历史
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: 2. 安装中文字体（确保锁屏日期与九宫格标题正常渲染）
         run: |
@@ -62,6 +60,6 @@ jobs:
           git config --local user.name "github-actions[bot]"
           date -u +"%Y-%m-%dT%H:%M:%SZ" > .last_run.txt
           git add history.json .last_run.txt
-          git commit -m "chore: update history & heartbeat" || true
-          git pull --rebase origin main || true
-          git push || true
+          git commit -m "chore: update history & heartbeat"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

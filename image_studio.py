@@ -1,11 +1,12 @@
 import os
-import re
+import secrets
 import base64
 from io import BytesIO
 from datetime import datetime
 from typing import List
 import requests
 from dotenv import load_dotenv
+from wallpaper_quality import SIZE, enhance_to_4k, inspect_candidate
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 _ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
@@ -15,12 +16,6 @@ load_dotenv(_ENV_PATH, override=True)
 def _log(msg: str):
     """实时刷新标准输出，确保 GitHub Actions 能完整显示日志"""
     print(msg, flush=True)
-
-
-def _mask_id(account_id: str) -> str:
-    if len(account_id) <= 8:
-        return account_id
-    return f"{account_id[:4]}...{account_id[-4:]}"
 
 
 def get_font(size: int) -> ImageFont.FreeTypeFont:
@@ -45,115 +40,105 @@ def _text_w(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont) 
     return b[2] - b[0]
 
 
-def _enhance_to_4k(im: Image.Image) -> Image.Image:
-    im = im.convert("RGB")
-    w, h = im.size
-    tw = int(h * (9 / 16))
-    if tw <= w:
-        left = (w - tw) // 2
-        im = im.crop((left, 0, left + tw, h))
-    else:
-        th = int(w * (16 / 9))
-        top = (h - th) // 2
-        im = im.crop((0, top, w, top + th))
-    im_4k = im.resize((2160, 3840), Image.Resampling.LANCZOS)
-    return im_4k.filter(ImageFilter.UnsharpMask(radius=1.8, percent=115, threshold=3))
+KLEIN = "@cf/black-forest-labs/flux-2-klein-4b"
 
 
-def _sanitize_prompt_for_cf(prompt: str) -> str:
-    """按单词边界过滤易触发 Cloudflare 审核器误判的敏感/隐喻英文词汇"""
-    risky_words = [
-        "intimate", "sensual", "flesh", "naked", "nude", "bare", "skin",
-        "curves", "curvy", "erotic", "seductive", "passion", "desire",
-        "blood", "bleeding", "darkness", "abyss", "skull", "dead", "death"
-    ]
-    pattern = r"\b(" + "|".join(re.escape(w) for w in risky_words) + r")\b"
-    cleaned = re.sub(pattern, "serene", prompt, flags=re.IGNORECASE)
-    return re.sub(r"\s+", " ", cleaned).strip()
+class WallpaperBatch:
+    """一套共用请求预算、合格样本和首张风格参考。"""
+
+    def __init__(self, track):
+        ids = os.getenv("CF_ACCOUNT_IDS") or os.getenv("CF_ACCOUNT_ID") or ""
+        tokens = os.getenv("CF_API_TOKENS") or os.getenv("CF_API_TOKEN") or ""
+        account_ids = [item.strip().strip("'\"") for item in ids.split(",")]
+        api_tokens = [item.strip().strip("'\"") for item in tokens.split(",")]
+        if len(account_ids) != len(api_tokens) or not all(account_ids + api_tokens):
+            raise ValueError("请按相同顺序配置 CF_ACCOUNT_IDS 和 CF_API_TOKENS")
+        self.accounts = list(zip(account_ids, api_tokens))
+        self.track = track
+        self.accepted = []
+        self.reference = None
+        self.requests_left = 18
+        self.disabled = set()
+        self.cursor = 0
+
+    def _request(self, prompt, reference):
+        files = {
+            "prompt": (None, prompt),
+            "width": (None, str(SIZE[0])),
+            "height": (None, str(SIZE[1])),
+            "seed": (None, str(secrets.randbelow(2**31))),
+        }
+        if reference:
+            files["input_image_0"] = ("style.jpg", reference, "image/jpeg")
+            files["prompt"] = (None, "Use image 0 for palette and materials only. New composition: " + prompt)
+
+        reserved = 8 - len(self.accepted)
+        for _ in self.accounts:
+            index = self.cursor
+            self.cursor = (index + 1) % len(self.accounts)
+            if index in self.disabled or self.requests_left <= reserved:
+                continue
+            account, token = self.accounts[index]
+            self.requests_left -= 1
+            try:
+                response = requests.post(
+                    f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{KLEIN}",
+                    headers={"Authorization": f"Bearer {token}"},
+                    files=files,
+                    timeout=120,
+                )
+                if response.status_code in (401, 403, 429):
+                    self.disabled.add(index)
+                    _log(f"[CF] 账号 #{index + 1} HTTP {response.status_code}，本套停用")
+                    continue
+                if not response.ok:
+                    _log(f"[CF] 账号 #{index + 1} HTTP {response.status_code}")
+                    if response.status_code < 500:
+                        return None
+                    continue
+                if response.headers.get("Content-Type", "").startswith("image/"):
+                    content = response.content
+                else:
+                    content = base64.b64decode(response.json()["result"]["image"])
+                with Image.open(BytesIO(content)) as image:
+                    return image.convert("RGB")
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                _log(f"[CF] 账号 #{index + 1} 返回异常 {type(error).__name__}")
+        return None
+
+    def generate(self, prompt, save_path):
+        position = len(self.accepted) + 1
+        original = prompt
+        # 给尚未生成的每一张至少保留一次机会。
+        for attempt in range(3):
+            if self.requests_left <= 9 - position or len(self.disabled) == len(self.accounts):
+                return False
+            reference = self.reference if position in (3, 4, 7) and attempt == 0 else None
+            image = self._request(prompt, reference)
+            if image is None:
+                continue
+            reason = inspect_candidate(image, self.accepted, self.track)
+            if reason:
+                _log(f"[质检] 第 {position} 张候选 {attempt + 1} 未通过：{reason}")
+                correction = {
+                    "焦点偏出窄屏": "Pull back, center the whole focal shape and leave broad side margins.",
+                    "暗部高光过密": "Simplify to a single smooth form with broad reflections and soft highlights.",
+                    "套内画面近似重复": "Change the viewpoint and scale, creating a clearly different silhouette.",
+                }.get(reason, "Create a distinct focal shape with clean contours and clear tonal separation.")
+                prompt = f"{correction} {original}"
+                continue
+            if position == 1:
+                buffer = BytesIO()
+                image.resize((288, 512), Image.Resampling.LANCZOS).save(buffer, "JPEG", quality=92)
+                self.reference = buffer.getvalue()
+            enhance_to_4k(image).save(save_path, "JPEG", quality=98, subsampling=0)
+            _log(f"[入选] 第 {position} 张，剩余 {self.requests_left} 次请求")
+            return True
+        return False
 
 
 def generate_single_wallpaper(prompt: str, save_path: str) -> bool:
-    # 支持多账号逗号分隔轮询，同时向下兼容单账号配置
-    ids_raw = os.getenv("CF_ACCOUNT_IDS") or os.getenv("CF_ACCOUNT_ID") or ""
-    tokens_raw = os.getenv("CF_API_TOKENS") or os.getenv("CF_API_TOKEN") or ""
-
-    account_ids = [x.strip().strip('"').strip("'") for x in ids_raw.split(",") if x.strip()]
-    api_tokens = [x.strip().strip('"').strip("'") for x in tokens_raw.split(",") if x.strip()]
-
-    if not account_ids or len(account_ids) != len(api_tokens):
-        _log(
-            f"    [配置错误] Cloudflare 账号与 Token 数量不匹配或为空: "
-            f"ids={len(account_ids)}, tokens={len(api_tokens)}, env_path={_ENV_PATH}"
-        )
-        return False
-
-    _log(f"    [CF 配置检查] 已加载 {len(account_ids)} 个 Cloudflare 账号")
-
-    host = "api.cloudflare.com"
-    safe_base = _sanitize_prompt_for_cf(prompt)
-    attempts = [
-        safe_base,
-        f"Family-friendly artwork. {safe_base}",
-    ]
-
-    for acc_idx, (account_id, api_token) in enumerate(zip(account_ids, api_tokens)):
-        acc_tag = f"账号 #{acc_idx + 1} ({_mask_id(account_id)})"
-        url = f"https://{host}/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-        headers = {
-            "Authorization": f"Bearer {api_token}",
-            "Content-Type": "application/json",
-        }
-
-        for idx, final_prompt in enumerate(attempts):
-            try:
-                _log(f"    [请求生图] {acc_tag} | 尝试 #{idx + 1}")
-                # FLUX.1-schnell 官方推荐 4 步，画质一致且每日免费额度翻倍
-                resp = requests.post(
-                    url,
-                    json={"prompt": final_prompt, "steps": 4},
-                    headers=headers,
-                    timeout=90,
-                )
-
-                if resp.status_code == 200:
-                    content_type = resp.headers.get("Content-Type", "")
-                    if "image/" in content_type:
-                        img_bytes = resp.content
-                    else:
-                        try:
-                            data = resp.json()
-                        except Exception as je:
-                            _log(f"    [响应解析失败] {acc_tag} | 200 但 JSON 解析失败: {je} | 内容: {resp.text[:300]}")
-                            continue
-                        b64 = data.get("result", {}).get("image")
-                        if not b64:
-                            _log(f"    [响应无图] {acc_tag} | 200 但缺少 result.image | 内容: {resp.text[:300]}")
-                            continue
-                        img_bytes = base64.b64decode(b64)
-
-                    with Image.open(BytesIO(img_bytes)) as im:
-                        _enhance_to_4k(im).save(save_path, "JPEG", quality=98, subsampling=0)
-                    _log(f"    [生图成功] {acc_tag} | 已保存至 {save_path}")
-                    return True
-
-                full_err = resp.text
-                err_preview = full_err[:500]
-                if resp.status_code == 429:
-                    _log(f"    [HTTP 429 限流/额度] {acc_tag} | 完整响应: {full_err}")
-                    _log(f"    [额度切换] {acc_tag} 不可用，尝试下一个账号...")
-                    break
-
-                _log(f"    [Cloudflare 异常] {acc_tag} | HTTP {resp.status_code} | 响应: {err_preview}")
-                if resp.status_code == 400 and "NSFW" in full_err and idx == 0:
-                    _log("    [自动恢复] 正在按原主题重试...")
-                    continue
-                break
-            except Exception as e:
-                _log(f"    [Cloudflare 请求异常] {acc_tag} | {type(e).__name__}: {e}")
-                break
-
-    _log("    [提示] 所有 Cloudflare 账号本次均未成功出图，请查看上方各账号的 HTTP 状态码与完整响应。")
-    return False
+    return WallpaperBatch("").generate(prompt, save_path)
 
 
 def _draw_iphone_screen(raw_4k_path: str, watermark: str) -> Image.Image:
