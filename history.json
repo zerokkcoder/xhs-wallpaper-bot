@@ -128,5 +128,49 @@
     "title": "潮汐提灯 (Tide-Borne Lanterns)",
     "theme_name": "潮汐提灯",
     "en_title": "Tide-Borne Lanterns"
+  },
+  {
+    "source": "continuation",
+    "source_id": "潮汐提灯 (Tide-Borne Lanterns)",
+    "planned_at": "2026-12-25T14:34:42.117676+08:00",
+    "styles": [
+      "史诗奇幻与魔法秘境",
+      "液态玻璃与光学折射"
+    ],
+    "track": "史诗奇幻与魔法秘境",
+    "immersive": false,
+    "medium": "digital fantasy environment painting with optical caustics and cinematic wet-surface detail",
+    "audience": "喜欢潮汐、微光与奇幻秘境的手机壁纸用户；安静的上下区域便于放置锁屏时间和桌面图标。",
+    "subject": "a shoal of tide-lanterns riding the flooded paddles and axle of a giant tide mill",
+    "setting": "an abandoned tide mill inside a wet basalt sea cave, black tidal shallows, violet dusk through a roof fissure",
+    "palette": "violet dusk, black water, turquoise vein glow, coral ember, pearl white",
+    "composition": "Full-bleed vertical series; quiet cavern roof above; diagonal spiral from black shallows through flooded paddles to high cave fissure.",
+    "story": "As flood tide turns a forgotten tide mill inside a basalt cave, tide-lanterns pass through its flooded paddles, spiral up the wet axle and escape through a roof fissure toward open water.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "layered",
+      "diagonal",
+      "radial",
+      "frame-within-frame",
+      "vertical-axis",
+      "negative-space",
+      "low-horizon"
+    ],
+    "scales": [
+      "wide",
+      "wide",
+      "close",
+      "medium",
+      "macro",
+      "wide",
+      "medium",
+      "wide",
+      "wide"
+    ],
+    "identity": "translucent bell-shaped tide-lanterns with turquoise vein-knots, coral ember cores and trailing pearl filaments; violet-dusk black shallows and wet basalt sea caves",
+    "title": "潮轮转灯 (The Tide Wheel Turns the Lanterns)",
+    "theme_name": "潮轮转灯",
+    "en_title": "The Tide Wheel Turns the Lanterns"
   }
 ]
