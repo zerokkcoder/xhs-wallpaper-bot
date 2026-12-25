@@ -28,7 +28,7 @@ xhs-wallpaper-bot/
 
 **多样性校验**要求最近三套使用不同的主美学与总体构图，避开近 24 套中相似的主体和环境或故事组合，检查保留历史中的中英文标题重复或近似。九张图共享媒介、色板、光线与叙事，至少有三种景别、五种布局，连续两张的布局不同，且每个场景描述不同。候选图继续做轮廓近似质检。策划校验最多尝试四次，仍失败就停止本次生图。
 
-日常直接运行 `python main.py`。本地用 `python main.py --plan-only --idea "续写《云阶寄信》，保留银色围巾和空中铁路，改成雨夜送信"` 可只查看策划。GitHub Actions 手动运行时可填同样的一句话，留空和定时执行时都自动选题。
+日常直接运行 `python main.py`。本地用 `python main.py --plan-only --idea "续写《云阶寄信》，保留银色围巾和空中铁路，改成雨夜送信"` 可只查看策划。GitHub Actions 定时运行和手动运行均自动选题。
 
 创作流程借鉴 [wallpaper-explorer](https://github.com/chen0610/wallpaper-explorer) 的探索到系列流程，以及 [wallpaper-studio](https://github.com/chen0610/wallpaper-studio) 的差异化视觉方向和屏幕安全区。
 
