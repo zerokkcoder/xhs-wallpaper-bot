@@ -41,5 +41,92 @@
     "title": "冬枝藏光 (Light Kept in Winter Branches)",
     "theme_name": "冬枝藏光",
     "en_title": "Light Kept in Winter Branches"
+  },
+  {
+    "source": "holiday",
+    "source_id": "new-year-2027",
+    "planned_at": "2026-12-25T13:56:30.216530+08:00",
+    "styles": [
+      "极简建筑与空间光影",
+      "液态玻璃与光学折射"
+    ],
+    "track": "极简建筑与空间光影",
+    "immersive": false,
+    "medium": "vertical architectural photography with optical-glass rendering and subtle film grain",
+    "audience": "适合全年龄在新年更换锁屏与桌面壁纸，也适合喜欢暖光建筑、安静仪式感与克制色彩的人；不靠节日标语，只用第一道光开启一年。",
+    "subject": "monolithic doorway, circular mirror pool, first sunrise beam, tiny pale-coated walker",
+    "setting": "colossal terracotta courtyard beneath a cobalt dawn sky",
+    "palette": "deep cobalt blue, burnt terracotta, molten gold, ice blue, faint coral refraction",
+    "composition": "vertical-axis framing from quiet cobalt sky through the doorway and circular pool to a foreground stone step",
+    "story": "The year's first sunrise crosses a stone threshold and travels over a mirror pool, warming cold glass before dissolving into sky.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "layered",
+      "diagonal",
+      "edge-led",
+      "low-horizon",
+      "frame-within-frame",
+      "negative-space",
+      "high-horizon"
+    ],
+    "scales": [
+      "wide",
+      "abstract",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "wide"
+    ],
+    "title": "晨光越过门槛 (First Light Crosses the Threshold)",
+    "theme_name": "晨光越过门槛",
+    "en_title": "First Light Crosses the Threshold"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-25T14:11:27.638092+08:00",
+    "styles": [
+      "深海与森林生物荧光",
+      "液态玻璃与光学折射"
+    ],
+    "track": "深海与森林生物荧光",
+    "immersive": false,
+    "medium": "night-glow environmental illustration with glassy optical refraction, cinematic fantasy lighting and soft bloom",
+    "audience": "适合全年龄观众在夜间更换壁纸，尤其是喜欢海洋奇想、安静暮色与不遮挡时间及图标的朋友，可整套轮换锁屏和桌面。",
+    "subject": "a shoal of translucent tide-lanterns with turquoise vein-knots, coral ember cores and trailing pearl filaments",
+    "setting": "a hidden sea cave and black-water tidal shallows beneath a violet dusk",
+    "palette": "sapphire and turquoise bioluminescence, coral ember accents, pearl white, violet dusk and wet basalt black",
+    "composition": "full-bleed vertical series with a quiet upper strip; a luminous path leads from low foreground to open water through varied scales and angles",
+    "story": "At lowest tide, tide-lanterns leave their hidden cave, drift across black shallows, and multiply in reflections until they light a route into open water.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "layered",
+      "diagonal",
+      "frame-within-frame",
+      "low-horizon",
+      "radial",
+      "edge-led",
+      "vertical-axis"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "wide"
+    ],
+    "identity": "translucent bell-shaped tide-lanterns with turquoise vein-knots, coral ember cores and trailing pearl filaments; violet-dusk black shallows and wet basalt sea caves",
+    "title": "潮汐提灯 (Tide-Borne Lanterns)",
+    "theme_name": "潮汐提灯",
+    "en_title": "Tide-Borne Lanterns"
   }
 ]
