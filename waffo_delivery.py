@@ -11,15 +11,18 @@ PROJECT_DIR = Path(__file__).resolve().parent
 
 class PublishedProduct(TypedDict):
     waffo_product_id: str
-    waffo_environment: Literal["test"]
+    waffo_environment: Literal["test_mode", "live_mode"]
     price_cents: int
     currency: Literal["USD"]
 
 
 def check_waffo_settings() -> int:
+    environment = os.getenv("WAFFO_ENVIRONMENT", "").strip() or "test_mode"
+    if environment not in ("test_mode", "live_mode"):
+        raise ValueError("WAFFO_ENVIRONMENT must be test_mode or live_mode")
     for name in ("WAFFO_MERCHANT_ID", "WAFFO_PRIVATE_KEY"):
         if not os.getenv(name, "").strip():
-            raise ValueError(f"{name} is required to publish a Waffo test product")
+            raise ValueError(f"{name} is required to publish a Waffo product")
     if not shutil.which("node") or not (PROJECT_DIR / "node_modules/@waffo/pancake-ts").is_dir():
         raise RuntimeError("Install Node.js 22 or later and run npm ci in the bot repository")
 

@@ -48,6 +48,7 @@ jobs:
           CF_API_TOKENS: ${{ secrets.CF_API_TOKENS }}
           GH_ASSET_TOKEN: ${{ secrets.GH_ASSET_TOKEN }}
           GH_ASSET_REPO: ${{ secrets.GH_ASSET_REPO }}
+          WAFFO_ENVIRONMENT: ${{ vars.WAFFO_ENVIRONMENT || secrets.WAFFO_ENVIRONMENT || 'test_mode' }}
           WAFFO_MERCHANT_ID: ${{ secrets.WAFFO_MERCHANT_ID }}
           WAFFO_PRIVATE_KEY: ${{ secrets.WAFFO_PRIVATE_KEY }}
           WAFFO_STORE_ID: ${{ secrets.WAFFO_STORE_ID }}
@@ -55,8 +56,12 @@ jobs:
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
         run: |
+          case "$WAFFO_ENVIRONMENT" in
+            test_mode|live_mode) ;;
+            *) echo "::error::WAFFO_ENVIRONMENT must be test_mode or live_mode."; exit 1 ;;
+          esac
           if [[ -z "${WAFFO_MERCHANT_ID//[[:space:]]/}" || -z "${WAFFO_PRIVATE_KEY//[[:space:]]/}" ]]; then
-            echo "::error::Set WAFFO_MERCHANT_ID and WAFFO_PRIVATE_KEY from Waffo Test Mode in repository Actions Secrets."
+            echo "::error::Set WAFFO_MERCHANT_ID and WAFFO_PRIVATE_KEY for the configured Waffo environment in repository Actions Secrets."
             exit 1
           fi
           python main.py

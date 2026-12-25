@@ -156,7 +156,7 @@ def sync_to_github_release(
     ]
     product_image_url = _up(image_path, image_path.name, "image/jpeg")
     product = publish_waffo_pack(tag_name, title, description, product_image_url, price_cents)
-    print(f"    [Waffo 测试] 已创建商品 {product['waffo_product_id']}，原图 ZIP 由 GitHub Release 提供")
+    print(f"    [Waffo {product['waffo_environment']}] 已创建商品 {product['waffo_product_id']}，原图 ZIP 由 GitHub Release 提供")
     pack_meta = {
         "id": tag_name,
         "created_at": release["created_at"],
@@ -203,7 +203,7 @@ def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Di
     if pack_meta.get("preview_zip_url"):
         lines.append(f"**🖼️ 封面和样机预览 ZIP：** {pack_meta['preview_zip_url']}")
 
-    title_prefix = "【Waffo 测试】" if pack_meta.get("waffo_environment") == "test" else ""
+    title_prefix = "【Waffo 测试】" if pack_meta.get("waffo_environment") == "test_mode" else ""
     card = {
         "msg_type": "interactive",
         "card": {

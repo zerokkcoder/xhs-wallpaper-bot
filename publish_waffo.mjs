@@ -3,6 +3,10 @@ import { TaxCategory, WaffoPancake, WaffoPancakeError } from "@waffo/pancake-ts"
 
 async function publish() {
   const { packId, title, description, imageUrl, priceCents } = JSON.parse(readFileSync(0, "utf8"));
+  const environment = process.env.WAFFO_ENVIRONMENT?.trim() || "test_mode";
+  if (environment !== "test_mode" && environment !== "live_mode") {
+    throw new Error("WAFFO_ENVIRONMENT must be test_mode or live_mode.");
+  }
   const client = new WaffoPancake({
     merchantId: process.env.WAFFO_MERCHANT_ID.trim(),
     privateKey: process.env.WAFFO_PRIVATE_KEY.trim(),
@@ -15,7 +19,7 @@ async function publish() {
     ? stores.find(({ id }) => id === configuredStore)
     : stores.length === 1 ? stores[0] : undefined;
   if (!store) {
-    throw new Error("Select an active test store with WAFFO_STORE_ID when multiple stores are available.");
+    throw new Error("Select an active store with WAFFO_STORE_ID when multiple stores are available.");
   }
 
   const digits = String(priceCents).padStart(3, "0");
@@ -27,7 +31,7 @@ async function publish() {
     media: [{ type: "image", url: imageUrl, alt: title }],
     prices: { USD: { amount, taxCategory: TaxCategory.DigitalGoods } },
     metadata: { wallpaperPackId: packId },
-  }, { idempotencyKey: `wallpapercat-test-${packId}` });
+  }, { idempotencyKey: `wallpapercat-${environment === "live_mode" ? "prod" : "test"}-${packId}` });
 
   const confirmedAmount = /^(\d+)(?:\.(\d{1,2}))?$/.exec(product.prices?.USD?.amount ?? "");
   const confirmedCents = confirmedAmount &&
@@ -39,7 +43,7 @@ async function publish() {
 
   console.log(JSON.stringify({
     waffo_product_id: product.id,
-    waffo_environment: "test",
+    waffo_environment: environment,
     price_cents: priceCents,
     currency: "USD",
   }));
