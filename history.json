@@ -225,5 +225,59 @@
     "title": "三点钟，凳子去河边 (At Three, The Stools Go to the River)",
     "theme_name": "三点钟，凳子去河边",
     "en_title": "At Three, The Stools Go to the River"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-25T20:50:39.884814+08:00",
+    "styles": [
+      "中国工笔设色",
+      "莫卧儿细密画"
+    ],
+    "track": "中国工笔设色",
+    "immersive": false,
+    "style_family": "painting",
+    "creative_device": "change-of-scale",
+    "motifs": [
+      "enormous house sparrow",
+      "shrinking coral-rimmed rice bowl",
+      "long porcelain spoon",
+      "millet trail"
+    ],
+    "style_tradition": "China",
+    "medium": "gongbi fine-line color painting on matte rice paper",
+    "audience": "喜欢轻松奇想、明亮国风与日常幽默的手机用户，适合用来更新锁屏和桌面。",
+    "subject": "a household sparrow trading size with a coral-rimmed rice bowl at breakfast",
+    "setting": "a sunlit cream-tiled kitchen opening onto a small courtyard",
+    "palette": "rice-paper cream, celadon green, cinnabar red, ink black, millet gold",
+    "composition": "quiet cream upper wall; low-horizon diagonal millet trail links a tiny bowl to a giant sparrow, with safe central focal points",
+    "story": "Each peck doubles the sparrow and halves the bowl; the family ladles porridge back to strike a balance before breakfast becomes a granary.",
+    "creative_hook": "At breakfast, each millet grain a house sparrow pecks doubles the bird and halves the rice bowl, so the family must climb ladders and spoon porridge back into its beak to shrink both before the kitchen fills.",
+    "layouts": [
+      "low-horizon",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "frame-within-frame",
+      "high-horizon",
+      "edge-led",
+      "centered",
+      "radial"
+    ],
+    "scales": [
+      "wide",
+      "close",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "medium",
+      "medium"
+    ],
+    "identity": "coral-rimmed rice bowl, one plump house sparrow trading size with every peck, long porcelain spoon, millet trails, cream kitchen tiles, celadon and cinnabar accents",
+    "title": "一啄换一勺 (One Peck, One Spoonful)",
+    "theme_name": "一啄换一勺",
+    "en_title": "One Peck, One Spoonful"
   }
 ]
