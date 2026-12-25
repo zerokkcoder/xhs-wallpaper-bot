@@ -10,11 +10,15 @@ xhs-wallpaper-bot/
 ├── image_studio.py       # 模块2：免费生图 + iPhone锁屏预览图 + 九宫格首图海报排版
 └── main.py               # 主入口：串联全流程执行
 ```
-## 海外站的 Dodo 交付
+## 海外站的 Waffo 测试发布
 
-每个壁纸包的 4K 原图 ZIP 上传到独立的 Dodo Digital Files 权益，再创建绑定该权益的单次购买商品。发布时还会把英文九宫格封面等比放进 1200 × 1200 的 JPG，上传为 Dodo 商品图。GitHub Release 归档中英文封面、单张预览、两个独立的 ZIP 和公开元数据。`*_Preview_Pack.zip` 包含两张封面和 9 张样机预览。`*_4K_Pack.zip` 包含 9 张原图，下载后可单独从 Release 删除，再用于百度网盘交付。在删除之前，公开 Release 的访问者也能下载原图 ZIP。公开目录在 Dodo 商品创建成功后才更新，新增条目记录 `dodo_product_id` 和 `dodo_environment`，并将 Dodo 返回的实际价格写入 `price_cents`（最小货币单位）和 `currency`。
+GitHub Release 发布中英文封面、单张预览、商品图和两个独立 ZIP。`*_Preview_Pack.zip` 包含两张封面和 9 张样机预览，`*_4K_Pack.zip` 包含 9 张原图。英文九宫格封面优先用于生成 1200 × 1200 的 Waffo 商品图。原图 ZIP 留在 Release，供 wallpapercat 在确认付款后跳转下载，也可以从飞书通知下载用于百度网盘交付。公开 Release 的访问者可以直接下载 ZIP。
 
-- Actions Secret 使用 `DODO_PAYMENTS_API_KEY`。
-- `DODO_WALLPAPER_PRICE_CENTS` 使用仓库的 Actions Secret。填写实际售价对应的 USD 美分正整数，例如 `299`。
-- `DODO_PAYMENTS_ENVIRONMENT` 使用仓库的 Actions Secret。可设为 `test_mode` 使用测试密钥。两种模式都发布到配置的 GitHub 仓库并发送飞书通知。测试商品创建在 Dodo 测试环境，目录会记录商品环境，飞书卡片会标注【Dodo 测试】。默认模式为 `live_mode`。
-- 新目录同步会清理旧的下载字段。历史 Release 文件需要单独处理。
+Release 文件上传完成后，Bot 用 `@waffo/pancake-ts` 创建一次性测试商品。商品创建成功才更新配置仓库的 `catalog.json`，记录 `waffo_product_id`、`waffo_environment: "test"`、`price_cents` 和 `currency`，并发送带【Waffo 测试】标记的飞书通知。网站首页只展示正式商品，测试商品可用壁纸包详情直链访问。公开目录和公开元数据保留封面和预览链接。
+
+本地使用 Node.js 22 或更新版本，先在项目目录运行 `npm ci` 和 `pip install -r requirements.txt`，再运行 `python main.py`。本地变量写入已忽略的 `.env`。GitHub Actions 使用同名的仓库 Secrets。
+
+- `WAFFO_MERCHANT_ID` 和 `WAFFO_PRIVATE_KEY` 使用 Waffo 后台 API 与开发的测试商户凭据。
+- 只有一个活跃店铺时自动选择。多个活跃店铺时配置 `WAFFO_STORE_ID`。
+- `WAFFO_WALLPAPER_PRICE_CENTS` 可选，填写 USD 美分的正整数，默认 `299`（US$2.99）。
+- `GH_ASSET_REPO` 设为 wallpapercat 使用的 Release 和目录仓库 `zerokkcoder/wallpaper-assets`。

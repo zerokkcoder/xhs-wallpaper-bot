@@ -293,8 +293,8 @@ def render_cover_grid(preview_paths: List[str], output_cover_path: str, theme_na
     canvas.save(output_cover_path, "JPEG", quality=96)
 
 
-def render_dodo_product_image(cover_path: str, output_path: str):
-    """Place the full cover on a square background for Dodo checkout."""
+def render_square_product_image(cover_path: str, output_path: str):
+    """Place the full cover on a square background for the product image."""
     with Image.open(cover_path) as source:
         cover = ImageOps.exif_transpose(source).convert("RGB")
 

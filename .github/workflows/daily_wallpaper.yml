@@ -33,6 +33,12 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+
       - name: 4. 运行单套壁纸生成、真机套壳与自动交付
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -42,14 +48,15 @@ jobs:
           CF_API_TOKENS: ${{ secrets.CF_API_TOKENS }}
           GH_ASSET_TOKEN: ${{ secrets.GH_ASSET_TOKEN }}
           GH_ASSET_REPO: ${{ secrets.GH_ASSET_REPO }}
-          DODO_PAYMENTS_API_KEY: ${{ secrets.DODO_PAYMENTS_API_KEY }}
-          DODO_WALLPAPER_PRICE_CENTS: ${{ secrets.DODO_WALLPAPER_PRICE_CENTS }}
-          DODO_PAYMENTS_ENVIRONMENT: ${{ secrets.DODO_PAYMENTS_ENVIRONMENT }}
+          WAFFO_MERCHANT_ID: ${{ secrets.WAFFO_MERCHANT_ID }}
+          WAFFO_PRIVATE_KEY: ${{ secrets.WAFFO_PRIVATE_KEY }}
+          WAFFO_STORE_ID: ${{ secrets.WAFFO_STORE_ID }}
+          WAFFO_WALLPAPER_PRICE_CENTS: ${{ secrets.WAFFO_WALLPAPER_PRICE_CENTS }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
         run: |
-          if [[ -z "${DODO_WALLPAPER_PRICE_CENTS//[[:space:]]/}" ]]; then
-            echo "::error::Set DODO_WALLPAPER_PRICE_CENTS in repository Actions Secrets (299 for USD 2.99)."
+          if [[ -z "${WAFFO_MERCHANT_ID//[[:space:]]/}" || -z "${WAFFO_PRIVATE_KEY//[[:space:]]/}" ]]; then
+            echo "::error::Set WAFFO_MERCHANT_ID and WAFFO_PRIVATE_KEY from Waffo Test Mode in repository Actions Secrets."
             exit 1
           fi
           python main.py

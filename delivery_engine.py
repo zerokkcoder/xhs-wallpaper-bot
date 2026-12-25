@@ -8,8 +8,8 @@ from typing import Dict, Any, List
 import requests
 from dotenv import load_dotenv
 
-from dodo_delivery import publish_dodo_pack
-from image_studio import render_dodo_product_image
+from image_studio import render_square_product_image
+from waffo_delivery import check_waffo_settings, publish_waffo_pack
 
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(_BASE_DIR, ".env"), override=True)
@@ -33,7 +33,7 @@ def _update_repo_catalog(gh_token: str, gh_repo: str, pack_meta: Dict[str, Any])
     """更新公开目录，兼容旧条目并移除曾发布的下载字段。"""
     api_url = f"https://api.github.com/repos/{gh_repo}/contents/catalog.json"
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json"}
-    download_fields = {"zip_url", "preview_zip_url", "raw_urls"}
+    download_fields = {"zip_url", "original_zip_url", "preview_zip_url", "raw_urls"}
 
     for _ in range(3):
         response = requests.get(api_url, headers=headers, timeout=20)
@@ -78,10 +78,8 @@ def sync_to_github_release(
     preview_paths: List[str],
     cover_path: str,
     cover_en_path: str = "",
-    *,
-    dodo_environment: str = "live_mode",
 ) -> Dict[str, Any]:
-    """上传 Dodo 交付包，并在 GitHub Release 归档原图 ZIP 和预览。"""
+    """发布 Release 资源，创建 Waffo 商品后再更新网站目录。"""
     gh_token = os.getenv("GH_ASSET_TOKEN", "").strip()
     gh_repo = os.getenv("GH_ASSET_REPO", "").strip()
     if not gh_token or not gh_repo:
@@ -93,6 +91,7 @@ def sync_to_github_release(
     if not preview_paths or not (cover_path or cover_en_path):
         raise ValueError("A public wallpaper pack requires a cover and previews")
 
+    price_cents = check_waffo_settings()
     zip_path = Path(output_dir) / f"{tag_name}_4K_Pack.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for i, path in enumerate(raw_paths, 1):
@@ -100,14 +99,8 @@ def sync_to_github_release(
 
     title = plan.get("en_title") or "Aesthetic 4K Wallpaper Pack"
     description = plan.get("en_description") or "4K UHD Mobile Wallpaper Collection"
-    image_path = Path(output_dir) / f"{tag_name}_Dodo_Product.jpg"
-    render_dodo_product_image(cover_en_path or cover_path, str(image_path))
-    product = publish_dodo_pack(
-        tag_name, title, description, zip_path, dodo_environment, image_path=image_path,
-    )
-    print(f"    [Dodo] 原图 ZIP 和 1:1 商品图已上传到商品 {product['dodo_product_id']}")
-    if dodo_environment == "test_mode":
-        print("    [Dodo 测试模式] 请在测试后台打开商品并验证支付与下载")
+    image_path = Path(output_dir) / f"{tag_name}_Waffo_Product.jpg"
+    render_square_product_image(cover_en_path or cover_path, str(image_path))
 
     preview_zip_path = Path(output_dir) / f"{tag_name}_Preview_Pack.zip"
     with zipfile.ZipFile(preview_zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -161,6 +154,9 @@ def sync_to_github_release(
         _up(path, f"{tag_name}_preview_{i:02d}.jpg", "image/jpeg")
         for i, path in enumerate(preview_paths, 1)
     ]
+    product_image_url = _up(image_path, image_path.name, "image/jpeg")
+    product = publish_waffo_pack(tag_name, title, description, product_image_url, price_cents)
+    print(f"    [Waffo 测试] 已创建商品 {product['waffo_product_id']}，原图 ZIP 由 GitHub Release 提供")
     pack_meta = {
         "id": tag_name,
         "created_at": release["created_at"],
@@ -174,7 +170,6 @@ def sync_to_github_release(
         "cover_en_url": cover_en_url,
         "preview_urls": preview_urls,
         **product,
-        "dodo_environment": dodo_environment,
     }
 
     meta_path = Path(output_dir) / "metadata.json"
@@ -186,9 +181,7 @@ def sync_to_github_release(
     return {**pack_meta, "original_zip_url": original_zip_url, "preview_zip_url": preview_zip_url}
 
 
-def send_feishu_notification(
-    plan: Dict[str, Any], raw_count: int, pack_meta: Dict[str, Any], *, test_mode: bool = False
-):
+def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Dict[str, Any]):
     """推送飞书双文案卡片：1. 小红书种草笔记文案  2. 小红书店铺/闲置商品详情页文案"""
     webhook = os.getenv("FEISHU_WEBHOOK", "").strip()
     if not webhook:
@@ -203,14 +196,14 @@ def send_feishu_notification(
         f"**中文标题：** {theme_zh}",
         f"**海外站英文标题：** {plan.get('en_title', '')}",
     ]
-    if pack_meta.get("dodo_product_id"):
-        lines.append(f"**海外站商品：** {pack_meta['dodo_product_id']}（原图 ZIP 由 Dodo 交付）")
+    if pack_meta.get("waffo_product_id"):
+        lines.append(f"**Waffo 商品：** {pack_meta['waffo_product_id']}（原图 ZIP 由 GitHub Release 提供）")
     if pack_meta.get("original_zip_url"):
         lines.append(f"**📦 GitHub 原图 ZIP（百度网盘交付）：** {pack_meta['original_zip_url']}")
     if pack_meta.get("preview_zip_url"):
         lines.append(f"**🖼️ 封面和样机预览 ZIP：** {pack_meta['preview_zip_url']}")
 
-    title_prefix = "【Dodo 测试】" if test_mode else ""
+    title_prefix = "【Waffo 测试】" if pack_meta.get("waffo_environment") == "test" else ""
     card = {
         "msg_type": "interactive",
         "card": {
@@ -247,9 +240,7 @@ def send_feishu_notification(
 def deliver_all(output_dir: str, plan: Dict[str, Any], raw_paths: List[str], preview_paths: List[str], cover_path: str, copy_path: str, cover_en_path: str = ""):
     print("\n3. 开始执行海外站全资产发布与飞书双文案推送...")
     tag_name = datetime.now().strftime("pack-%Y%m%d-%H%M%S")
-    dodo_environment = os.getenv("DODO_PAYMENTS_ENVIRONMENT", "").strip() or "live_mode"
     pack_meta = sync_to_github_release(
         output_dir, tag_name, plan, raw_paths, preview_paths, cover_path, cover_en_path,
-        dodo_environment=dodo_environment,
     )
-    send_feishu_notification(plan, len(raw_paths), pack_meta, test_mode=dodo_environment == "test_mode")
+    send_feishu_notification(plan, len(raw_paths), pack_meta)

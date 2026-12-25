@@ -1,0 +1,10 @@
+{
+  "name": "xhs-wallpaper-bot",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@waffo/pancake-ts": "0.30.0"
+  }
+}
