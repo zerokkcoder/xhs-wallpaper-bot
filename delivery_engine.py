@@ -91,6 +91,13 @@ def sync_to_github_release(
     if not preview_paths or not (cover_path or cover_en_path):
         raise ValueError("A public wallpaper pack requires a cover and previews")
 
+    preview_descriptions = []
+    shots = plan.get("shots")
+    if isinstance(shots, list) and len(shots) == len(preview_paths):
+        for shot in shots:
+            scene = shot.get("scene") if isinstance(shot, dict) else None
+            preview_descriptions.append(" ".join(scene.split()) if isinstance(scene, str) else "")
+
     price_cents = check_waffo_settings()
     zip_path = Path(output_dir) / f"{tag_name}_4K_Pack.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -171,6 +178,9 @@ def sync_to_github_release(
         "preview_urls": preview_urls,
         **product,
     }
+
+    if any(preview_descriptions):
+        pack_meta["preview_descriptions"] = preview_descriptions
 
     meta_path = Path(output_dir) / "metadata.json"
     meta_path.write_text(json.dumps(pack_meta, ensure_ascii=False, indent=2), encoding="utf-8")

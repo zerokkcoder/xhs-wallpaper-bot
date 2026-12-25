@@ -36,7 +36,7 @@ xhs-wallpaper-bot/
 
 GitHub Release 发布中英文封面、单张预览、商品图和两个独立 ZIP。`*_Preview_Pack.zip` 包含两张封面和 9 张样机预览，`*_4K_Pack.zip` 包含 9 张原图。英文九宫格封面优先用于生成 1200 × 1200 的 Waffo 商品图。原图 ZIP 留在 Release，供 wallpapercat 在确认付款后跳转下载，也可以从飞书通知下载用于百度网盘交付。公开 Release 的访问者可以直接下载 ZIP。
 
-Release 文件上传完成后，Bot 用 `@waffo/pancake-ts` 创建对应环境的一次性商品。商品创建成功才更新配置仓库的 `catalog.json`，记录 `waffo_product_id`、`waffo_environment`（`test_mode` 或 `live_mode`）、`price_cents` 和 `currency`，并发送飞书通知。测试商品的飞书通知带【Waffo 测试】标记，网站首页也会标注 Test mode。公开目录和公开元数据保留封面和预览链接。
+Release 文件上传完成后，Bot 用 `@waffo/pancake-ts` 创建对应环境的一次性商品。商品创建成功才更新配置仓库的 `catalog.json`，记录 `waffo_product_id`、`waffo_environment`（`test_mode` 或 `live_mode`）、`price_cents` 和 `currency`，并发送飞书通知。测试商品的飞书通知带【Waffo 测试】标记，网站首页也会标注 Test mode。公开目录和公开元数据保留封面、预览链接及与 `preview_urls` 逐项对应的英文 `preview_descriptions`。描述复用策划中的镜头场景。旧记录可省略此字段。
 
 本地使用 Node.js 22 或更新版本，先在项目目录运行 `npm ci` 和 `pip install -r requirements.txt`，再运行 `python main.py`。本地变量写入已忽略的 `.env`。GitHub Actions 使用同名的仓库 Secrets。
 
