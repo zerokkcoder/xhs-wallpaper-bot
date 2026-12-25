@@ -279,5 +279,59 @@
     "title": "一啄换一勺 (One Peck, One Spoonful)",
     "theme_name": "一啄换一勺",
     "en_title": "One Peck, One Spoonful"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-25T22:12:58.568319+08:00",
+    "styles": [
+      "莫卧儿细密画",
+      "西非肯特织物构成"
+    ],
+    "track": "莫卧儿细密画",
+    "immersive": false,
+    "style_family": "drawing",
+    "creative_device": "transformation",
+    "motifs": [
+      "peg-hoofed cloth deer",
+      "striped cotton bedsheet",
+      "courtyard clothesline",
+      "wicker peg basket"
+    ],
+    "style_tradition": "South Asia",
+    "medium": "fine ink line and matte gouache on warm paper with woven strip border accents",
+    "audience": "喜欢明亮手稿感、日常小奇想和温和叙事的手机用户；锁屏顶部安静，桌面低干扰，适合长期使用。",
+    "subject": "damp striped bedsheets folding into peg-hoofed cloth deer along a courtyard clothesline",
+    "setting": "bright cream-plaster courtyard with clothesline, wicker peg basket, marigold pots and tiled floor",
+    "palette": "cream, indigo, pomegranate red, turmeric yellow, leaf green, warm ochre",
+    "composition": "full-bleed vertical series; quiet cream top band; centering and rope lines guide the eye",
+    "story": "At noon, damp bedsheets fold into cloth deer that collect loose pegs; once dry they flatten, leaving children and a peg basket to restore the line.",
+    "creative_hook": "At noon, each damp striped bedsheet on the courtyard clothesline folds itself into a small cloth deer with wooden pegs for hooves; it trots along the rope collecting loose pegs, then dries flat before anyone can count its legs.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "frame-within-frame",
+      "low-horizon",
+      "edge-led",
+      "negative-space",
+      "radial"
+    ],
+    "scales": [
+      "wide",
+      "medium",
+      "wide",
+      "close",
+      "macro",
+      "wide",
+      "medium",
+      "abstract",
+      "medium"
+    ],
+    "identity": "Sunlit cream courtyard, striped cotton bedsheets folding into small peg-hoofed cloth deer on a clothesline; matte gouache and ink.",
+    "title": "晾衣绳上的布鹿 (Cloth Deer on the Clothesline)",
+    "theme_name": "晾衣绳上的布鹿",
+    "en_title": "Cloth Deer on the Clothesline"
   }
 ]
