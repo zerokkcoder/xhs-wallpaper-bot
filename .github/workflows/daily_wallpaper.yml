@@ -4,7 +4,11 @@ on:
   schedule:
     # 北京时间 08:30、11:30、14:30、17:30、20:30，一次一套
     - cron: '30 0,3,6,9,12 * * *'
-  workflow_dispatch: # 支持随时在 GitHub 网页端手动点击运行
+  workflow_dispatch:
+    inputs:
+      idea:
+        description: 创意描述，可填写主题、风格或 IP（选填）
+        type: string
 
 permissions:
   contents: write
@@ -44,6 +48,7 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          CREATIVE_IDEA: ${{ inputs.idea }}
           CF_ACCOUNT_IDS: ${{ secrets.CF_ACCOUNT_IDS }}
           CF_API_TOKENS: ${{ secrets.CF_API_TOKENS }}
           GH_ASSET_TOKEN: ${{ secrets.GH_ASSET_TOKEN }}
@@ -64,7 +69,7 @@ jobs:
             echo "::error::Set WAFFO_MERCHANT_ID and WAFFO_PRIVATE_KEY for the configured Waffo environment in repository Actions Secrets."
             exit 1
           fi
-          python main.py
+          python main.py --idea "$CREATIVE_IDEA"
 
       - name: 5. 提交 history 并保活
         run: |

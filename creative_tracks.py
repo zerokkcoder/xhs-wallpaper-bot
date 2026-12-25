@@ -1,6 +1,4 @@
-"""每套只将选中的创作方向交给策划模型。"""
-
-import random
+"""提供给策划模型的美学词表与生图质检方向。"""
 from dataclasses import dataclass
 
 
@@ -48,13 +46,3 @@ CORE = [
 ]
 
 IMMERSIVE_TRACKS = {track.name for track in CORE if track.immersive}
-
-
-def choose_direction(history: list) -> tuple[Track, str]:
-    records = [item for item in history if isinstance(item, dict)]
-    recent = {item.get("track") for item in records[-3:]}
-    selected = random.choice([track for track in CORE if track.name not in recent])
-    last_medium = next((item.get("medium") for item in reversed(records)
-                        if item.get("track") == selected.name), None)
-    media = [medium for medium in selected.media if medium != last_medium]
-    return selected, random.choice(media)

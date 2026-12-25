@@ -47,7 +47,7 @@ KLEIN = "@cf/black-forest-labs/flux-2-klein-4b"
 class WallpaperBatch:
     """一套共用请求预算、合格样本和首张风格参考。"""
 
-    def __init__(self, track):
+    def __init__(self, track, *, preserve_identity=False):
         ids = os.getenv("CF_ACCOUNT_IDS") or os.getenv("CF_ACCOUNT_ID") or ""
         tokens = os.getenv("CF_API_TOKENS") or os.getenv("CF_API_TOKEN") or ""
         account_ids = [item.strip().strip("'\"") for item in ids.split(",")]
@@ -56,6 +56,8 @@ class WallpaperBatch:
             raise ValueError("请按相同顺序配置 CF_ACCOUNT_IDS 和 CF_API_TOKENS")
         self.accounts = list(zip(account_ids, api_tokens))
         self.track = track
+        self.preserve_identity = preserve_identity
+        self.use_style_reference = preserve_identity or track not in IMMERSIVE_TRACKS
         self.accepted = []
         self.reference = None
         self.requests_left = 18
@@ -71,7 +73,9 @@ class WallpaperBatch:
         }
         if reference:
             files["input_image_0"] = ("style.jpg", reference, "image/jpeg")
-            files["prompt"] = (None, "Use image 0 for palette and materials only. New composition: " + prompt)
+            guidance = ("Use image 0 for identity cues, palette, and materials. Change the pose, framing, and scene."
+                        if self.preserve_identity else "Use image 0 for palette and materials only.")
+            files["prompt"] = (None, f"{guidance} New composition: {prompt}")
 
         reserved = 8 - len(self.accepted)
         for _ in self.accounts:
@@ -114,7 +118,7 @@ class WallpaperBatch:
         for attempt in range(3):
             if self.requests_left <= 9 - position or len(self.disabled) == len(self.accounts):
                 return False
-            use_reference = self.track not in IMMERSIVE_TRACKS and position in (3, 7) and attempt == 0
+            use_reference = self.use_style_reference and position in (3, 7) and attempt == 0
             reference = self.reference if use_reference else None
             image = self._request(prompt, reference)
             if image is None:
@@ -129,7 +133,7 @@ class WallpaperBatch:
                 }.get(reason, "Create a distinct focal shape with clean contours and clear tonal separation.")
                 prompt = f"{correction} {original}"
                 continue
-            if position == 1 and self.track not in IMMERSIVE_TRACKS:
+            if position == 1 and self.use_style_reference:
                 buffer = BytesIO()
                 image.resize((288, 512), Image.Resampling.LANCZOS).save(buffer, "JPEG", quality=92)
                 self.reference = buffer.getvalue()
