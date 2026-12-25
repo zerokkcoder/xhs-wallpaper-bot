@@ -8,5 +8,48 @@
     "setting": "Sea cliff garden, full-bleed vertical, calm sky above",
     "palette": "Lemon yellow, cadmium orange, ultramarine, violet shadow, teal, warm white",
     "composition": "Full-scene vertical; main focal garden lower middle; quiet open upper area"
+  },
+  {
+    "source": "holiday",
+    "source_id": "christmas-2026",
+    "planned_at": "2026-12-25T13:34:53.528468+08:00",
+    "styles": [
+      "OLED 暗黑极简",
+      "深海与森林生物荧光"
+    ],
+    "track": "OLED 暗黑极简",
+    "immersive": true,
+    "medium": "vertical night photography with restrained digital lighting",
+    "audience": "适合喜欢暗色极简和冬夜氛围的人：锁屏时安静不抢时间，桌面时图标清晰、情绪克制。",
+    "subject": "frost-rimmed mistletoe sprig above black ice, translucent amber-cyan berries",
+    "setting": "moonless winter forest clearing, mirror pool, low mist, distant black conifers",
+    "palette": "obsidian black, deep pine teal, frost cyan, ember amber, pearl white",
+    "composition": "full-bleed vertical series with low focal glow, quiet upper darkness, diagonal frost trails and soft reflections",
+    "story": "One living sprig keeps a small ember of warmth above the frozen pool; light multiplies through frost and reflection, then dissolves into the winter forest.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "vertical-axis",
+      "diagonal",
+      "radial",
+      "low-horizon",
+      "edge-led",
+      "layered",
+      "frame-within-frame"
+    ],
+    "scales": [
+      "medium",
+      "abstract",
+      "close",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "medium"
+    ],
+    "title": "冬枝藏光 (Light Kept in Winter Branches)",
+    "theme_name": "冬枝藏光",
+    "en_title": "Light Kept in Winter Branches"
   }
 ]
