@@ -172,5 +172,58 @@
     "title": "潮轮转灯 (The Tide Wheel Turns the Lanterns)",
     "theme_name": "潮轮转灯",
     "en_title": "The Tide Wheel Turns the Lanterns"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-25T14:58:03.296120+08:00",
+    "styles": [
+      "日本浮世绘套色版画"
+    ],
+    "track": "日本浮世绘套色版画",
+    "immersive": false,
+    "style_family": "print",
+    "creative_device": "impossible-rule",
+    "motifs": [
+      "sandaled stool legs",
+      "indigo floor cushions",
+      "brass handbell",
+      "wet stool-footprints"
+    ],
+    "style_tradition": "Japan",
+    "medium": "flat-color ukiyo-e woodblock print on cream paper, crisp keyblock outlines, matte pigment",
+    "audience": "喜欢明亮平面套色、古怪日常和全年龄治愈小故事的手机用户；用作锁屏或桌面时既安静又有趣。",
+    "subject": "townspeople managing wooden stools that grow straw sandals and walk to the river at the three-o'clock bell",
+    "setting": "a bright riverside shopping street of tiled shopfronts, red awnings, tea benches, and shallow river steps",
+    "palette": "vermilion, indigo, straw yellow, moss green, warm cream, limited warm gray",
+    "composition": "vertical full-bleed prints with quiet cream top bands; diagonal stool routes and repeated wet footprints connect the series",
+    "story": "The three-o'clock bell turns empty stools into thirsty walkers; people sit on them, strap cushions, chase them, then meet them drinking at the river.",
+    "creative_hook": "At the three-o'clock handbell, every unoccupied wooden stool grows straw sandals and walks to the river for one drink, so townspeople must sit, strap cushions, or chase their furniture until the bell fades.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "low-horizon",
+      "frame-within-frame",
+      "radial",
+      "edge-led",
+      "centered",
+      "vertical-axis"
+    ],
+    "scales": [
+      "close",
+      "wide",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "medium"
+    ],
+    "identity": "Bright flat-color riverside shopping street, cream paper skies, indigo-aproned townsfolk, sandaled wooden stools, brass handbell, red awnings.",
+    "title": "三点钟，凳子去河边 (At Three, The Stools Go to the River)",
+    "theme_name": "三点钟，凳子去河边",
+    "en_title": "At Three, The Stools Go to the River"
   }
 ]
