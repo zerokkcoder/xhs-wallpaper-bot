@@ -9,15 +9,15 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from creative_sources import resolve_source
-from creative_tracks import CORE
+from creative_tracks import CORE, TRACKS, next_track
 
 load_dotenv(Path(__file__).with_name(".env"), override=True)
 HISTORY_FILE = Path(__file__).with_name("history.json")
 
 ROLES = {
-    "hero": "封面主视觉", "minimal": "极简提炼", "shadow": "暗调层次",
-    "light": "光线变化", "detail": "局部特写", "wide": "大尺度全景",
-    "accent": "第二主色", "home": "低干扰桌面", "finale": "全新视角",
+    "hero": "核心奇想的主视觉", "minimal": "用另一种空间关系提炼核心异象", "shadow": "在另一个场景展示意外后果",
+    "light": "展示世界规则的变化或反转", "detail": "用特写揭开细节", "wide": "展示异象发生的全景",
+    "accent": "换一个焦点或角色的反应", "home": "低干扰桌面", "finale": "用新的画面收束故事",
 }
 
 SCALES = ("wide", "medium", "close", "macro", "abstract")
@@ -25,12 +25,24 @@ LAYOUTS = (
     "centered", "diagonal", "layered", "frame-within-frame", "low-horizon",
     "high-horizon", "edge-led", "radial", "negative-space", "vertical-axis",
 )
-TRACKS = {track.name: track for track in CORE}
+DEVICES = {
+    "impossible-rule": "发明一条肉眼可见的世界规则，并展示它如何改变行为",
+    "change-of-scale": "把两个尺度颠倒，用实际互动展示后果",
+    "transformation": "让一种材料、形体或生物变成意想不到的东西，画出过程",
+    "visual-pun": "让同一轮廓有两种可见读法，产生具体的视觉笑点或反转",
+    "unlikely-system": "用意想不到的物种或物件执行人类流程，展示系统怎么运转",
+}
 
 SYSTEM_PROMPT = """为一个全年龄手机壁纸系列创作九张图，输出单个 JSON 对象。
 先根据来源提出三个不同的 concepts，每个包含 premise（英文画面设想）、style（词表键名）、
-composition（英文视觉动线）。三个主风格和构图都不同。用 selected_concept（0 至 2）
+composition（英文视觉动线）。三个主风格必须来自不同媒介家族，构图也不同。用 selected_concept（0 至 2）
 选一个展开成整套，再自行写中文 theme_name 和英文 en_title，两种标题应表达同一主题。
+有指定主风格时，选中的概念必须用该风格。地区传统用于提取制作质感和构图，图案和故事应原创，避免复刻具体馆藏或仪式图案。
+用指定的创意手法构思时，写出 creative_hook：
+一句英文，描述本系列独有、可以被画出来的规则、事件或反转。九张围绕它展开，前三张至少有两张展示不同的行为或后果。
+motifs：2 至 4 个简短英文名词短语，列出最关键、可见且反复出现的意象，避免延续近期作品中的主体意象。
+优先考虑角色动作、日常物件、奇异生物、图形机关和荒诞的小场景。不要习惯性使用暗色电影感、
+发光宝物、雾景、遗迹或镜面水池来替代具体事件。风格可用明亮、不透明、哑光或有限色，不必依赖戏剧性光线。
 标题应来自本次画面、动作或情境。美学词表只是视觉灵感，不是命名、主体或镜头模板。
 节日来源请把一个真实的视觉母题融入新场景，避开贺卡、标语和模板化节庆图案。
 自动续作（continuation）只延续 previous_work 中的原创系列。优先保留 identity；没有时从主体和世界提取辨识点。
@@ -113,6 +125,12 @@ def _check_history(history, theme, title, creative):
             raise ValueError("主美学风格与最近三套重复，请切换主风格")
         if _similar(str(entry.get("composition", "")), creative["composition"], 0.85):
             raise ValueError("总体构图接近近期作品，请更换视觉动线")
+        if creative["source"] in {"original", "holiday"} and any(
+            _similar(motif, previous, 0.8)
+            for motif in creative["motifs"] for previous in entry.get("motifs", [])
+            if isinstance(previous, str)
+        ):
+            raise ValueError("核心意象接近最近三套，请换一个具体对象")
 
 
 def _validate_concepts(data, styles):
@@ -128,11 +146,11 @@ def _validate_concepts(data, styles):
         if not isinstance(concept, dict):
             raise ValueError("每条概念需包含 premise、style、composition")
         style, premise, composition = (_required(concept, field) for field in ("style", "premise", "composition"))
-        if (style not in TRACKS or style in seen_styles or
+        if (style not in TRACKS or TRACKS[style].family in seen_styles or
                 any(_similar(value, premise, 0.80) for value in seen_premises) or
                 any(_similar(value, composition, 0.80) for value in seen_compositions)):
-            raise ValueError("候选概念的主风格、故事设想和构图需要各自不同")
-        seen_styles.add(style)
+            raise ValueError("候选概念需使用不同媒介家族、故事设想和构图")
+        seen_styles.add(TRACKS[style].family)
         seen_premises.append(premise)
         seen_compositions.append(composition)
         normalized.append({"premise": premise, "style": style, "composition": composition})
@@ -141,7 +159,7 @@ def _validate_concepts(data, styles):
     return normalized, selected
 
 
-def _build_plan(data, source, local_time, history):
+def _build_plan(data, source, local_time, history, *, primary_style=None, device=None):
     if not isinstance(data, dict) or not isinstance(data.get("shots"), dict):
         raise ValueError("必须输出包含 shots 对象的完整方案")
     shots = data["shots"]
@@ -168,12 +186,24 @@ def _build_plan(data, source, local_time, history):
             len(set(styles)) != len(styles)):
         raise ValueError("styles 必须选择 1 至 2 个不同的美学词表键名")
     track = TRACKS[styles[0]]
+    if primary_style and track.name != primary_style:
+        raise ValueError(f"主风格必须使用本次轮换的 {primary_style}")
+    if track.family != "light-and-space" and any(TRACKS[name].family == "light-and-space" for name in styles[1:]):
+        raise ValueError("请使用非电影渲染的辅风格，保持主媒介的可见质感")
+    motifs = data.get("motifs")
+    if (not isinstance(motifs, list) or not 2 <= len(motifs) <= 4 or
+            not all(isinstance(motif, str) and re.search("[a-zA-Z]", motif) and 1 <= len(motif.split()) <= 5 for motif in motifs) or
+            len({_key(motif) for motif in motifs}) != len(motifs)):
+        raise ValueError("motifs 需要 2 至 4 个不同的简短英文名词短语")
     concepts, selected = _validate_concepts(data, styles)
     creative = {
         "source": "ip" if ip_name else source["type"], "source_id": source.get("id"), "planned_at": local_time.isoformat(),
-        "styles": styles, "track": track.name, "immersive": track.immersive,
+        "styles": styles, "track": track.name, "immersive": track.immersive, "style_family": track.family,
+        "creative_device": device, "motifs": [motif.strip() for motif in motifs],
     }
-    for field in ("medium", "audience", "subject", "setting", "palette", "composition", "story"):
+    if track.tradition:
+        creative["style_tradition"] = track.tradition
+    for field in ("medium", "audience", "subject", "setting", "palette", "composition", "story", "creative_hook"):
         creative[field] = _required(data, field)
     _check_history(history, theme, title, creative)
 
@@ -218,6 +248,7 @@ def _build_plan(data, source, local_time, history):
             identity_prompt = f" Preserve the recurring identity{context}: {identity.rstrip('.')}."
         screen_prompt = " Soft contrast behind home-screen icons and near the bottom dock." if role == "home" else ""
         prompts.append(
+            f"{track.rendering + ' ' if track.rendering else ''}"
             f"{shot['scale']} view, {layout} composition. {scene.rstrip('.')}. {anchor.rstrip('.')}. "
             f"Portrait wallpaper, full bleed, quiet clock area with {track.upper}. Keep key details inside crop-safe edges."
             f"{identity_prompt}{screen_prompt} No lettering."
@@ -254,18 +285,30 @@ def discover_and_generate_plan(idea: str = "") -> dict:
     history = _load_history()
     local_time, source = resolve_source(history, idea)
     records = [item for item in history if isinstance(item, dict)]
+    primary = None if idea.strip() else next_track(records)
+    candidates = CORE
+    if primary:
+        # Show three distinct families without sending the entire reference library in every scheduled run.
+        candidates = [primary]
+        for _ in range(2):
+            candidates.append(next_track([*records, *({"track": track.name} for track in candidates)]))
+    last_device = {item.get("creative_device"): index for index, item in enumerate(records)}
+    device = None if idea.strip() else min(DEVICES, key=lambda name: last_device.get(name, -1))
     brief = {
         "当前时间": local_time.isoformat(),
         "创作来源": source,
+        "本次主风格": primary.name if primary else None,
+        "本次创意手法": DEVICES.get(device),
         "美学词表": {
-            track.name: {"媒介参考": track.media, "视觉线索": track.vision} for track in CORE
+            track.name: {"媒介家族": track.family, "媒介参考": track.media or (track.rendering,), "视觉线索": track.vision}
+            for track in candidates
         },
         "九张分工": ROLES,
         "可选景别": SCALES,
         "可选布局": LAYOUTS,
         "避开这三个主风格": [item.get("track") for item in records[-3:]],
         "近期创作": [
-            {field: item.get(field) for field in ("title", "subject", "setting", "story", "composition")}
+            {field: item.get(field) for field in ("title", "subject", "setting", "story", "composition", "motifs", "creative_hook")}
             for item in records[-8:]
         ],
         "近期标题": [item if isinstance(item, str) else item.get("title", "")
@@ -285,7 +328,8 @@ def discover_and_generate_plan(idea: str = "") -> dict:
         )
         content = response.choices[0].message.content or ""
         try:
-            return _build_plan(json.loads(content), source, local_time, history)
+            return _build_plan(json.loads(content), source, local_time, history,
+                               primary_style=primary.name if primary else None, device=device)
         except ValueError as error:
             if attempt == 3:
                 raise
