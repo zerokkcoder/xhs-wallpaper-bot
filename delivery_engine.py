@@ -204,7 +204,7 @@ def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Di
 
     lines = [
         f"**中文标题：** {theme_zh}",
-        f"**海外站英文标题：** {plan.get('en_title', '')}",
+        f"**Pocket Fresco 英文标题：** {plan.get('en_title', '')}",
     ]
     if pack_meta.get("waffo_product_id"):
         lines.append(f"**Waffo 商品：** {pack_meta['waffo_product_id']}（原图 ZIP 由 GitHub Release 提供）")

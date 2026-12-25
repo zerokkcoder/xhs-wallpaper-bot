@@ -24,6 +24,7 @@ async function publish() {
 
   const digits = String(priceCents).padStart(3, "0");
   const amount = `${digits.slice(0, -2)}.${digits.slice(-2)}`;
+  // Keep the original idempotency prefix so retries across a brand rename reuse the product.
   const { product } = await client.onetimeProducts.create({
     storeId: store.id,
     name: title,
