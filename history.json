@@ -333,5 +333,59 @@
     "title": "晾衣绳上的布鹿 (Cloth Deer on the Clothesline)",
     "theme_name": "晾衣绳上的布鹿",
     "en_title": "Cloth Deer on the Clothesline"
+  },
+  {
+    "source": "continuation",
+    "source_id": "晾衣绳上的布鹿 (Cloth Deer on the Clothesline)",
+    "planned_at": "2026-12-26T12:27:21.184773+08:00",
+    "styles": [
+      "西非肯特织物构成",
+      "太平洋树皮布图形"
+    ],
+    "track": "西非肯特织物构成",
+    "immersive": false,
+    "style_family": "craft",
+    "creative_device": "visual-pun",
+    "motifs": [
+      "peg-hoofed cloth deer",
+      "Kente strip bands",
+      "clothesline pegs",
+      "double-reading shadow"
+    ],
+    "style_tradition": "West Africa",
+    "medium": "matte gouache and ink on fibrous cotton paper with Kente strip-weave geometry",
+    "audience": "适合喜欢暖亮手作质感、细看有双关轮廓和轻喜剧日常奇想的手机壁纸用户。",
+    "subject": "peg-hoofed cloth deer folding from striped bedsheets on a courtyard clothesline, each silhouette readable two ways",
+    "setting": "sunlit cream-plaster courtyard, clothesline, wicker peg basket, marigold pots, tiled floor and low tiled roof",
+    "palette": "cream plaster, marigold yellow, deep indigo, terracotta red, leaf green",
+    "composition": "vertical full-bleed series, quiet cream top, stepped Kente warp bands and clothesline diagonals leading to the dual-reading deer herd",
+    "story": "At four o'clock, Kente-strip bedsheets on the courtyard line fold into peg-hoofed deer whose silhouettes read as deer or hanging laundry; children tap pegs to flip and steer the herd before the sheets dry flat.",
+    "creative_hook": "At four o'clock, every peg-hoofed cloth deer on the Kente-strip clothesline reads as a running deer along the warp and a hanging sheet across the weft; one peg-tap flips its side, so the herd must gallop sideways to stay deer.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "frame-within-frame",
+      "low-horizon",
+      "radial",
+      "negative-space",
+      "diagonal"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "medium"
+    ],
+    "identity": "Sunlit cream courtyard, striped cotton bedsheets folding into small peg-hoofed cloth deer on a clothesline; matte gouache and ink.",
+    "title": "一鹿两读 (One Deer, Two Readings)",
+    "theme_name": "一鹿两读",
+    "en_title": "One Deer, Two Readings"
   }
 ]
