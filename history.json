@@ -492,5 +492,58 @@
     "title": "招牌字母排队买面包 (The Sign Letters Queue for Bread)",
     "theme_name": "招牌字母排队买面包",
     "en_title": "The Sign Letters Queue for Bread"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-26T21:39:40.801454+08:00",
+    "styles": [
+      "超现实梦境",
+      "波普丝网印刷"
+    ],
+    "track": "超现实梦境",
+    "immersive": false,
+    "style_family": "light-and-space",
+    "creative_device": "change-of-scale",
+    "motifs": [
+      "orange pocket comb",
+      "terracotta houses",
+      "blue apron ribbons",
+      "brass plaza fountain"
+    ],
+    "medium": "matte surreal digital painting with fine screenprint grain",
+    "audience": "供喜欢奇趣、温暖、有故事感手机壁纸的全年龄用户收藏与日常换用。",
+    "subject": "a tiny terracotta town shrinking between the teeth of a giant orange pocket comb while residents carry houses",
+    "setting": "bright cream-tiled plaza with a brass fountain and tiled roofs",
+    "palette": "apricot orange, sky blue, terracotta red, cream, moss green",
+    "composition": "full-bleed vertical series; quiet cream upper quarter; tooth rows create vertical, diagonal and radial routes",
+    "story": "At noon the dropped comb swells and the town shrinks between its teeth; residents carry houses tooth by tooth, each crossing turning one tooth into a restored street.",
+    "creative_hook": "Every noon the dropped orange pocket comb grows into a bridge and the town shrinks between its teeth; residents carry their houses across one tooth at a time, and each crossing makes one comb tooth disappear as a new street returns.",
+    "layouts": [
+      "vertical-axis",
+      "negative-space",
+      "diagonal",
+      "low-horizon",
+      "centered",
+      "high-horizon",
+      "edge-led",
+      "negative-space",
+      "radial"
+    ],
+    "scales": [
+      "wide",
+      "macro",
+      "close",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "medium",
+      "wide"
+    ],
+    "identity": "Tiny terracotta-roof town, giant orange pocket comb with broad teeth, blue-apron residents carrying miniature houses.",
+    "title": "梳齿上的小镇 (The Town Between Comb Teeth)",
+    "theme_name": "梳齿上的小镇",
+    "en_title": "The Town Between Comb Teeth"
   }
 ]
