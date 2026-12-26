@@ -55,7 +55,9 @@ def _automatic_continuation(history: list) -> dict | None:
         return None
     records = [item for item in history if isinstance(item, dict)]
     used = {item.get("source_id") for item in records if item.get("source") == "continuation"}
-    for item in reversed(records[-12:]):
+    for item in reversed(history[-12:-3]):
+        if not isinstance(item, dict):
+            continue
         if (item.get("source") != "original" or item.get("ip_name") or
                 not all(isinstance(item.get(field), str) and item[field].strip()
                         for field in ("title", "subject", "setting")) or item["title"] in used):

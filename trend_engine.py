@@ -56,8 +56,8 @@ audience：中文使用动机。anchor：约 12 个英文词，描述每张共�
 identity：原创、自动续作及已有 IP 续作必填。用简短英文描述共享且可见的角色或世界特征，让日后的续作可以沿用。自动续作如已有 identity，请原样返回。
 shots：以九张分工的键名返回对象，每项有 scale、layout、scene。scale 和 layout 从给定列表选，
 scene 用约 20 个英文词描述独立可见的镜头，明确焦点、视角或形态，避免仅更换色彩。
-九张至少使用三种景别、五种布局，连续两张的布局不同。竖屏满版，顶部为锁屏时间留安静区域，
-主要特征远离裁切边缘。home 镜头为桌面图标和底部 Dock 留低对比空间。系列色板与视觉叙事连贯。
+九张至少使用三种景别、五种布局，连续两张的布局不同。竖屏满版，顶部四分之一保持简洁，
+主要特征远离裁切边缘。home 下三分之一使用连续平缓的色块。scene、anchor、identity 只描述画面，禁止提及设备界面或为控件预留位置。系列色板与视觉叙事连贯。
 en_description：一两句英文介绍画面和用途。tags：6 个不同英文搜索短语。
 xhs_copy：中文笔记，含 emoji 标题、画面短句、5 个中文标签，省略交易话术。"""
 
@@ -105,7 +105,17 @@ def _similar(left: str, right: str, threshold: float) -> bool:
     )))
 
 
-def _check_history(history, theme, title, creative):
+def _motif_heads(motifs):
+    # 英文短名词短语通常以中心名词结尾，忽略材质、颜色等修饰词。
+    heads = set()
+    for phrase in motifs or []:
+        words = re.findall("[a-z]+", phrase.lower()) if isinstance(phrase, str) else []
+        if words:
+            heads.add(re.sub(r"(?<!s)s$", "", words[-1]))
+    return heads
+
+
+def validate_history(history, theme, title, creative):
     for entry in history:
         name = entry.get("title", "") if isinstance(entry, dict) else entry
         if not isinstance(name, str):
@@ -120,6 +130,14 @@ def _check_history(history, theme, title, creative):
         same_story = _similar(str(entry.get("story", "")), creative["story"], 0.82)
         if same_subject and (same_setting or same_story):
             raise ValueError("主体与环境或叙事接近近期作品，请更换情境")
+    if creative["source"] in {"original", "holiday", "continuation"}:
+        heads = _motif_heads(creative["motifs"])
+        for entry in records[-8:]:
+            if creative["source"] == "continuation" and entry.get("title") == creative.get("source_id"):
+                continue
+            shared = heads & _motif_heads(entry.get("motifs"))
+            if len(shared) >= 2:
+                raise ValueError(f"近期核心意象组合重复：{', '.join(sorted(shared))}，请改换主体或道具")
     for entry in records[-3:]:
         if entry.get("track") == creative["track"]:
             raise ValueError("主美学风格与最近三套重复，请切换主风格")
@@ -157,6 +175,18 @@ def _validate_concepts(data, styles):
     if normalized[selected]["style"] != styles[0]:
         raise ValueError("选中概念与最终主风格不一致")
     return normalized, selected
+
+
+def compose_prompt(role, scale, layout, scene, anchor, upper, *, rendering="", identity=""):
+    art = f"{scene.rstrip('.')}. {anchor.rstrip('.')}.{identity}"
+    if re.search(r"\b(?:icons?|(?:lock|home)[ -]?screens?|status bar|navigation bar|"
+                 r"bottom dock|app dock|clock area|widgets?|phone mockup|UI|wallpaper)\b", art, re.I):
+        raise ValueError(f"{role} 请只描述画面和留白，去掉界面或设备相关词")
+    base = f"{rendering} " if rendering else ""
+    lower = " Smooth low-contrast color across the lower third." if role == "home" else ""
+    return (f"{base}{scale} view, {layout} composition. {art} "
+            f"Full-bleed vertical artwork, quiet upper quarter with {upper}. "
+            f"Keep key details inside crop-safe edges.{lower} No lettering.")
 
 
 def _build_plan(data, source, local_time, history, *, primary_style=None, device=None):
@@ -205,7 +235,7 @@ def _build_plan(data, source, local_time, history, *, primary_style=None, device
         creative["style_tradition"] = track.tradition
     for field in ("medium", "audience", "subject", "setting", "palette", "composition", "story", "creative_hook"):
         creative[field] = _required(data, field)
-    _check_history(history, theme, title, creative)
+    validate_history(history, theme, title, creative)
 
     tags = data.get("tags")
     if not isinstance(tags, list) or not all(isinstance(tag, str) and tag.strip() for tag in tags):
@@ -246,13 +276,8 @@ def _build_plan(data, source, local_time, history, *, primary_style=None, device
         if identity:
             context = f" from {ip_name}" if ip_name else ""
             identity_prompt = f" Preserve the recurring identity{context}: {identity.rstrip('.')}."
-        screen_prompt = " Soft contrast behind home-screen icons and near the bottom dock." if role == "home" else ""
-        prompts.append(
-            f"{track.rendering + ' ' if track.rendering else ''}"
-            f"{shot['scale']} view, {layout} composition. {scene.rstrip('.')}. {anchor.rstrip('.')}. "
-            f"Portrait wallpaper, full bleed, quiet clock area with {track.upper}. Keep key details inside crop-safe edges."
-            f"{identity_prompt}{screen_prompt} No lettering."
-        )
+        prompts.append(compose_prompt(role, shot["scale"], layout, scene, anchor, track.upper,
+                                      rendering=track.rendering, identity=identity_prompt))
     if len(set(layouts)) < 5 or len(scales) < 3:
         raise ValueError("九张至少使用五种构图和三种景别")
     creative["layouts"] = layouts
