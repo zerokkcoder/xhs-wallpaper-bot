@@ -440,5 +440,57 @@
     "title": "先盖完的触手去寄信 (The First Arm Goes by Post)",
     "theme_name": "先盖完的触手去寄信",
     "en_title": "The First Arm Goes by Post"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-26T14:30:05.064889+08:00",
+    "styles": [
+      "限色像素艺术"
+    ],
+    "track": "限色像素艺术",
+    "immersive": false,
+    "style_family": "retro-digital",
+    "creative_device": "impossible-rule",
+    "motifs": [
+      "walking sign-letter tiles",
+      "comma-shaped buns",
+      "blank signboards",
+      "pixel bakery awning"
+    ],
+    "medium": "limited-palette pixel art with one-pixel outlines and flat matte fills",
+    "audience": "适合喜欢明亮像素小世界、荒诞日常和轻幽默叙事的人，用来让手机桌面保持轻快有趣。",
+    "subject": "loose shop-sign letter tiles that hop from signboards to queue for comma-shaped buns and rehang themselves",
+    "setting": "a cream-and-coral pixel bakery corner with blank boards, teal counter, and tiled pavement",
+    "palette": "cream, coral, cobalt, teal, mustard, ink navy; six flat colors",
+    "composition": "diagonal queues, blank sign gaps, and calm cream top quarters link nine vertical frames",
+    "story": "When the oven opens, loose sign letters queue for comma buns and re-stamp themselves onto blank boards in odd orders, so the baker and children sort, feed, and rehang them before the next batch.",
+    "creative_hook": "Whenever the bakery oven door opens, every loose shop-sign letter hops down and queues for one comma-shaped bun, then stamps itself onto the nearest blank signboard, often in a new order.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "vertical-axis",
+      "radial",
+      "low-horizon",
+      "edge-led",
+      "negative-space",
+      "centered"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "medium",
+      "wide",
+      "wide"
+    ],
+    "identity": "Bright cream-and-coral pixel bakery street with cobalt sign-letter tiles on tiny legs, comma-shaped buns, and a teal counter.",
+    "title": "招牌字母排队买面包 (The Sign Letters Queue for Bread)",
+    "theme_name": "招牌字母排队买面包",
+    "en_title": "The Sign Letters Queue for Bread"
   }
 ]
