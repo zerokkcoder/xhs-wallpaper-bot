@@ -387,5 +387,58 @@
     "title": "一鹿两读 (One Deer, Two Readings)",
     "theme_name": "一鹿两读",
     "en_title": "One Deer, Two Readings"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-26T14:03:37.629479+08:00",
+    "styles": [
+      "太平洋树皮布图形"
+    ],
+    "track": "太平洋树皮布图形",
+    "immersive": false,
+    "style_family": "graphic",
+    "creative_device": "unlikely-system",
+    "motifs": [
+      "eight sucker-stamp arms",
+      "sucker-stamped barkcloth parcels",
+      "folded-arm parcels",
+      "coral mail chute"
+    ],
+    "style_tradition": "Oceania",
+    "medium": "Hand-stamped barkcloth graphic print with fibrous deckle edges, opaque matte earth pigments and repeated geometric bands",
+    "audience": "适合全年龄手机壁纸用户：喜欢明快手作质感、荒诞邮政日常和可连续换用的故事画面，给忙碌生活一点整齐又离奇的小秩序。",
+    "subject": "An eight-armed octopus postal clerk stamping barkcloth parcels while finished arms fold into pre-paid parcels",
+    "setting": "Bright open-air post office on a shallow coral causeway, with parcel shelves, carved stamp blocks and a coral mail chute",
+    "palette": "raw cream, soot black, clay red, turmeric ochre, reef indigo",
+    "composition": "Full-bleed vertical series; quiet cream top quarter, radial stamp-table hub, diagonal coral chute, generous margins and calm raw-paper base",
+    "story": "An octopus runs a reef post office by stamping eight barkcloth parcels at once; first-finished arms fold into pre-paid parcels, ride the mail chute, and return with incoming mail as fresh arms.",
+    "creative_hook": "At the reef post office, an octopus stamps eight barkcloth parcels at once; any arm that finishes first folds itself into a pre-paid parcel and rides the coral mail chute, returning as a fresh arm when the next incoming mail sack opens.",
+    "layouts": [
+      "radial",
+      "negative-space",
+      "diagonal",
+      "vertical-axis",
+      "edge-led",
+      "low-horizon",
+      "frame-within-frame",
+      "high-horizon",
+      "layered"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "medium",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "wide"
+    ],
+    "identity": "An eight-armed octopus postal clerk, sucker-stamped barkcloth parcels, folded-arm parcels, carved geometric stamp blocks, and a coral-causeway post office in matte earth pigments.",
+    "title": "先盖完的触手去寄信 (The First Arm Goes by Post)",
+    "theme_name": "先盖完的触手去寄信",
+    "en_title": "The First Arm Goes by Post"
   }
 ]
