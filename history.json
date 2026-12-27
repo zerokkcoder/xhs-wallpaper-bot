@@ -652,5 +652,59 @@
     "title": "纸伞慢慢龟 (Paper Umbrellas Walk as Tortoises)",
     "theme_name": "纸伞慢慢龟",
     "en_title": "Paper Umbrellas Walk as Tortoises"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-28T00:02:05.897156+08:00",
+    "styles": [
+      "埃塞俄比亚手稿线描"
+    ],
+    "track": "埃塞俄比亚手稿线描",
+    "immersive": false,
+    "style_family": "drawing",
+    "creative_device": "unlikely-system",
+    "motifs": [
+      "brick-crested woodpecker cobblers",
+      "brass sole bells",
+      "gray pebbles",
+      "mustard stitch seams"
+    ],
+    "style_tradition": "东非",
+    "medium": "bold ink line drawing with opaque matte pigment zones in flat layered space",
+    "audience": "喜欢民间手稿式线描、亮色荒诞日常和连续小故事的年轻用户，用于日常换壁纸与收藏。",
+    "subject": "brick-crested woodpecker cobblers, brass sole bells and pebble-quieted shoes",
+    "setting": "a cream-and-teal street cobbler stall opening onto a sunlit tiled lane",
+    "palette": "cream, ink black, brick red, teal, mustard yellow, warm gray pebbles",
+    "composition": "vertical full-bleed with quiet cream top quarter, central bench, diagonal ringing routes, flat stacked stall shapes and calm lower bands",
+    "story": "Woodpecker cobblers stitch brass bells into mended soles; a pebble quiets each bell, while unfed bells ring until the flock returns to undo the repair.",
+    "creative_hook": "At the town cobbler, a flock of brick-crested woodpeckers stitches one brass bell into every mended sole; unless the owner feeds that bell a pebble at pickup, it rings until every woodpecker returns to peck the repair open.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "diagonal",
+      "edge-led",
+      "frame-within-frame",
+      "low-horizon",
+      "radial",
+      "layered",
+      "centered"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "medium",
+      "medium",
+      "wide"
+    ],
+    "identity": "Brick-crested woodpecker cobblers in mustard aprons work a cream-and-teal street stall; brass sole bells, gray pebbles and mustard stitches tie every repair together.",
+    "pack_id": "pack-20261227-160412",
+    "title": "石子喂铃 (Pebbles Feed the Bells)",
+    "theme_name": "石子喂铃",
+    "en_title": "Pebbles Feed the Bells"
   }
 ]
