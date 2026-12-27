@@ -13,6 +13,24 @@ from seo_metadata import metadata
 
 
 class GrowthTests(unittest.TestCase):
+    def test_pin_drafts(self):
+        from pinterest_drafts import drafts
+        pack = {"id":"pack-20261227-123456","waffo_environment":"prod","waffo_product_id":"PROD_1",
+                "preview_urls":["a.webp"],"title_en":"One"}
+        rows = list(drafts([pack,{**pack,"waffo_environment":"test"}]))
+        self.assertEqual(len(rows),1)
+        self.assertTrue(rows[0]["Link"].endswith("utm_source=pinterest&utm_medium=social&utm_content="+pack["id"]))
+
+    def test_ranked_series_cooldown(self):
+        from creative_sources import _automatic_continuation
+        original = {"title":"A","pack_id":"old","source":"original","subject":"forest","setting":"spring"}
+        history = [original] + ["gap"] * 15 + [{**original,"title":"B","pack_id":"new"}] + ["gap"]*3
+        self.assertEqual(_automatic_continuation(history,["old"])["id"], "A")
+        original["source"] = "search"
+        self.assertEqual(_automatic_continuation(history,["old"])["id"], "A")
+        self.assertEqual(_automatic_continuation(history)["id"], "B")
+        self.assertIsNone(_automatic_continuation(history+[{"source":"continuation"}],["old"]))
+
     def test_metadata(self):
         result = metadata({"tags":["pink glacier wallpaper"], "creative":{
             "palette":"pink, blue", "motifs":["Ice cave"]}})

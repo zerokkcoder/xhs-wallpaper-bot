@@ -62,7 +62,7 @@ def _automatic_continuation(history: list, ranked=()) -> dict | None:
     for item in [*preferred, *reversed(history[-12:-3])]:
         if not isinstance(item, dict):
             continue
-        if (item.get("source") != "original" or item.get("ip_name") or
+        if (item.get("source") not in {"original", "search"} or item.get("ip_name") or
                 not all(isinstance(item.get(field), str) and item[field].strip()
                         for field in ("title", "subject", "setting")) or item["title"] in used):
             continue
