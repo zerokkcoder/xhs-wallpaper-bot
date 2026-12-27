@@ -55,6 +55,11 @@ def demand(history, today):
         return None
     recent = {tuple(sorted(item["source_id"].split())) for item in history[-35:]
               if isinstance(item,dict) and isinstance(item.get("source_id"),str)}
+    day_words = set()
+    for item in history[-35:]:
+        if (isinstance(item, dict) and item.get("source") == "search"
+                and str(item.get("planned_at", ""))[:10] == today.isoformat()):
+            day_words.update(visual_words(str(item.get("source_id", ""))))
     for row in load_pool(today):
         if not isinstance(row,dict) or row.get("slot") != slot:
             continue
@@ -63,6 +68,8 @@ def demand(history, today):
             continue
         words = visual_words(topic)
         if not words or " ".join(words) != topic or tuple(sorted(words)) in recent:
+            continue
+        if day_words.intersection(words):
             continue
         return {"type":"search", "id":topic, "slot":slot,
                 "subjects":[w for w in words if w in SUBJECTS],

@@ -57,6 +57,15 @@ class MarketTest(unittest.TestCase):
             pool.read_text.return_value="not json"
             self.assertEqual(resolve_source([],now=NOW)[1]["type"],"original")
 
+    @patch("demand_engine.POOL")
+    def test_same_day_overlap(self, pool):
+        topics = [{"slot":"longtail", "topic":name} for name in ("dark forest","blue lake")]
+        pool.read_text.return_value=json.dumps({"created":"2026-07-15","expires":"2026-07-29","topics":topics})
+        recent = [{"source":"search","planned_at":NOW.isoformat(),"source_id":"forest"}]
+        with patch.dict(os.environ,WALLPAPER_SLOT="longtail"):
+            self.assertEqual(resolve_source(recent,now=NOW)[1]["id"],"blue lake")
+            self.assertEqual(resolve_source(recent,now=NOW.replace(day=16))[1]["id"],"dark forest")
+
     @patch("market_research.time.sleep")
     @patch("market_research.requests.Session")
     def test_source_failure(self,session,sleep):
