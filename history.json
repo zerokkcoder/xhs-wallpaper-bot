@@ -598,5 +598,59 @@
     "title": "米粒开版 (Millet Goes to Press)",
     "theme_name": "米粒开版",
     "en_title": "Millet Goes to Press"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-27T21:50:50.714721+08:00",
+    "styles": [
+      "波斯手稿绘画",
+      "埃塞俄比亚手稿线描"
+    ],
+    "track": "波斯手稿绘画",
+    "immersive": false,
+    "style_family": "painting",
+    "creative_device": "visual-pun",
+    "motifs": [
+      "round paper parasol",
+      "tortoise-shell umbrella ribs",
+      "raindrop mark",
+      "shallow puddle"
+    ],
+    "style_tradition": "West Asia",
+    "medium": "matte gouache and bold ink on paper",
+    "audience": "喜欢轻松奇想、民间手稿质感和双读小机关的手机壁纸用户；每天换一张，发现隐藏笑点。",
+    "subject": "open paper parasols that read as round tortoises from above and canopies in profile",
+    "setting": "a cream-walled bazaar with tiled lanes, saffron awnings and shallow puddles",
+    "palette": "cream, saffron, indigo, celadon, terracotta",
+    "composition": "vertical full-bleed, quiet cream tops, overhead tortoise views, profile canopies and diagonal market paths",
+    "story": "One raindrop turns open parasols into walking tortoises; vendors close, chase or ride them before the puddles pull shade from the stalls.",
+    "creative_hook": "At the bazaar, every open paper parasol reads as a round tortoise from above and as a canopy in profile; one raindrop flips it into a walking tortoise that seeks the nearest puddle, so vendors must close, chase or ride their umbrellas before the market loses its shade.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "radial",
+      "high-horizon",
+      "edge-led",
+      "low-horizon",
+      "vertical-axis"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "medium",
+      "close",
+      "wide"
+    ],
+    "identity": "Original cream-walled bazaar with open paper parasols that read as tortoises from above and canopies in profile.",
+    "title": "纸伞慢慢龟 (Paper Umbrellas Walk as Tortoises)",
+    "theme_name": "纸伞慢慢龟",
+    "en_title": "Paper Umbrellas Walk as Tortoises"
   }
 ]
