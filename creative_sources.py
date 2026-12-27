@@ -1,7 +1,7 @@
 """Resolve the current creative source before asking the planning model."""
 
 import os
-from demand_engine import demand, load_pool
+from demand_engine import demand
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -49,7 +49,7 @@ def _matches_work(item: dict, idea: str) -> bool:
     return any(isinstance(name, str) and name and name.casefold() in idea.casefold() for name in names)
 
 
-def _automatic_continuation(history: list, ranked=()) -> dict | None:
+def _automatic_continuation(history: list) -> dict | None:
     # Leave at least three other completed packs between automatic continuations.
     if len(history) < 3 or any(
         isinstance(item, dict) and item.get("source") == "continuation" for item in history[-3:]
@@ -57,9 +57,7 @@ def _automatic_continuation(history: list, ranked=()) -> dict | None:
         return None
     records = [item for item in history if isinstance(item, dict)]
     used = {item.get("source_id") for item in records if item.get("source") == "continuation"}
-    candidates = {item.get("pack_id"): item for item in history[:-3] if isinstance(item, dict)}
-    preferred = [candidates[key] for key in ranked if isinstance(key, str) and key in candidates]
-    for item in [*preferred, *reversed(history[-12:-3])]:
+    for item in reversed(history[-12:-3]):
         if not isinstance(item, dict):
             continue
         if (item.get("source") not in {"original", "search"} or item.get("ip_name") or
@@ -90,14 +88,13 @@ def resolve_source(history: list, idea: str = "", *, now: datetime | None = None
             }
         return local, source
 
-    if topic := demand(history, local.date()):
-        return local, topic
     slot = os.getenv("WALLPAPER_SLOT")
+    if slot in {"evergreen", "longtail"}:
+        return local, demand(history, local.date()) or {"type":"original"}
     if slot == "original":
         return local, {"type":"original"}
     if slot == "series":
-        ranked = load_pool(local.date()).get("series", [])
-        return local, _automatic_continuation(history, ranked) or {"type":"original"}
+        return local, _automatic_continuation(history) or {"type":"original"}
 
     recent_holidays = {
         item.get("source_id") for item in history if isinstance(item, dict) and item.get("source") == "holiday"
@@ -106,5 +103,5 @@ def resolve_source(history: list, idea: str = "", *, now: datetime | None = None
         if event["id"] not in recent_holidays:
             return local, event
     if slot == "seasonal":
-        return local, {"type":"original"}
+        return local, demand(history, local.date()) or {"type":"original"}
     return local, _automatic_continuation(history) or {"type": "original"}

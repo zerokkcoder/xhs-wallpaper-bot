@@ -1,0 +1,281 @@
+{
+  "created": "2026-12-27",
+  "expires": "2027-01-10",
+  "topics": [
+    {
+      "slot": "evergreen",
+      "topic": "forest",
+      "signals": {
+        "bing/en-US": 1,
+        "bing/en-GB": 3,
+        "wallpapers.com/iphone": 3,
+        "wallpaperscraft/nature": 4,
+        "wallpaperscraft/animals": 1
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "night",
+      "signals": {
+        "wallpapers.com/iphone": 2,
+        "wallpaperscraft/nature": 3,
+        "wallpaperscraft/city": 4,
+        "wallpaperscraft/space": 4
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "mountain",
+      "signals": {
+        "wallpapers.com/iphone": 3,
+        "wallpaperscraft/nature": 3,
+        "wallpaperscraft/space": 1,
+        "wallpaperscraft/animals": 1
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "starry",
+      "signals": {
+        "wallpapers.com/iphone": 1,
+        "wallpaperscraft/nature": 4,
+        "wallpaperscraft/space": 7
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "pattern",
+      "signals": {
+        "wallpapers.com/iphone": 7,
+        "wallpaperscraft/abstract": 2
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "blue",
+      "signals": {
+        "bing/en-US": 1,
+        "bing/en-CA": 5,
+        "bing/en-AU": 2,
+        "wallpapers.com/iphone": 11,
+        "wallpaperscraft/animals": 1
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "black",
+      "signals": {
+        "bing/en-AU": 2,
+        "wallpapers.com/iphone": 21,
+        "wallpaperscraft/abstract": 4,
+        "wallpaperscraft/animals": 2
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "red",
+      "signals": {
+        "bing/en-CA": 2,
+        "wallpapers.com/iphone": 12,
+        "wallpaperscraft/abstract": 1
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "anime",
+      "signals": {
+        "bing/en-US": 1,
+        "wallpapers.com/iphone": 3
+      }
+    },
+    {
+      "slot": "evergreen",
+      "topic": "cat",
+      "signals": {
+        "wallpapers.com/iphone": 2,
+        "wallpaperscraft/animals": 3
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "dark forest",
+      "signals": {
+        "bing/en-US": 1,
+        "bing/en-GB": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "blue aesthetic",
+      "signals": {
+        "bing/en-CA": 1,
+        "bing/en-AU": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "mountain sunset pine tree",
+      "signals": {
+        "wallpapers.com/iphone": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "vintage cityscape",
+      "signals": {
+        "bing/en-GB": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "abstract gradient soft",
+      "signals": {
+        "wallpapers.com/iphone": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "dragon green",
+      "signals": {
+        "wallpapers.com/iphone": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "astronaut space starry",
+      "signals": {
+        "wallpapers.com/iphone": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "cliff castle cloud",
+      "signals": {
+        "wallpapers.com/iphone": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "gray cat",
+      "signals": {
+        "wallpapers.com/iphone": 1
+      }
+    },
+    {
+      "slot": "longtail",
+      "topic": "owl red gold",
+      "signals": {
+        "wallpapers.com/iphone": 1
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "winter aurora forest",
+      "observed": "forest",
+      "signals": {
+        "bing/en-US": 1,
+        "bing/en-GB": 3,
+        "wallpapers.com/iphone": 3,
+        "wallpaperscraft/nature": 4,
+        "wallpaperscraft/animals": 1
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "winter cabin night",
+      "observed": "night",
+      "signals": {
+        "wallpapers.com/iphone": 2,
+        "wallpaperscraft/nature": 3,
+        "wallpaperscraft/city": 4,
+        "wallpaperscraft/space": 4
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "summer beach tree",
+      "observed": "tree",
+      "signals": {
+        "wallpapers.com/iphone": 2,
+        "wallpaperscraft/nature": 6,
+        "wallpaperscraft/city": 1,
+        "wallpaperscraft/space": 1
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "summer sunset red",
+      "observed": "red",
+      "signals": {
+        "bing/en-CA": 2,
+        "wallpapers.com/iphone": 12,
+        "wallpaperscraft/abstract": 1
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "winter snow blue",
+      "observed": "blue",
+      "signals": {
+        "bing/en-US": 1,
+        "bing/en-CA": 5,
+        "bing/en-AU": 2,
+        "wallpapers.com/iphone": 11,
+        "wallpaperscraft/animals": 1
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "summer festival night",
+      "observed": "night",
+      "signals": {
+        "wallpapers.com/iphone": 2,
+        "wallpaperscraft/nature": 3,
+        "wallpaperscraft/city": 4,
+        "wallpaperscraft/space": 4
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "summer lake starry",
+      "observed": "starry",
+      "signals": {
+        "wallpapers.com/iphone": 1,
+        "wallpaperscraft/nature": 4,
+        "wallpaperscraft/space": 7
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "summer island sky",
+      "observed": "sky",
+      "signals": {
+        "wallpaperscraft/nature": 4,
+        "wallpaperscraft/city": 1,
+        "wallpaperscraft/space": 10
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "winter ice black",
+      "observed": "black",
+      "signals": {
+        "bing/en-AU": 2,
+        "wallpapers.com/iphone": 21,
+        "wallpaperscraft/abstract": 4,
+        "wallpaperscraft/animals": 2
+      }
+    },
+    {
+      "slot": "seasonal",
+      "topic": "winter mist purple",
+      "observed": "purple",
+      "signals": {
+        "bing/en-US": 1,
+        "wallpapers.com/iphone": 3,
+        "wallpaperscraft/abstract": 1,
+        "wallpaperscraft/space": 1
+      }
+    }
+  ]
+}

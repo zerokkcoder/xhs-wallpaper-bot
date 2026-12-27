@@ -232,6 +232,8 @@ def _build_plan(data, source, local_time, history, *, primary_style=None, device
         "styles": styles, "track": track.name, "immersive": track.immersive, "style_family": track.family,
         "creative_device": device, "motifs": [motif.strip() for motif in motifs],
     }
+    if source["type"] == "search":
+        creative["market_slot"] = source.get("slot")
     if track.tradition:
         creative["style_tradition"] = track.tradition
     for field in ("medium", "audience", "subject", "setting", "palette", "composition", "story", "creative_hook"):
