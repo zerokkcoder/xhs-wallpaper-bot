@@ -545,5 +545,58 @@
     "title": "梳齿上的小镇 (The Town Between Comb Teeth)",
     "theme_name": "梳齿上的小镇",
     "en_title": "The Town Between Comb Teeth"
+  },
+  {
+    "source": "continuation",
+    "source_id": "一啄换一勺 (One Peck, One Spoonful)",
+    "planned_at": "2026-12-27T14:20:25.132770+08:00",
+    "styles": [
+      "波普丝网印刷"
+    ],
+    "track": "波普丝网印刷",
+    "immersive": false,
+    "style_family": "print",
+    "creative_device": "transformation",
+    "motifs": [
+      "millet-dot screen",
+      "peeled halftone twin",
+      "folded coral bowl",
+      "cinnabar ink pad"
+    ],
+    "style_tradition": "Pop Art",
+    "medium": "coarse-halftone screen-printed illustration on matte cream paper, flat opaque inks",
+    "audience": "喜欢明快幽默、粗网点印刷质感和日常奇想的人用作手机壁纸。",
+    "subject": "a plump house sparrow printing halftone twins from a millet screen stretched over a coral-rimmed bowl",
+    "setting": "a sunlit cream-tiled courtyard worktable beside the kitchen door, with a celadon cloth, flour sifter and cinnabar ink pad",
+    "palette": "warm cream, celadon, cinnabar, charcoal halftone dots",
+    "composition": "full-bleed vertical prints with quiet cream tops; diagonal peck lines and repeated printed twins lead to low bowl stacks",
+    "story": "At noon the long porcelain spoon stretches leftover millet into a screen over the coral-rimmed bowl; each sparrow peck prints a halftone twin that dries, peels off and folds into a tiny coral bowl, so the family peels and re-inks before the courtyard fills.",
+    "creative_hook": "At noon, the long porcelain spoon stretches leftover millet into a screen over the coral-rimmed bowl, so every sparrow peck that once traded size now prints a halftone twin; the twin dries, peels off and folds into a tiny coral bowl, and the family must peel and re-ink the screen before the courtyard fills.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "low-horizon",
+      "radial",
+      "centered",
+      "high-horizon",
+      "edge-led",
+      "layered",
+      "vertical-axis"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "medium",
+      "close",
+      "medium"
+    ],
+    "identity": "coral-rimmed rice bowl, one plump house sparrow trading size with every peck, long porcelain spoon, millet trails, cream kitchen tiles, celadon and cinnabar accents",
+    "title": "米粒开版 (Millet Goes to Press)",
+    "theme_name": "米粒开版",
+    "en_title": "Millet Goes to Press"
   }
 ]
