@@ -706,5 +706,59 @@
     "title": "石子喂铃 (Pebbles Feed the Bells)",
     "theme_name": "石子喂铃",
     "en_title": "Pebbles Feed the Bells"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-28T00:46:31.613157+08:00",
+    "styles": [
+      "安第斯织物构成"
+    ],
+    "track": "安第斯织物构成",
+    "immersive": false,
+    "style_family": "craft",
+    "creative_device": "impossible-rule",
+    "motifs": [
+      "fringed rolling stripe",
+      "stepped striped awning",
+      "wooden shuttle hook",
+      "tasseled catch hoop"
+    ],
+    "style_tradition": "Andes",
+    "medium": "handwoven textile-grid illustration with opaque matte color bands and visible warp-weft structure",
+    "audience": "喜欢明快手工织物感、荒诞小规则和可连续追看的日常事故的全年龄壁纸用户；九张既能连成一条市集故事，单张也清楚有趣。",
+    "subject": "maize-poncho vendors, children, and rolling fringed stripes from short awnings",
+    "setting": "sunlit handwoven market plaza with stepped stalls, tiled pavement, and stacked striped awnings",
+    "palette": "maize yellow, coral red, turquoise, indigo, warm cream, tiny olive accents",
+    "composition": "Vertical full-bleed sequence; calm cream top quarter; rolling-stripe diagonals link staggered woven stalls above broad calm lower bands.",
+    "story": "Every sneeze pulls one fringed band from an awning and rolls it to the next stall; vendors hook, hoop, knot, and reweave stripes to balance shade across the market.",
+    "creative_hook": "In this woven market every awning is one band short; each sneeze unrolls a fringed stripe that rolls to the next stall, so vendors hook, hoop, and trade stripes to keep their shade.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "frame-within-frame",
+      "high-horizon",
+      "edge-led",
+      "low-horizon",
+      "radial"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "medium"
+    ],
+    "identity": "A sunlit woven market of stepped striped awnings where maize-poncho vendors chase fringed rolling bands with wooden shuttle hooks and tasseled catch hoops.",
+    "pack_id": "pack-20261227-164825",
+    "title": "一喷嚏，条纹滚 (One Sneeze, One Rolling Stripe)",
+    "theme_name": "一喷嚏，条纹滚",
+    "en_title": "One Sneeze, One Rolling Stripe"
   }
 ]
