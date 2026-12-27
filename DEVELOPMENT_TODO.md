@@ -76,3 +76,5 @@
 - 补传使用 python repair_sample.py 商品ID 本地第一张原图路径，发布 metadata_v2.json，保留旧清单。大目录读取与增量更新测试通过。
 
 - 新增分类页、Sitemap 和标签兼容。当前目录生成 Illustration、Fantasy 两类，21 页构建及 4 项网站测试通过。
+
+- [x] 新增边框与漫画分格质检。纸伞原图缩回候选尺寸后第 1、6、7、9 张裁边，第 3、4 张拦截重绘。12 项 Python 测试通过。
