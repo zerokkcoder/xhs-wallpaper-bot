@@ -16,9 +16,11 @@
 
 ## Cloudflare Workers
 
+正式构建在 `site/astro.config.mjs` 中设置默认衡量 ID，Worker 的同一数据流在 `site/wrangler.jsonc` 设置。若要切换数据流，请同时更新两处及对应的 API Secret。生产仓库的 GitHub Actions 变量 `GA4_PROPERTY_ID` 已配置。仅凭这两个 ID 无法读取 Google 私有报表。
+
 | 位置 | 名称 | 用途 |
 | --- | --- | --- |
-| 网站构建变量 | PUBLIC_GA4_MEASUREMENT_ID | GA4 网页数据流的 G- 开头 ID，缺失时关闭统计 |
+| 网站构建变量 | PUBLIC_GA4_MEASUREMENT_ID | 可覆盖正式构建默认值。显式设为空字符串可关闭前端统计 |
 | 网站构建变量 | PUBLIC_GSC_VERIFICATION | Search Console 网址前缀属性验证标签的 content，DNS 验证可省略 |
 | 网站构建变量 | PUBLIC_SAMPLE_MODE | 默认 all，off 隐藏入口，experiment 仅对同意统计者随机分组 |
 | Worker 运行变量 | GA4_MEASUREMENT_ID | 同一网页数据流 ID |
