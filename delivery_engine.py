@@ -8,7 +8,7 @@ from typing import Dict, Any, List
 import requests
 from dotenv import load_dotenv
 
-from image_studio import render_square_product_image
+from image_studio import render_square_product_image, export_sample
 from waffo_delivery import check_waffo_settings, publish_waffo_pack
 
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -47,7 +47,7 @@ def _update_repo_catalog(gh_token: str, gh_repo: str, pack_meta: Dict[str, Any])
             if not isinstance(catalog, list):
                 raise ValueError("GitHub catalog.json must contain a list of wallpaper packs")
 
-        public_catalog = [pack_meta]
+        public_catalog = [{k: v for k, v in pack_meta.items() if k not in download_fields}]
         public_catalog.extend(
             {key: value for key, value in item.items() if key not in download_fields}
             for item in catalog
@@ -86,8 +86,8 @@ def sync_to_github_release(
         print("    [跳过发布] 未配置 GH_ASSET_TOKEN 或 GH_ASSET_REPO")
         return {}
 
-    if not raw_paths:
-        raise ValueError("At least one original wallpaper is required")
+    if len(raw_paths) != 9 or len(preview_paths) != 9:
+        raise ValueError("Expected nine originals and nine previews")
     if not preview_paths or not (cover_path or cover_en_path):
         raise ValueError("A public wallpaper pack requires a cover and previews")
 
@@ -116,7 +116,7 @@ def sync_to_github_release(
         if cover_en_path:
             zf.write(cover_en_path, arcname="00_Cover_Grid_EN.jpg")
         for i, path in enumerate(preview_paths, 1):
-            zf.write(path, arcname=f"Preview_{i:02d}.jpg")
+            zf.write(path, arcname=f"Preview_{i:02d}.webp")
 
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json"}
     release_api = f"https://api.github.com/repos/{gh_repo}/releases"
@@ -158,9 +158,17 @@ def sync_to_github_release(
     cover_url = _up(cover_path, f"{tag_name}_cover.jpg", "image/jpeg") if cover_path else ""
     cover_en_url = _up(cover_en_path, f"{tag_name}_cover_en.jpg", "image/jpeg") if cover_en_path else ""
     preview_urls = [
-        _up(path, f"{tag_name}_preview_{i:02d}.jpg", "image/jpeg")
+        _up(path, f"{tag_name}_preview_{i:02d}.webp", "image/webp")
         for i, path in enumerate(preview_paths, 1)
     ]
+    sample_url = None
+    sample = Path(output_dir) / f"{tag_name}_sample_1080.jpg"
+    try:
+        export_sample(raw_paths[0], sample)
+        sample_url = _up(sample, sample.name, "image/jpeg")
+    except (OSError, ValueError, requests.RequestException) as error:
+        print(f"::warning::Missing free sample for {tag_name}: {type(error).__name__}")
+
     product_image_url = _up(image_path, image_path.name, "image/jpeg")
     product = publish_waffo_pack(tag_name, title, description, product_image_url, price_cents)
     print(f"    [Waffo {product['waffo_environment']}] 已创建商品 {product['waffo_product_id']}，原图 ZIP 由 GitHub Release 提供")
@@ -179,6 +187,8 @@ def sync_to_github_release(
         **product,
     }
 
+    if sample_url:
+        pack_meta["sample_url"] = sample_url
     if any(preview_descriptions):
         pack_meta["preview_descriptions"] = preview_descriptions
 
@@ -210,6 +220,8 @@ def send_feishu_notification(plan: Dict[str, Any], raw_count: int, pack_meta: Di
         lines.append(f"**Waffo 商品：** {pack_meta['waffo_product_id']}（原图 ZIP 由 GitHub Release 提供）")
     if pack_meta.get("original_zip_url"):
         lines.append(f"**📦 GitHub 原图 ZIP（百度网盘交付）：** {pack_meta['original_zip_url']}")
+    if pack_meta.get("sample_url"):
+        lines.append(f"**免费样图：** {pack_meta['sample_url']}")
     if pack_meta.get("preview_zip_url"):
         lines.append(f"**🖼️ 封面和样机预览 ZIP：** {pack_meta['preview_zip_url']}")
 

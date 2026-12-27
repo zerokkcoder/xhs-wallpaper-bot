@@ -310,7 +310,20 @@ def render_lockscreen_preview(raw_path: str, preview_path: str, watermark: str):
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, sw, sh], radius=134, fill=255)
     canvas.paste(scr, (bx + bezel, by + bezel), mask)
-    canvas.convert("RGB").save(preview_path, "JPEG", quality=94)
+    canvas.convert("RGB").save(preview_path, "WEBP", quality=88, method=4)
+
+
+def export_sample(raw_path, target):
+    with Image.open(raw_path) as image:
+        if image.size != (2160, 3840):
+            raise ValueError("Expected a 4K portrait original")
+        image.convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS).save(
+            target, "JPEG", quality=92, optimize=True)
+    with Image.open(target) as sample:
+        sample.load()
+        if sample.format != "JPEG" or sample.size != (1080, 1920):
+            raise ValueError("Invalid free sample")
+
 
 
 def render_cover_grid(preview_paths: List[str], output_cover_path: str, theme_name: str, en_title: str = ""):

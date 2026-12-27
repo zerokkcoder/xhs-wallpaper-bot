@@ -52,7 +52,7 @@ def main(*, plan_only: bool = False, idea: str = ""):
     for idx, prompt in enumerate(prompts, 1):
         print(f"   正在生成第 {idx}/{len(prompts)} 张...")
         raw_path = os.path.join(raw_dir, f"wallpaper_{idx:02d}.jpg")
-        preview_path = os.path.join(preview_dir, f"preview_{idx:02d}.jpg")
+        preview_path = os.path.join(preview_dir, f"preview_{idx:02d}.webp")
 
         if not batch.generate(prompt, raw_path):
             raise RuntimeError(f"第 {idx} 张未能生成合格作品，本套停止发布")
