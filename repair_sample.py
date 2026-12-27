@@ -8,6 +8,7 @@ from pathlib import Path
 
 import requests
 from delivery_engine import _update_repo_catalog
+from release_groups import GROUP, release_assets
 from image_studio import export_sample
 
 
@@ -17,16 +18,20 @@ def repair(tag, original):
     repo, token = os.environ["GH_ASSET_REPO"], os.environ["GH_ASSET_TOKEN"]
     base = f"https://api.github.com/repos/{repo}"
     headers = {"Authorization": f"token {token}"}
-    response = requests.get(f"{base}/releases/tags/{tag}", headers=headers, timeout=30)
-    response.raise_for_status()
-    release = response.json()
-    existing = {item["name"]: item for item in release["assets"] if item["state"] == "uploaded"}
     response = requests.get(f"{base}/contents/catalog.json",
                             headers={**headers, "Accept":"application/vnd.github.raw+json"}, timeout=30)
     response.raise_for_status()
     meta = next(item for item in response.json() if item["id"] == tag)
     if meta.get("sample_url"):
         return
+
+    group = meta.get("release_tag", tag)
+    if group != tag and not GROUP.fullmatch(group):
+        raise ValueError("Invalid release group")
+    response = requests.get(f"{base}/releases/tags/{group}", headers=headers, timeout=30)
+    response.raise_for_status()
+    release = response.json()
+    existing = release_assets(f"{base}/releases", headers, release["id"])
 
     def upload(path, mime):
         if path.name in existing:

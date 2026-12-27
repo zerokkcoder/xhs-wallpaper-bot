@@ -23,12 +23,13 @@ class ReleaseTest(unittest.TestCase):
         updated = json.loads(base64.b64decode(put.call_args.kwargs["json"]["content"]))
         self.assertEqual(updated,[{"id":"new"},{"id":"old","price":299,"sample_url":"ok"}])
 
+    @patch.object(delivery, "select_release", return_value=("wallpapers-0001","upload",{}))
     @patch.dict(os.environ, GH_ASSET_TOKEN="test", GH_ASSET_REPO="test/repo")
     @patch.object(delivery, "_update_repo_catalog")
     @patch.object(delivery, "publish_waffo_pack", return_value={"waffo_environment":"test", "waffo_product_id":"PROD_test"})
     @patch.object(delivery, "check_waffo_settings", return_value=299)
     @patch.object(delivery.requests, "post")
-    def test_assets(self, post, settings, product, catalog):
+    def test_assets(self, post, settings, product, catalog, group):
         uploads = {}
         def upload(url, **kwargs):
             if "params" not in kwargs:
@@ -53,6 +54,7 @@ class ReleaseTest(unittest.TestCase):
             for fail in (False, True):
                 delivery.sync_to_github_release(*args,[preview]*9,raw)
                 meta = catalog.call_args.args[2]
+                self.assertEqual(meta["release_tag"], "wallpapers-0001")
                 self.assertEqual("sample_url" in meta, not fail)
                 self.assertFalse(set(meta) & {"raw_urls","original_zip_url","preview_zip_url"})
                 self.assertEqual(meta["preview_urls"],[f"pack_preview_{i:02d}.webp" for i in range(1,10)])

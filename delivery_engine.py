@@ -2,7 +2,8 @@ import os
 import json
 import base64
 import zipfile
-from datetime import datetime
+from datetime import datetime, timezone
+from release_groups import select_release
 from pathlib import Path
 from typing import Dict, Any, List
 import requests
@@ -129,20 +130,7 @@ def sync_to_github_release(
 
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json"}
     release_api = f"https://api.github.com/repos/{gh_repo}/releases"
-    payload = {
-        "tag_name": tag_name,
-        "name": f"{plan.get('theme_name', '')} | {title}",
-        "body": description,
-        "draft": False,
-        "prerelease": False,
-    }
-    response = requests.post(release_api, json=payload, headers=headers, timeout=30)
-    if response.status_code == 422:
-        response = requests.get(f"{release_api}/tags/{tag_name}", headers=headers, timeout=20)
-    response.raise_for_status()
-    release = response.json()
-    upload_url = release["upload_url"].split("{")[0]
-    uploaded = {asset["name"]: asset for asset in release.get("assets", [])}
+    release_tag, upload_url, uploaded = select_release(release_api, headers, tag_name)
 
     def _up(file_path: str | Path, name: str, mime: str) -> str:
         existing = uploaded.get(name)
@@ -183,7 +171,8 @@ def sync_to_github_release(
     print(f"    [Waffo {product['waffo_environment']}] 已创建商品 {product['waffo_product_id']}，原图 ZIP 由 GitHub Release 提供")
     pack_meta = {
         "id": tag_name,
-        "created_at": release["created_at"],
+        "release_tag": release_tag,
+        "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "theme_zh": plan.get("theme_name", ""),
         "title_en": title,
         "description_en": description,
