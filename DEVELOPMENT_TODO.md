@@ -50,8 +50,8 @@
 
 ### 06 分类与 Google 图片搜索
 
-- [ ] 生产端增加可选 `seo` 字段，优先统一 category、colors、subjects 和 primary_keyword。网站 `src/lib/styles.ts` 优先读取标准字段，旧商品沿用标签匹配，未匹配商品仍在全部列表展示。
-- [ ] 在 `src/pages/wallpapers/[slug].astro` 生成独立分类页，先选有足够不同作品的类别，建议从 4 套起评估。首页分类使用可抓取链接，补独立标题、简介、canonical、相关分类和 Sitemap。保留现有商品 URL。
+- [x] 生产端增加可选 `seo` 字段，优先统一 category、colors、subjects 和 primary_keyword。网站 `src/lib/styles.ts` 优先读取标准字段，旧商品沿用标签匹配，未匹配商品仍在全部列表展示。
+- [x] 在 `src/pages/wallpapers/[slug].astro` 生成独立分类页，先选有足够不同作品的类别，建议从 4 套起评估。首页分类使用可抓取链接，补独立标题、简介、canonical、相关分类和 Sitemap。保留现有商品 URL。
 - [ ] `src/pages/sitemap.xml.ts` 已包含封面和全部预览。核对 WebP 地址、跳转、抓取权限及响应类型。把无样机的样图作为商品页可见图片展示后再纳入图片 Sitemap。用 Search Console 验证抓取情况，不为每张图批量建页。
 
 ## 第三期 · 获客实验与选题反馈
@@ -74,3 +74,5 @@
 - GA4、同意管理、样图分组、签名订单去重及下载点击已开发，3 项网站测试和 Astro 检查通过。需配置 Google 后验证真实数据。
 
 - 补传使用 python repair_sample.py 商品ID 本地第一张原图路径，发布 metadata_v2.json，保留旧清单。大目录读取与增量更新测试通过。
+
+- 新增分类页、Sitemap 和标签兼容。当前目录生成 Illustration、Fantasy 两类，21 页构建及 4 项网站测试通过。

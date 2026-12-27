@@ -9,6 +9,7 @@ import requests
 from dotenv import load_dotenv
 
 from image_studio import render_square_product_image, export_sample
+from seo_metadata import metadata
 from waffo_delivery import check_waffo_settings, publish_waffo_pack
 
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -187,6 +188,7 @@ def sync_to_github_release(
         "title_en": title,
         "description_en": description,
         "tags": plan.get("tags", []),
+        "seo": metadata(plan),
         "resolution": "2160x3840",
         "count": len(raw_paths),
         "cover_url": cover_url,
