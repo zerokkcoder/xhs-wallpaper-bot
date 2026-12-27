@@ -44,6 +44,7 @@ motifs：2 至 4 个简短英文名词短语，列出最关键、可见且反复
 优先考虑角色动作、日常物件、奇异生物、图形机关和荒诞的小场景。不要习惯性使用暗色电影感、
 发光宝物、雾景、遗迹或镜面水池来替代具体事件。风格可用明亮、不透明、哑光或有限色，不必依赖戏剧性光线。
 标题应来自本次画面、动作或情境。美学词表只是视觉灵感，不是命名、主体或镜头模板。
+搜索来源（search）围绕给定的主题、颜色与氛围进行原创，搜索词不作为画面文字。
 节日来源请把一个真实的视觉母题融入新场景，避开贺卡、标语和模板化节庆图案。
 自动续作（continuation）只延续 previous_work 中的原创系列。优先保留 identity；没有时从主体和世界提取辨识点。
 保留辨识点，换一个事件、地点和镜头语言，避免重复此前故事，也不要引入第三方 IP。
@@ -130,7 +131,7 @@ def validate_history(history, theme, title, creative):
         same_story = _similar(str(entry.get("story", "")), creative["story"], 0.82)
         if same_subject and (same_setting or same_story):
             raise ValueError("主体与环境或叙事接近近期作品，请更换情境")
-    if creative["source"] in {"original", "holiday", "continuation"}:
+    if creative["source"] in {"original", "search", "holiday", "continuation"}:
         heads = _motif_heads(creative["motifs"])
         for entry in records[-8:]:
             if creative["source"] == "continuation" and entry.get("title") == creative.get("source_id"):
@@ -143,7 +144,7 @@ def validate_history(history, theme, title, creative):
             raise ValueError("主美学风格与最近三套重复，请切换主风格")
         if _similar(str(entry.get("composition", "")), creative["composition"], 0.85):
             raise ValueError("总体构图接近近期作品，请更换视觉动线")
-        if creative["source"] in {"original", "holiday"} and any(
+        if creative["source"] in {"original", "search", "holiday"} and any(
             _similar(motif, previous, 0.8)
             for motif in creative["motifs"] for previous in entry.get("motifs", [])
             if isinstance(previous, str)
@@ -249,7 +250,7 @@ def _build_plan(data, source, local_time, history, *, primary_style=None, device
     identity = ""
     if source["type"] == "continuation" and previous_work.get("identity"):
         identity = previous_work["identity"]
-    elif source["type"] == "original" or ip_name or previous_work:
+    elif source["type"] in {"original","search"} or ip_name or previous_work:
         identity = _required(data, "identity")
     if len(identity.split()) > 24:
         raise ValueError("identity 请压到 24 个英文词以内")

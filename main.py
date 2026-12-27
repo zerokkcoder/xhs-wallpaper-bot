@@ -61,14 +61,16 @@ def main(*, plan_only: bool = False, idea: str = ""):
         preview_paths.append(preview_path)
 
     if len(raw_paths) == 9:
-        record_generated_theme(theme_name, en_title, creative)
         cover_path = os.path.join(preview_dir, "00_cover_grid.jpg")
         cover_en_path = os.path.join(preview_dir, "00_cover_grid_en.jpg")
         render_cover_grid(preview_paths, cover_path, theme_name)
         render_cover_grid(preview_paths, cover_en_path, theme_name, en_title=en_title)
         print(f"3. 中英文九宫格首图海报合成完毕: {cover_path} / {cover_en_path}")
         print(f"\n本地生成完成！输出目录：{output_dir}")
-        deliver_all(output_dir, plan, raw_paths, preview_paths, cover_path, copy_path, cover_en_path)
+        published = deliver_all(output_dir, plan, raw_paths, preview_paths, cover_path, copy_path, cover_en_path)
+        if creative and published and published.get("id"):
+            creative["pack_id"] = published["id"]
+        record_generated_theme(theme_name, en_title, creative)
     else:
         raise RuntimeError(f"本套仅有 {len(raw_paths)}/9 张，停止发布")
 

@@ -276,3 +276,4 @@ def deliver_all(output_dir: str, plan: Dict[str, Any], raw_paths: List[str], pre
         output_dir, tag_name, plan, raw_paths, preview_paths, cover_path, cover_en_path,
     )
     send_feishu_notification(plan, len(raw_paths), pack_meta)
+    return pack_meta
