@@ -11,6 +11,18 @@ from image_studio import render_lockscreen_preview
 
 
 class ReleaseTest(unittest.TestCase):
+    @patch.object(delivery.requests, "put")
+    @patch.object(delivery.requests, "get")
+    def test_sample_patch(self, get, put):
+        import base64
+        import json
+        rows = [{"id":"new","zip_url":"hidden"},{"id":"old","price":299}]
+        get.return_value.json.return_value = {"encoding":"none","sha":"sha"}
+        get.side_effect = [get.return_value, Mock(json=lambda: rows)]
+        delivery._update_repo_catalog("token","repo",{"id":"old","sample_url":"ok"}, sample_only=True)
+        updated = json.loads(base64.b64decode(put.call_args.kwargs["json"]["content"]))
+        self.assertEqual(updated,[{"id":"new"},{"id":"old","price":299,"sample_url":"ok"}])
+
     @patch.dict(os.environ, GH_ASSET_TOKEN="test", GH_ASSET_REPO="test/repo")
     @patch.object(delivery, "_update_repo_catalog")
     @patch.object(delivery, "publish_waffo_pack", return_value={"waffo_environment":"test", "waffo_product_id":"PROD_test"})

@@ -29,7 +29,7 @@ def _build_xhs_product_desc(plan: Dict[str, Any], raw_count: int) -> str:
         f"📦 包含内容：同系列 {raw_count} 张无水印壁纸，ZIP 压缩包"
     )
 
-def _update_repo_catalog(gh_token: str, gh_repo: str, pack_meta: Dict[str, Any]):
+def _update_repo_catalog(gh_token: str, gh_repo: str, pack_meta: Dict[str, Any], *, sample_only=False):
     """更新公开目录，兼容旧条目并移除曾发布的下载字段。"""
     api_url = f"https://api.github.com/repos/{gh_repo}/contents/catalog.json"
     headers = {"Authorization": f"token {gh_token}", "Accept": "application/vnd.github.v3+json"}
@@ -43,15 +43,23 @@ def _update_repo_catalog(gh_token: str, gh_repo: str, pack_meta: Dict[str, Any])
             response.raise_for_status()
             data = response.json()
             sha = data["sha"]
-            catalog = json.loads(base64.b64decode(data["content"]))
+            if data.get("encoding") == "none":
+                raw = requests.get(api_url, headers={**headers, "Accept": "application/vnd.github.raw+json"}, timeout=30)
+                raw.raise_for_status()
+                catalog = raw.json()
+            else:
+                catalog = json.loads(base64.b64decode(data["content"]))
             if not isinstance(catalog, list):
                 raise ValueError("GitHub catalog.json must contain a list of wallpaper packs")
 
-        public_catalog = [{k: v for k, v in pack_meta.items() if k not in download_fields}]
+        if sample_only:
+            previous = next(item for item in catalog if item.get("id") == pack_meta["id"])
+            previous["sample_url"] = pack_meta["sample_url"]
+        public_catalog = [] if sample_only else [{k: v for k, v in pack_meta.items() if k not in download_fields}]
         public_catalog.extend(
             {key: value for key, value in item.items() if key not in download_fields}
             for item in catalog
-            if item.get("id") != pack_meta["id"]
+            if sample_only or item.get("id") != pack_meta["id"]
         )
         payload = {
             "message": f"chore(catalog): add pack {pack_meta['id']}",
