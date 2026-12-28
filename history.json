@@ -869,5 +869,59 @@
     "title": "日落折松成阶 (Sunset Folds the Pines into Steps)",
     "theme_name": "日落折松成阶",
     "en_title": "Sunset Folds the Pines into Steps"
+  },
+  {
+    "source": "search",
+    "source_id": "winter mist black",
+    "planned_at": "2026-12-29T01:00:52.297311+08:00",
+    "styles": [
+      "模拟胶片与旅行"
+    ],
+    "track": "模拟胶片与旅行",
+    "immersive": false,
+    "style_family": "light-and-space",
+    "creative_device": "visual-pun",
+    "motifs": [
+      "black wool scarf-seal silhouette",
+      "tassel flip",
+      "mustard raincoat and red mittens",
+      "pale teal coast road"
+    ],
+    "market_slot": "seasonal",
+    "medium": "35mm color negative photograph with soft film grain and matte faded color",
+    "audience": "喜欢冬季海岸公路、胶片旅行感和轻巧视觉玩笑的年轻人，用作明亮不刺眼的日常手机壁纸。",
+    "subject": "black wool scarves that read as seal silhouettes in winter mist and flip back when tassels are caught",
+    "setting": "an off-season coastal road with pale teal guardrail, amber grasses, cream mist, and low winter sun",
+    "palette": "faded teal, warm amber, cream mist, matte black scarf silhouettes, small coral accents",
+    "composition": "full-bleed vertical series; quiet cream top quarter; low coastal horizons and calm lower color bands support scarf arcs and seal silhouettes",
+    "story": "At winter mist, children toss black scarves that look like seals until a tassel is caught; drivers, dogs, and bikes negotiate the brief seal parade and restore the scarves.",
+    "creative_hook": "On the misty winter coast road, every tossed black scarf reads as a seal silhouette until someone catches its tassel, then it flips back with a small amber snap.",
+    "layouts": [
+      "low-horizon",
+      "negative-space",
+      "diagonal",
+      "frame-within-frame",
+      "edge-led",
+      "high-horizon",
+      "radial",
+      "negative-space",
+      "vertical-axis"
+    ],
+    "scales": [
+      "wide",
+      "medium",
+      "medium",
+      "close",
+      "macro",
+      "wide",
+      "close",
+      "medium",
+      "medium"
+    ],
+    "identity": "Children in mustard raincoats with red mittens, black scarf-seals, tassel-flip rule, pale teal coast road, cream mist, amber grass.",
+    "pack_id": "pack-20261228-170328",
+    "title": "雾里黑围巾变海豹 (Black Scarves Turn Seal in the Mist)",
+    "theme_name": "雾里黑围巾变海豹",
+    "en_title": "Black Scarves Turn Seal in the Mist"
   }
 ]
