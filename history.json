@@ -815,5 +815,59 @@
     "title": "一针收大扣 (One Stitch Shrinks the Button)",
     "theme_name": "一针收大扣",
     "en_title": "One Stitch Shrinks the Button"
+  },
+  {
+    "source": "search",
+    "source_id": "mountain sunset pine tree",
+    "planned_at": "2026-12-28T19:59:04.336134+08:00",
+    "styles": [
+      "复古低多边形"
+    ],
+    "track": "复古低多边形",
+    "immersive": false,
+    "style_family": "retro-digital",
+    "creative_device": "transformation",
+    "motifs": [
+      "triangular pine steps",
+      "flip-up wooden bench",
+      "rolling pinecones",
+      "quiet cream sky"
+    ],
+    "market_slot": "longtail",
+    "medium": "matte retro low-poly illustration with faceted wood-and-paper surfaces",
+    "audience": "适合喜爱明亮山景、低多边形机关和日常物件变身的人，用作锁屏或桌面背景。",
+    "subject": "tiered pine trees that fold into staircases and flip into wooden benches",
+    "setting": "bright terraced mountain slope under a quiet cream sunset sky",
+    "palette": "tangerine sunset, pine green, teal shadow, warm cream, charcoal",
+    "composition": "full-bleed vertical series; quiet cream top quarter, diagonal ridge routes, stacked triangular tiers and calm lower color bands",
+    "story": "At ridge sunset, tiered pines fold into staircases; pressed steps flip to benches, while rolling pinecones bump benches back into small pines.",
+    "creative_hook": "When the sun touches the ridge, every tiered pine folds its triangular layers into a staircase; any step pressed by a foot flips into a wooden bench, and a rolling pinecone that bumps a bench refolds it into a small pine.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "low-horizon",
+      "radial",
+      "frame-within-frame",
+      "layered",
+      "vertical-axis",
+      "edge-led",
+      "centered"
+    ],
+    "scales": [
+      "wide",
+      "medium",
+      "wide",
+      "medium",
+      "close",
+      "wide",
+      "medium",
+      "abstract",
+      "wide"
+    ],
+    "identity": "matte low-poly mountain ridge at orange sunset, triangular pines folding into steps, rolling pinecones, flip wooden benches, quiet cream sky",
+    "pack_id": "pack-20261228-120104",
+    "title": "日落折松成阶 (Sunset Folds the Pines into Steps)",
+    "theme_name": "日落折松成阶",
+    "en_title": "Sunset Folds the Pines into Steps"
   }
 ]
