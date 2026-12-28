@@ -760,5 +760,60 @@
     "title": "一喷嚏，条纹滚 (One Sneeze, One Rolling Stripe)",
     "theme_name": "一喷嚏，条纹滚",
     "en_title": "One Sneeze, One Rolling Stripe"
+  },
+  {
+    "source": "search",
+    "source_id": "black",
+    "planned_at": "2026-12-28T15:04:35.768683+08:00",
+    "styles": [
+      "构成主义拼贴"
+    ],
+    "track": "构成主义拼贴",
+    "immersive": false,
+    "style_family": "graphic",
+    "creative_device": "change-of-scale",
+    "motifs": [
+      "four-hole black button",
+      "red thread spool",
+      "brass sewing needle",
+      "cut-paper coat pattern"
+    ],
+    "market_slot": "evergreen",
+    "style_tradition": "European avant-garde",
+    "medium": "matte cut-paper collage with opaque black shapes, torn edges and flat screen-print color",
+    "audience": "适合喜欢明快几何拼贴与荒诞日常故事的全年龄用户，用作竖屏壁纸，让画面保持清爽又有趣味。",
+    "subject": "a red-thread child, door-sized black buttons, a brass sewing needle and tailoring patterns",
+    "setting": "a sunlit cream garment lane with button stalls, paper-pattern awnings, tiled pavement and sewing tables",
+    "palette": "dense black, warm ivory, vermilion red, mustard yellow and a little pale teal",
+    "composition": "full-bleed vertical series; calm ivory top quarters; tilted red-thread arcs, cut-paper stair edges and black button circles lead down to quiet lower color blocks",
+    "story": "At the cut-paper garment lane, a loose black button catches the child's red thread and swells door-size; it rolls after her until one stitch through its four holes shrinks it down and leaves a long red seam on the pavement.",
+    "creative_hook": "In the cut-paper garment lane, any loose black button that catches the red thread swells taller than its child owner and rolls after her; one stitch through its four holes shrinks it back and sews a red seam across the pavement.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "frame-within-frame",
+      "low-horizon",
+      "radial",
+      "high-horizon",
+      "edge-led",
+      "centered",
+      "vertical-axis"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "medium",
+      "medium"
+    ],
+    "identity": "red-thread child, giant four-hole black buttons, brass sewing needle, red pavement seams, cream cut-paper garment lane",
+    "pack_id": "pack-20261228-070649",
+    "title": "一针收大扣 (One Stitch Shrinks the Button)",
+    "theme_name": "一针收大扣",
+    "en_title": "One Stitch Shrinks the Button"
   }
 ]
