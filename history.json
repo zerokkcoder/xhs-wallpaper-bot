@@ -923,5 +923,59 @@
     "title": "雾里黑围巾变海豹 (Black Scarves Turn Seal in the Mist)",
     "theme_name": "雾里黑围巾变海豹",
     "en_title": "Black Scarves Turn Seal in the Mist"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-29T04:14:16.913156+08:00",
+    "styles": [
+      "墨西哥报刊版刻"
+    ],
+    "track": "墨西哥报刊版刻",
+    "immersive": false,
+    "style_family": "print",
+    "creative_device": "unlikely-system",
+    "motifs": [
+      "prickly-pear crossing guard",
+      "octagonal spine ticket",
+      "striped crossing paddle",
+      "sprouting lane divider"
+    ],
+    "style_tradition": "墨西哥",
+    "medium": "Mexican popular broadside-inspired relief print with vigorous black hatching, theatrical silhouettes and cheap cream paper grain; no text.",
+    "audience": "适合喜欢明亮版画质感、荒诞小系统与全年龄奇想的用户，作为每日低干扰手机壁纸。",
+    "subject": "A squad of prickly-pear cactus crossing guards redirecting school traffic while shed spine tickets root into lane dividers.",
+    "setting": "A sunlit cream-and-teal school crossing with painted curb, marigold bus, tiled sidewalk and low stucco wall.",
+    "palette": "Cheap cream paper, dense black ink, cactus green, marigold yellow, coral red and pale teal.",
+    "composition": "Full-bleed vertical broadside series; calm cream upper quarters, central crossing spines, diagonal ticket rows and flat lower bands.",
+    "story": "At the school crossing, cactus guards halt buses with flat pads; each stop releases a spine ticket that roots beside the zebra stripes and grows into a new lane divider, rerouting children and the guard's next shift.",
+    "creative_hook": "At the school crossing, prickly-pear cactus guards raise flat pads to halt buses; every halt shakes loose one octagonal spine ticket that roots beside the zebra stripes and grows into tomorrow's lane divider, forcing the guards to redraw the route.",
+    "layouts": [
+      "vertical-axis",
+      "negative-space",
+      "diagonal",
+      "high-horizon",
+      "radial",
+      "low-horizon",
+      "edge-led",
+      "centered",
+      "frame-within-frame"
+    ],
+    "scales": [
+      "medium",
+      "abstract",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "wide"
+    ],
+    "identity": "Prickly-pear cactus crossing guards in straw visors, cream broadside paper with black hatching, cactus-green marigold coral palette, octagonal spine tickets rooting into lane dividers.",
+    "pack_id": "pack-20261228-201612",
+    "title": "刺票生根 (Spine Tickets Take Root)",
+    "theme_name": "刺票生根",
+    "en_title": "Spine Tickets Take Root"
   }
 ]
