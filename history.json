@@ -977,5 +977,59 @@
     "title": "刺票生根 (Spine Tickets Take Root)",
     "theme_name": "刺票生根",
     "en_title": "Spine Tickets Take Root"
+  },
+  {
+    "source": "continuation",
+    "source_id": "一针收大扣 (One Stitch Shrinks the Button)",
+    "planned_at": "2026-12-29T06:49:36.401672+08:00",
+    "styles": [
+      "书写性水墨"
+    ],
+    "track": "书写性水墨",
+    "immersive": false,
+    "style_family": "painting",
+    "creative_device": "impossible-rule",
+    "motifs": [
+      "ink-puddle needle dip",
+      "paper-pattern button legs",
+      "fitting-table measuring tape",
+      "folded hem stitch"
+    ],
+    "style_tradition": "中国",
+    "medium": "Ink wash on absorbent xuan paper, graded ink pools, dry-brush streaks, exposed paper.",
+    "audience": "喜欢手作、裁缝和轻奇幻小场景的人，用作每日壁纸与聊天背景，获得安静又俏皮的陪伴感。",
+    "subject": "The red-thread child and giant four-hole black buttons that sprout paper-pattern legs from ink puddles.",
+    "setting": "A sunlit ink-puddle fitting yard opening onto the cream cut-paper garment lane, with button stalls, paper-pattern awnings, measuring tables and tiled pavement.",
+    "palette": "Warm ivory paper, dense ink black, vermilion red, muted brass ochre, pale grey wash.",
+    "composition": "Full-bleed vertical series; calm ivory top quarters; diagonal red-thread routes and ink-pool anchors lead to quiet lower color blocks, with forms held clear of edges.",
+    "story": "After the brass needle dips in an ink puddle, nearby giant buttons sprout four paper legs and walk to fitting tables; one red stitch folds each flat, and the child reroutes the growing parade.",
+    "creative_hook": "In the cream garment lane, whenever the brass needle dips into a black ink puddle, every nearby four-hole button sprouts four cut-paper pattern legs and walks to the fitting table, where one red stitch through its holes folds the legs back into a flat coat pattern.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "high-horizon",
+      "radial",
+      "low-horizon",
+      "edge-led",
+      "vertical-axis",
+      "centered"
+    ],
+    "scales": [
+      "wide",
+      "macro",
+      "medium",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "close",
+      "wide"
+    ],
+    "identity": "red-thread child, giant four-hole black buttons, brass sewing needle, red pavement seams, cream cut-paper garment lane",
+    "pack_id": "pack-20261228-225130",
+    "title": "墨池起扣脚 (Ink Puddles Give the Buttons Feet)",
+    "theme_name": "墨池起扣脚",
+    "en_title": "Ink Puddles Give the Buttons Feet"
   }
 ]
