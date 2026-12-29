@@ -1196,5 +1196,58 @@
     "title": "夜潮拖鞋变双体船 (Night Tide Turns Flip-Flops into Twin Boats)",
     "theme_name": "夜潮拖鞋变双体船",
     "en_title": "Night Tide Turns Flip-Flops into Twin Boats"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-30T01:27:17.173201+08:00",
+    "styles": [
+      "早期矢量街机"
+    ],
+    "track": "早期矢量街机",
+    "immersive": false,
+    "style_family": "retro-digital",
+    "creative_device": "unlikely-system",
+    "motifs": [
+      "route-numbered eraser bus",
+      "pencil-shaving passenger",
+      "graphite ribbon lane",
+      "ruler bus stop"
+    ],
+    "medium": "Sparse early vector arcade linework on flat matte pale-chartreuse ground, hard joins and stepped low-resolution diagonals.",
+    "audience": "适合喜欢荒诞小系统、文具拟人和清晰图形叙事的全年龄用户，用一套明亮壁纸把日常文具变成会调度公交的城市。",
+    "subject": "Rectangular eraser buses carrying pencil-shaving passengers along a graphite road on a drafting table.",
+    "setting": "Oversized drafting-table transit district of rulers, sharpeners and paper-grid stops.",
+    "palette": "Pale chartreuse ground, ultramarine line trace, tangerine flat accents, graphite black, cream.",
+    "composition": "Vertical full-bleed series; calm pale top quarter, edge-led diagonal routes and sparse plotted nodes above quiet lower bands.",
+    "story": "Eraser buses rub out mistakes to extrude new graphite lanes; clean patches erase served stops, forcing passengers and buses to redraw their routes.",
+    "creative_hook": "On the drafting-table bus loop, rectangular erasers drive as buses carrying pencil shavings along graphite routes; every rubbed-out mistake extrudes a fresh lane that reroutes the fleet, while any clean patch erases the stop the bus just served.",
+    "layouts": [
+      "centered",
+      "edge-led",
+      "radial",
+      "diagonal",
+      "frame-within-frame",
+      "high-horizon",
+      "vertical-axis",
+      "negative-space",
+      "layered"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "medium"
+    ],
+    "identity": "Rectangular eraser buses with numbered tops, pencil-shaving passengers, ultramarine graphite lanes and tangerine ruler stops on a drafting-table grid.",
+    "pack_id": "pack-20261229-172930",
+    "title": "橡皮公交改道 (Eraser Buses Reroute the Line)",
+    "theme_name": "橡皮公交改道",
+    "en_title": "Eraser Buses Reroute the Line"
   }
 ]
