@@ -1086,5 +1086,60 @@
     "title": "红壶收云 (The Red Kettle Calls the Clouds to Tea)",
     "theme_name": "红壶收云",
     "en_title": "The Red Kettle Calls the Clouds to Tea"
+  },
+  {
+    "source": "search",
+    "source_id": "orange car city skyline",
+    "planned_at": "2026-12-29T19:23:31.356805+08:00",
+    "styles": [
+      "捷克波希米亚玻璃彩绘"
+    ],
+    "track": "捷克波希米亚玻璃彩绘",
+    "immersive": false,
+    "style_family": "craft",
+    "creative_device": "transformation",
+    "motifs": [
+      "banded orange glass car",
+      "tangerine window pane",
+      "striped kiln ramp",
+      "suction-cup squeegee pole"
+    ],
+    "market_slot": "longtail",
+    "style_tradition": "欧洲",
+    "medium": "hand-painted Bohemian glass enamel with crisp bands, transparent edges, matte squeegee texture and daylight refraction",
+    "audience": "适合喜欢手作玻璃质感和橙色调城市奇想的用户长期使用，明亮画面让日常查看轻松有趣。",
+    "subject": "orange glass cars flattening into tangerine skyscraper windows under an enamel roller",
+    "setting": "a sunlit glass-enamel traffic district with a striped kiln ramp, skyline racks and an orange car queue",
+    "palette": "tangerine orange, ivory cream, sea-glass aqua, cobalt outline, honey amber",
+    "composition": "vertical full-bleed; calm ivory top quarter; diagonal kiln ramp entering a stacked window grid; broad flat lower bands",
+    "story": "Orange glass cars climb a striped kiln ramp and press into tangerine skyline panes; a squeegee driver frees each silhouette, while one missed stroke sends a pane driving back down as a car.",
+    "creative_hook": "In the enamel skyline district, orange glass cars climb a striped kiln ramp and are pressed flat into tangerine window panes; one missed squeegee stroke makes a pane unfold and drive away as a car.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "frame-within-frame",
+      "centered",
+      "low-horizon",
+      "edge-led",
+      "vertical-axis",
+      "radial"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "wide"
+    ],
+    "identity": "Orange glass cars, cobalt outlines, squeegee drivers, tangerine window panes, cream-aqua enamel skyline.",
+    "pack_id": "pack-20261229-112723",
+    "title": "橙车压成天际线 (Orange Cars Pressed into the Skyline)",
+    "theme_name": "橙车压成天际线",
+    "en_title": "Orange Cars Pressed into the Skyline"
   }
 ]
