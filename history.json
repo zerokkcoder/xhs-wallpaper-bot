@@ -1249,5 +1249,59 @@
     "title": "橡皮公交改道 (Eraser Buses Reroute the Line)",
     "theme_name": "橡皮公交改道",
     "en_title": "Eraser Buses Reroute the Line"
+  },
+  {
+    "source": "continuation",
+    "source_id": "红壶收云 (The Red Kettle Calls the Clouds to Tea)",
+    "planned_at": "2026-12-30T04:15:22.098196+08:00",
+    "styles": [
+      "东方禅意与侘寂",
+      "套色木刻"
+    ],
+    "track": "东方禅意与侘寂",
+    "immersive": false,
+    "style_family": "light-and-space",
+    "creative_device": "impossible-rule",
+    "motifs": [
+      "red enamel kettle",
+      "white cloud lid",
+      "drifting tea tray",
+      "rainwashed stone counter"
+    ],
+    "medium": "matte ink wash over rainwashed stone texture with crisp woodblock-cut silhouettes and one red enamel accent",
+    "audience": "适合喜欢温和怪想、茶席日常与侘寂留白的手机壁纸用户，九张可随心情轮换。",
+    "subject": "red enamel kettles turning cup clouds into white lids with upside-down cups, and drifting tea trays",
+    "setting": "rainwashed hilltop cream tea lane with low stone counters, pine-shadow marks, tiled stalls, receding hills and open clear sky",
+    "palette": "ink grey, warm stone cream, pale celadon, cloud white, limited red enamel accent",
+    "composition": "vertical full-bleed; quiet pale top quarter, layered stone terraces, descending steam arcs and calm lower color bands",
+    "story": "At the rainwashed tea lane, kettle whistles set cup clouds on saucers; pressed upside-down cups seal them as white lids, while lifted lids let tea trays drift away.",
+    "creative_hook": "On the rainwashed tea lane, every red kettle set on a warm stone whistles a cup cloud onto its saucer; pressing an empty cup down turns the cloud into a white lid, and lifting it too soon makes the whole tea tray drift off like a shallow boat.",
+    "layouts": [
+      "vertical-axis",
+      "negative-space",
+      "diagonal",
+      "low-horizon",
+      "frame-within-frame",
+      "high-horizon",
+      "radial",
+      "centered",
+      "edge-led"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "close",
+      "wide"
+    ],
+    "identity": "hilltop cream tea lane; red enamel kettles; cup-sized clouds on white saucers; flat clear daylight",
+    "pack_id": "pack-20261229-201658",
+    "title": "云盖封壶 (Cloud Lids Seal the Teapots)",
+    "theme_name": "云盖封壶",
+    "en_title": "Cloud Lids Seal the Teapots"
   }
 ]
