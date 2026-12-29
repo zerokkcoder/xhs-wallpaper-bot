@@ -1141,5 +1141,60 @@
     "title": "橙车压成天际线 (Orange Cars Pressed into the Skyline)",
     "theme_name": "橙车压成天际线",
     "en_title": "Orange Cars Pressed into the Skyline"
+  },
+  {
+    "source": "search",
+    "source_id": "summer beach night",
+    "planned_at": "2026-12-29T23:16:38.514193+08:00",
+    "styles": [
+      "包豪斯几何平面"
+    ],
+    "track": "包豪斯几何平面",
+    "immersive": false,
+    "style_family": "graphic",
+    "creative_device": "visual-pun",
+    "motifs": [
+      "cream-and-coral flip-flop pair",
+      "twin-hull boat silhouette",
+      "matte red beach bucket",
+      "yellow bucket-hat child"
+    ],
+    "market_slot": "seasonal",
+    "style_tradition": "欧洲",
+    "medium": "Matte Bauhaus-inspired screenprint with opaque elementary shapes, precise grid alignment and generous unprinted space.",
+    "audience": "喜欢夏夜海滩、明亮几何和轻松荒诞小故事的全年龄用户；九张可轮换做壁纸，带来会心一笑。",
+    "subject": "Paired flip-flops that read as twin-hull boats, a yellow-hat child, blocky shore crabs and a red beach bucket.",
+    "setting": "A flat geometric summer-night beach with cream sand grid, ultramarine sea, low boardwalk and a matte cream moon.",
+    "palette": "Flat ultramarine, warm cream, coral red, sunflower yellow and small teal accents.",
+    "composition": "Vertical full-bleed; a diagonal tideline of paired ovals, quiet cream top quarter and broad calm sand bands below.",
+    "story": "At night tide, paired flip-flops sail one sand-grid square when water fills the gap; every footstep re-moors one, so children and crabs chase and relaunch the drifting fleet.",
+    "creative_hook": "On the flat night beach, every side-by-side flip-flop pair reads as a twin-hull boat; a wavelet entering the gap sails it one sand-grid square seaward, while a foot in the V-straps re-moors it as footwear.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "edge-led",
+      "layered",
+      "radial",
+      "low-horizon",
+      "frame-within-frame",
+      "vertical-axis",
+      "centered"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "close",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "medium"
+    ],
+    "identity": "Original flat night-beach world: cream-and-coral flip-flop pairs become twin-hull boats; grid sand, matte cream moon, red bucket, yellow-hat child and blocky crabs.",
+    "pack_id": "pack-20261229-151936",
+    "title": "夜潮拖鞋变双体船 (Night Tide Turns Flip-Flops into Twin Boats)",
+    "theme_name": "夜潮拖鞋变双体船",
+    "en_title": "Night Tide Turns Flip-Flops into Twin Boats"
   }
 ]
