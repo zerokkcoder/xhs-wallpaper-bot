@@ -1031,5 +1031,60 @@
     "title": "墨池起扣脚 (Ink Puddles Give the Buttons Feet)",
     "theme_name": "墨池起扣脚",
     "en_title": "Ink Puddles Give the Buttons Feet"
+  },
+  {
+    "source": "search",
+    "source_id": "red",
+    "planned_at": "2026-12-29T15:30:05.447352+08:00",
+    "styles": [
+      "法比清线漫画"
+    ],
+    "track": "法比清线漫画",
+    "immersive": false,
+    "style_family": "drawing",
+    "creative_device": "change-of-scale",
+    "motifs": [
+      "red enamel kettle",
+      "cup-sized cloud",
+      "white saucer",
+      "steam ribbon"
+    ],
+    "market_slot": "evergreen",
+    "style_tradition": "西欧",
+    "medium": "even-contour clear-line comic illustration with matte flat color blocks and no shading",
+    "audience": "适合喜欢明快荒诞日常、在屏幕上保留干净留白与清晰色块的用户；九张像一场云与红壶的小型接力，轻快又耐看。",
+    "subject": "red enamel kettles, saucer-held cup clouds and tea drinkers returning steam",
+    "setting": "sunlit hillside tea lane with cream stucco stalls, tiled counters, red kettles and open sky",
+    "palette": "vermilion red, warm cream, sky blue, teal and small marigold accents",
+    "composition": "vertical full-bleed, quiet cream top quarter, circular kettles linked by diagonal whistle arcs, broad flat lower bands",
+    "story": "Red kettle whistles pull passing clouds into cup-sized portions for tea. Each drinker must pour the last steam back to restore the cloud, while forgotten cups swell and rain beneath the tables.",
+    "creative_hook": "At the hilltop tea lane, every whistle from a red enamel kettle pulls one passing cloud down to cup size on a white saucer; if the drinker does not pour the last steam back, the cup-sized cloud swells under the table and rains until the kettle is refilled.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "vertical-axis",
+      "centered",
+      "low-horizon",
+      "edge-led",
+      "high-horizon",
+      "radial"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "wide"
+    ],
+    "identity": "hilltop cream tea lane; red enamel kettles; cup-sized clouds on white saucers; flat clear daylight",
+    "pack_id": "pack-20261229-073147",
+    "title": "红壶收云 (The Red Kettle Calls the Clouds to Tea)",
+    "theme_name": "红壶收云",
+    "en_title": "The Red Kettle Calls the Clouds to Tea"
   }
 ]
