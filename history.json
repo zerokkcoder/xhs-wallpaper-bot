@@ -1467,5 +1467,59 @@
     "title": "雪屋借耳 (Snow Cabins Borrow Hare Ears)",
     "theme_name": "雪屋借耳",
     "en_title": "Snow Cabins Borrow Hare Ears"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2026-12-31T01:21:16.761043+08:00",
+    "styles": [
+      "中国剪纸"
+    ],
+    "track": "中国剪纸",
+    "immersive": false,
+    "style_family": "craft",
+    "creative_device": "unlikely-system",
+    "motifs": [
+      "scissor-clawed crab tailor",
+      "white cut doorway",
+      "linked paper coats",
+      "dropped red scrap apprentice"
+    ],
+    "style_tradition": "中国",
+    "medium": "Chinese paper-cut-inspired artwork using continuous red cut silhouettes, sharp white openings and visible matte paper fibers.",
+    "audience": "适合喜欢民间剪纸、奇趣小生物和日常机关的全年龄用户，用于明亮、有故事感的手机壁纸。",
+    "subject": "A round scissor-clawed crab tailor, linked paper coats and kites, true doorways, frog customers and scrap apprentice crabs.",
+    "setting": "Sunlit cream paper alley with red stalls, connected doorway chains and broad flat ground bands.",
+    "palette": "Warm cream, vermilion red, small ink-blue accents, opaque matte paper.",
+    "composition": "Vertical full-bleed; quiet cream upper quarter; linked red paper chain leads diagonally or vertically through each scene; focal forms held clear of edges; calm flat lower bands.",
+    "story": "A crab tailor snips one red sheet into linked coats, kites and working doorways; customers pass through the white openings while dropped scraps unfold into apprentice crabs that cut the alley onward.",
+    "creative_hook": "At the paper-cut tailor lane, a scissor-clawed crab snips one red sheet into a continuous chain of coats, kites and doorways; each white opening becomes a working passage, and every dropped scrap unfolds into a new crab apprentice.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "radial",
+      "frame-within-frame",
+      "high-horizon",
+      "centered",
+      "low-horizon",
+      "vertical-axis"
+    ],
+    "scales": [
+      "wide",
+      "close",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "medium",
+      "wide"
+    ],
+    "identity": "A round vermilion scissor-clawed crab tailor, crisp white cut doorways, linked paper coats and kites, small frog customers, flat matte paper texture.",
+    "pack_id": "pack-20261230-172320",
+    "title": "蟹钳裁巷 (The Crab Tailor Snips the Alley Open)",
+    "theme_name": "蟹钳裁巷",
+    "en_title": "The Crab Tailor Snips the Alley Open"
   }
 ]
