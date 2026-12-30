@@ -1357,5 +1357,60 @@
     "title": "星饼换尺 (Star Cookies Swap the Scale)",
     "theme_name": "星饼换尺",
     "en_title": "Star Cookies Swap the Scale"
+  },
+  {
+    "source": "search",
+    "source_id": "pier dock sea dusk",
+    "planned_at": "2026-12-30T18:59:24.045431+08:00",
+    "styles": [
+      "敦煌壁画矿彩"
+    ],
+    "track": "敦煌壁画矿彩",
+    "immersive": false,
+    "style_family": "painting",
+    "creative_device": "transformation",
+    "motifs": [
+      "ochre plank-flatfish",
+      "rope-baited hook",
+      "cinnabar spool basket",
+      "round cinnabar-aproned dockhand"
+    ],
+    "market_slot": "longtail",
+    "style_tradition": "中国",
+    "medium": "matte mineral-pigment mural on cracked earthen plaster",
+    "audience": "喜欢荒诞小场景、手作矿物肌理与黄昏海边气氛的手机壁纸用户，想让桌面安静又带一点奇想的人。",
+    "subject": "round cinnabar-aproned dockhands reeling plank-flatfish from a dusk pier",
+    "setting": "a weathered ochre pier and malachite sea at dusk, with bollards, spool baskets and ferry crates",
+    "palette": "ochre, cinnabar red, malachite teal, chalk white, charcoal",
+    "composition": "Vertical full-bleed, edge-led plank-fish and rope diagonals, quiet ochre upper quarter, broad flat lower bands.",
+    "story": "At dusk, loose pier boards leap into the sea as flatfish; dockhands hook them with rope and lay each fish back as a walkway board, while one stubborn fish stands upright and a narrow loop of new pier closes the cycle.",
+    "creative_hook": "At dusk, every loose plank on the old pier slips into the sea and swims off as a flatfish; dockhands hook them with rope bait, and each landed fish straightens into tomorrow's walkway board.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "vertical-axis",
+      "frame-within-frame",
+      "high-horizon",
+      "radial",
+      "low-horizon",
+      "edge-led"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "wide"
+    ],
+    "identity": "Dusk ochre pier; loose boards swim as plank-flatfish; round cinnabar-aproned dockhands reel them with rope hooks and spools.",
+    "pack_id": "pack-20261230-110113",
+    "title": "暮色收板鱼 (Dusk Reels In the Plank-Fish)",
+    "theme_name": "暮色收板鱼",
+    "en_title": "Dusk Reels In the Plank-Fish"
   }
 ]
