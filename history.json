@@ -1412,5 +1412,60 @@
     "title": "暮色收板鱼 (Dusk Reels In the Plank-Fish)",
     "theme_name": "暮色收板鱼",
     "en_title": "Dusk Reels In the Plank-Fish"
+  },
+  {
+    "source": "search",
+    "source_id": "winter cabin sky",
+    "planned_at": "2026-12-30T22:35:20.192649+08:00",
+    "styles": [
+      "漫画网点线稿"
+    ],
+    "track": "漫画网点线稿",
+    "immersive": false,
+    "style_family": "drawing",
+    "creative_device": "visual-pun",
+    "motifs": [
+      "chimney-top ski X",
+      "hare-ear silhouette",
+      "roof sled",
+      "orange mitten latch"
+    ],
+    "market_slot": "seasonal",
+    "style_tradition": "日本",
+    "medium": "Black-and-white manga ink line art with screentone dots, controlled speed lines and flat cobalt spotting.",
+    "audience": "喜欢黑白漫画质感、冬日奇想和全年龄轻幽默的手机壁纸用户，用于日常换壁纸与系列收藏。",
+    "subject": "An orange-mittened child, cream snow cabins and chimney-top crossed skis reading as hare ears or roof sleds.",
+    "setting": "A sunlit winter cabin lane under open cobalt sky, with snowbanks, chimney pots, shutters and low clotheslines.",
+    "palette": "Black ink, white screentone, warm cream snow, matte cobalt sky and one orange mitten accent.",
+    "composition": "Full-bleed vertical series; quiet pale top quarter; diagonal chimney-top ski Xs lead to calm lower snow bands, forms clear of edges.",
+    "story": "At the snowfield cabin lane, crossed skis above chimneys read as hare ears; flipping a binding turns the X into a roof sled that slides each snow cap one roof onward.",
+    "creative_hook": "On the snowfield cabin lane, every chimney-top X of crossed skis reads against the sky as a hare's ears; flipping one binding turns the same X into a roof sled that slides the cabin's snow cap to the next roof, so the hare appears to hop one roof ahead.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "high-horizon",
+      "centered",
+      "low-horizon",
+      "edge-led",
+      "low-horizon",
+      "radial"
+    ],
+    "scales": [
+      "wide",
+      "wide",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "wide"
+    ],
+    "identity": "Orange-mittened child among cream snow cabins whose chimney-top crossed skis read as hare ears or roof sleds; black-and-white screentone, cobalt accents.",
+    "pack_id": "pack-20261230-143723",
+    "title": "雪屋借耳 (Snow Cabins Borrow Hare Ears)",
+    "theme_name": "雪屋借耳",
+    "en_title": "Snow Cabins Borrow Hare Ears"
   }
 ]
