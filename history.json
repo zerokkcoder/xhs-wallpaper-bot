@@ -1303,5 +1303,59 @@
     "title": "云盖封壶 (Cloud Lids Seal the Teapots)",
     "theme_name": "云盖封壶",
     "en_title": "Cloud Lids Seal the Teapots"
+  },
+  {
+    "source": "search",
+    "source_id": "starry",
+    "planned_at": "2026-12-30T14:55:43.866202+08:00",
+    "styles": [
+      "套色木刻"
+    ],
+    "track": "套色木刻",
+    "immersive": false,
+    "style_family": "print",
+    "creative_device": "change-of-scale",
+    "motifs": [
+      "five-point star cookie",
+      "giant brass telescope lens",
+      "red-handled rolling pin",
+      "rooftop bread cart"
+    ],
+    "market_slot": "evergreen",
+    "medium": "Limited-color reduction woodcut, opaque matte inks, knife-cut edges and slight misregistration.",
+    "audience": "喜欢星空、手作烘焙和荒诞小意外的手机用户，用作明亮、有故事感的锁屏或桌面。",
+    "subject": "A round baker, five-point star cookies, a giant brass telescope, and a red-handled rolling pin whose scale changes.",
+    "setting": "A hillside rooftop bakery district at a clear starry night, with cream-tiled ovens, low parapets, bread carts and open cobalt sky.",
+    "palette": "Cobalt blue, oat cream, saffron yellow, tomato red, pale sky blue.",
+    "composition": "Full-bleed vertical woodcut series; open quiet upper quarter, diagonal telescope-pull routes, and continuous flat cobalt or oat bands along the bottom.",
+    "story": "At the rooftop bakery, pressing a star cookie on the telescope lens shrinks a sky star and enlarges the rolling pin to roof-spanning length; lifting the cookie reverses both while the baker and neighbors manage a chain of small rooftop mishaps.",
+    "creative_hook": "On the rooftop bakery, pressing a five-point star cookie onto the giant brass telescope lens pulls one sky star down to cookie size and stretches the red-handled rolling pin to roof-spanning length, so the baker must chase it across the roofs; lifting the cookie reverses both.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "low-horizon",
+      "vertical-axis",
+      "frame-within-frame",
+      "high-horizon",
+      "edge-led",
+      "low-horizon",
+      "centered"
+    ],
+    "scales": [
+      "wide",
+      "close",
+      "medium",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "close",
+      "medium"
+    ],
+    "identity": "Round baker in a tomato-red apron, five-point oat-cream star cookies, giant brass telescope, red-handled rolling pin and cream-tiled rooftop bakery beneath cobalt stars.",
+    "pack_id": "pack-20261230-065854",
+    "title": "星饼换尺 (Star Cookies Swap the Scale)",
+    "theme_name": "星饼换尺",
+    "en_title": "Star Cookies Swap the Scale"
   }
 ]
