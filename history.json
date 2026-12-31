@@ -1521,5 +1521,59 @@
     "title": "蟹钳裁巷 (The Crab Tailor Snips the Alley Open)",
     "theme_name": "蟹钳裁巷",
     "en_title": "The Crab Tailor Snips the Alley Open"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2027-01-01T01:25:48.092463+08:00",
+    "styles": [
+      "风格派网格"
+    ],
+    "track": "风格派网格",
+    "immersive": false,
+    "style_family": "graphic",
+    "creative_device": "impossible-rule",
+    "motifs": [
+      "black zipper seam street",
+      "yellow pull-tab hook",
+      "red and blue house block",
+      "round ivory zipper warden"
+    ],
+    "style_tradition": "欧洲",
+    "medium": "matte flat graphic print with opaque primary inks and black orthographic lines",
+    "audience": "喜欢极简几何、明亮原色和日常小荒诞的手机壁纸用户，用于换机时保持清爽、有记忆点。",
+    "subject": "zipper streets that slide red and blue house blocks one cell, yellow pull-tabs, hopping residents and a round ivory zipper warden",
+    "setting": "orthographic ivory zipper-town of black seam streets and asymmetric primary rectangles",
+    "palette": "ivory field, black lines, primary red, cobalt blue, matte yellow; opaque and even",
+    "composition": "vertical full-bleed; edge-led black zipper spine; asymmetric stepped primary blocks; quiet ivory top quarter; calm flat lower bands",
+    "story": "Each yellow tab pull slides a whole row of primary houses one cell; residents hop gaps, a chair is caught, and a reverse pull opens a fresh lane.",
+    "creative_hook": "In the orthographic zipper-town, every black street seam is a working zipper; pulling a yellow tab slides an entire row of primary-colored houses one cell sideways, so residents must hop across the opening gap before the teeth close.",
+    "layouts": [
+      "edge-led",
+      "negative-space",
+      "diagonal",
+      "vertical-axis",
+      "frame-within-frame",
+      "layered",
+      "centered",
+      "low-horizon",
+      "high-horizon"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "close",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "wide"
+    ],
+    "identity": "Orthographic ivory zipper-town with black seam streets, yellow pull-tabs, red-blue-yellow blocks and a round ivory zipper warden in a red beret.",
+    "pack_id": "pack-20261231-172737",
+    "title": "拉链街推房一格 (Zipper Street Slides the Houses One Cell)",
+    "theme_name": "拉链街推房一格",
+    "en_title": "Zipper Street Slides the Houses One Cell"
   }
 ]
