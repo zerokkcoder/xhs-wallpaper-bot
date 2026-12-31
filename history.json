@@ -1575,5 +1575,59 @@
     "title": "拉链街推房一格 (Zipper Street Slides the Houses One Cell)",
     "theme_name": "拉链街推房一格",
     "en_title": "Zipper Street Slides the Houses One Cell"
+  },
+  {
+    "source": "continuation",
+    "source_id": "暮色收板鱼 (Dusk Reels In the Plank-Fish)",
+    "planned_at": "2027-01-01T04:02:18.817108+08:00",
+    "styles": [
+      "等距点阵城市",
+      "孔版印刷"
+    ],
+    "track": "等距点阵城市",
+    "immersive": false,
+    "style_family": "retro-digital",
+    "creative_device": "change-of-scale",
+    "motifs": [
+      "spool-sized apron crew",
+      "loop-tied scale swap",
+      "fish-shaped pier span",
+      "stacked cinnabar spool racks"
+    ],
+    "medium": "isometric pixel art with matte riso overprint texture, hard grid steps and limited color ramps",
+    "audience": "适合喜欢等距像素、荒诞劳动场景和轻奇幻世界观的用户，用作手机壁纸时既有故事线索，也保持顶部清爽和下方稳定。",
+    "subject": "round cinnabar-aproned dockhands swapping scale with plank-flatfish through spool-wound rope loops at an ochre ferry yard",
+    "setting": "broad ochre ferry landing at dusk with stacked cinnabar spool racks, malachite tide steps and ferry crates",
+    "palette": "luminous ochre, cinnabar red, malachite green, warm cream and ink navy in five-step pixel ramps",
+    "composition": "full-bleed vertical isometric panels; quiet ochre top quarter, diagonal spool-and-rope routes and continuous flat malachite or ochre lower bands",
+    "story": "At the ferry yard, winding rope on a cinnabar spool shrinks a dockhand and stretches a hooked plank-flatfish into a pier span; tiny crews steer these fish-piers through cargo until a slipped loop restores both scales.",
+    "creative_hook": "At the ochre ferry yard, every loop a dockhand winds onto a cinnabar spool shrinks that dockhand to spool-size and stretches the hooked plank-flatfish into a full pier span; slipping the loop swaps both scales back, so tiny crews must steer giant fish-shaped walkways before they beach.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "edge-led",
+      "radial",
+      "centered",
+      "high-horizon",
+      "vertical-axis",
+      "low-horizon",
+      "frame-within-frame"
+    ],
+    "scales": [
+      "medium",
+      "medium",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "medium",
+      "wide"
+    ],
+    "identity": "Dusk ochre pier; loose boards swim as plank-flatfish; round cinnabar-aproned dockhands reel them with rope hooks and spools.",
+    "pack_id": "pack-20261231-200434",
+    "title": "绳圈换身，板鱼成桥 (Rope Loops Swap Scales, Plank-Fish Become Piers)",
+    "theme_name": "绳圈换身，板鱼成桥",
+    "en_title": "Rope Loops Swap Scales, Plank-Fish Become Piers"
   }
 ]
