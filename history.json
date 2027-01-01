@@ -1738,5 +1738,59 @@
     "title": "星渡翻舟 (The Star Ferry Flips into a Constellation)",
     "theme_name": "星渡翻舟",
     "en_title": "The Star Ferry Flips into a Constellation"
+  },
+  {
+    "source": "original",
+    "source_id": null,
+    "planned_at": "2027-01-02T01:38:38.941407+08:00",
+    "styles": [
+      "琳派金地屏风"
+    ],
+    "track": "琳派金地屏风",
+    "immersive": false,
+    "style_family": "painting",
+    "creative_device": "unlikely-system",
+    "motifs": [
+      "lacquered folding-fan gatekeeper",
+      "bamboo-rib legs",
+      "indigo water sash",
+      "green frog farmer"
+    ],
+    "style_tradition": "日本",
+    "medium": "Rinpa-inspired gold-leaf screen painting with flat opaque mineral pigments, matte color and visible panel-seam rhythm.",
+    "audience": "喜欢明亮装饰感、轻松奇想与连续叙事的手机用户，适合日常换屏与全年龄分享。",
+    "subject": "lacquered folding fans walking on bamboo-rib legs as sluice-gate workers, with green frog farmers in stepped paddies",
+    "setting": "sunlit gold-ground paddy terraces above a low cream embankment with vermilion buckets and bamboo paths",
+    "palette": "warm gold leaf, vermilion red, malachite green, indigo blue, rice-paper cream",
+    "composition": "Vertical full-bleed panels; quiet gold top quarter; diagonal fan ribs and indigo channels lead downward into flat malachite and cream bottom bands.",
+    "story": "In the gold-leaf paddies, folding-fan gatekeepers open to send one terrace of indigo water onward, or snap shut to fold that current into a blue sash for frog farmers; one misrouted sash spills across the terraces, and a reversed red knot sends the whole water chain uphill before the fans open into a final shared circle.",
+    "creative_hook": "In the gold-leaf paddies, lacquered folding fans walk on bamboo-rib legs and work as sluice gates: spread wide, a fan sends one indigo current to the next terrace; snapped shut, it folds that current into a carryable blue sash for frog farmers, and turning its red knot inside out sends the whole water chain uphill.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "vertical-axis",
+      "frame-within-frame",
+      "high-horizon",
+      "centered",
+      "low-horizon",
+      "radial"
+    ],
+    "scales": [
+      "wide",
+      "medium",
+      "wide",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "wide"
+    ],
+    "identity": "lacquered folding-fan gatekeepers on bamboo-rib legs, green frog farmers, stepped gold paddies, indigo water sashes",
+    "pack_id": "pack-20270101-174022",
+    "title": "折扇开闸 (Folding Fans Run the Sluice Gates)",
+    "theme_name": "折扇开闸",
+    "en_title": "Folding Fans Run the Sluice Gates"
   }
 ]
