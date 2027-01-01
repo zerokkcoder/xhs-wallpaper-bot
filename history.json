@@ -1629,5 +1629,60 @@
     "title": "绳圈换身，板鱼成桥 (Rope Loops Swap Scales, Plank-Fish Become Piers)",
     "theme_name": "绳圈换身，板鱼成桥",
     "en_title": "Rope Loops Swap Scales, Plank-Fish Become Piers"
+  },
+  {
+    "source": "search",
+    "source_id": "blue",
+    "planned_at": "2027-01-01T15:21:49.654874+08:00",
+    "styles": [
+      "液态玻璃与光学折射",
+      "孔版印刷"
+    ],
+    "track": "液态玻璃与光学折射",
+    "immersive": true,
+    "style_family": "light-and-space",
+    "creative_device": "transformation",
+    "motifs": [
+      "coral bubble wand",
+      "round blue spectacle",
+      "basin-sized raindrop",
+      "broad glasshouse leaf"
+    ],
+    "market_slot": "evergreen",
+    "medium": "optical glass rendering with frosted refractive layers and flat risograph-color blocks",
+    "audience": "喜欢清透蓝色、玻璃奇想和小小荒诞日常的人，用来给手机换一套明亮、轻松又耐看的壁纸。",
+    "subject": "blue bubbles hatching into round spectacles and a single raindrop swelling to basin size around a tiny gardener",
+    "setting": "a sunlit cobalt-and-coral glasshouse nursery with broad leaf racks, coral bubble wands, shallow seedling trays and a low cream floor",
+    "palette": "ice blue, cobalt, coral pink, soft leaf green, warm cream",
+    "composition": "vertical full-bleed panels with an open pale top quarter; curved bubble arcs and glass planes settle into broad flat lower bands",
+    "story": "Coral wands blow blue bubbles that land on broad leaves and pinch into spectacles; wearing them magnifies one raindrop into a basin-sized splash, while shaking them off turns them back into floating bubbles that water the seedlings.",
+    "creative_hook": "At the sunlit blue-glass nursery, every bubble blown through a coral wand lands on a broad leaf and pinches into round spectacles; wearing them swells one raindrop to basin size, while shaking them off folds them back into a bubble that floats away.",
+    "layouts": [
+      "radial",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "frame-within-frame",
+      "low-horizon",
+      "edge-led",
+      "vertical-axis",
+      "centered"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "medium",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "medium"
+    ],
+    "identity": "A sunlit blue-glass nursery with coral bubble wands, broad leaf racks, round blue spectacles, a tiny lemon-booted gardener and a glasshouse frog.",
+    "pack_id": "pack-20270101-072349",
+    "title": "蓝泡孵镜 (Blue Bubbles Hatch Spectacles)",
+    "theme_name": "蓝泡孵镜",
+    "en_title": "Blue Bubbles Hatch Spectacles"
   }
 ]
