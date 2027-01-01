@@ -1684,5 +1684,59 @@
     "title": "蓝泡孵镜 (Blue Bubbles Hatch Spectacles)",
     "theme_name": "蓝泡孵镜",
     "en_title": "Blue Bubbles Hatch Spectacles"
+  },
+  {
+    "source": "search",
+    "source_id": "starry sky boat reflection",
+    "planned_at": "2027-01-01T19:32:15.799141+08:00",
+    "styles": [
+      "孔版印刷"
+    ],
+    "track": "孔版印刷",
+    "immersive": false,
+    "style_family": "print",
+    "creative_device": "visual-pun",
+    "motifs": [
+      "crescent-hull paper ferry",
+      "overprinted pink star",
+      "striped teal ferryman",
+      "cream boarding pier"
+    ],
+    "market_slot": "longtail",
+    "medium": "Risograph print with cobalt, fluorescent pink and sunflower inks, visible grain and flat matte overprints.",
+    "audience": "喜欢明亮孔版印刷、奇想小事件和清晰留白色块的手机壁纸用户。",
+    "subject": "Striped teal ferrymen, crescent-hull paper ferries, pink sky stars boarding as passengers, and reflections that read as star points.",
+    "setting": "A bright matte star harbor with cream pier planks, flat cobalt water bands and paper-cut wave shapes.",
+    "palette": "Cobalt blue, fluorescent pink, sunflower yellow, warm cream, with green overprint accents.",
+    "composition": "Full-bleed vertical; quiet simplified top quarter, diagonal ferry routes and repeated crescent contours, broad calm lower color bands.",
+    "story": "At the bright star harbor, every upright ferry and its reflection join into a five-point star. Flipping a ferry turns its crescent contour into a cradle, so a sky star hops aboard until the hull is righted and the passenger returns to the sky.",
+    "creative_hook": "At the bright star harbor, each crescent-hull ferry and its reflection join into a five-point star; flipping one ferry turns the same crescent outline into a cradle, so a sky star hops aboard and rides until the hull is righted and the reflection returns to its star.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "frame-within-frame",
+      "radial",
+      "low-horizon",
+      "edge-led",
+      "high-horizon",
+      "vertical-axis"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "close",
+      "wide",
+      "wide"
+    ],
+    "identity": "Striped teal ferrymen, crescent-hull paper ferries, overprinted pink stars, cream pier, flat cobalt wave bands.",
+    "pack_id": "pack-20270101-113400",
+    "title": "星渡翻舟 (The Star Ferry Flips into a Constellation)",
+    "theme_name": "星渡翻舟",
+    "en_title": "The Star Ferry Flips into a Constellation"
   }
 ]
