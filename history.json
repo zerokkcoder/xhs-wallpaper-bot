@@ -1792,5 +1792,60 @@
     "title": "折扇开闸 (Folding Fans Run the Sluice Gates)",
     "theme_name": "折扇开闸",
     "en_title": "Folding Fans Run the Sluice Gates"
+  },
+  {
+    "source": "continuation",
+    "source_id": "拉链街推房一格 (Zipper Street Slides the Houses One Cell)",
+    "planned_at": "2027-01-02T04:12:17.134716+08:00",
+    "styles": [
+      "新艺术装饰线描",
+      "东南亚蜡染"
+    ],
+    "track": "新艺术装饰线描",
+    "immersive": false,
+    "style_family": "drawing",
+    "creative_device": "impossible-rule",
+    "motifs": [
+      "braided black seam",
+      "curled yellow pull-tab",
+      "tipped red house block",
+      "ivory warden's red beret"
+    ],
+    "style_tradition": "欧洲",
+    "medium": "flat matte gouache and ink line on ivory paper, fine whiplash contours with light wax-resist crackle",
+    "audience": "喜欢明亮奇想、手工线描和轻松换装手机壁纸的年轻用户",
+    "subject": "a round ivory zipper warden braiding black seam streets and tilting red, blue and yellow house blocks into an arch",
+    "setting": "orthographic ivory zipper-town at a three-way seam junction, with quiet flat ground bands and small primary rectangles",
+    "palette": "ivory ground, black line, vermilion red, cobalt blue, saffron yellow, small malachite green accents",
+    "composition": "vertical full-bleed; quiet ivory top quarter; diagonal whiplash braid from lower left; flat ivory and pale ochre lower bands; main forms clear of edges",
+    "story": "At a three-way junction, two yellow tabs braid the black seams and tilt a whole row of primary houses into an arch; reversing the pull lays it flat as a new lane.",
+    "creative_hook": "At every three-way seam junction, twisting two yellow pull-tabs braids the black zipper streets and tilts one whole row of primary house blocks into an arch bridge; reversing the braid lays the row flat as a new lane.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "edge-led",
+      "high-horizon",
+      "frame-within-frame",
+      "layered",
+      "vertical-axis",
+      "low-horizon",
+      "centered"
+    ],
+    "scales": [
+      "wide",
+      "medium",
+      "medium",
+      "wide",
+      "macro",
+      "wide",
+      "medium",
+      "close",
+      "wide"
+    ],
+    "identity": "Orthographic ivory zipper-town with black seam streets, yellow pull-tabs, red-blue-yellow blocks and a round ivory zipper warden in a red beret.",
+    "pack_id": "pack-20270101-201455",
+    "title": "拉链街把房屋编成桥 (Zipper Street Braids Houses into a Bridge)",
+    "theme_name": "拉链街把房屋编成桥",
+    "en_title": "Zipper Street Braids Houses into a Bridge"
   }
 ]
