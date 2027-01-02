@@ -1902,5 +1902,60 @@
     "title": "浇小树，缩园丁 (Water the Sapling, Shrink the Gardener)",
     "theme_name": "浇小树，缩园丁",
     "en_title": "Water the Sapling, Shrink the Gardener"
+  },
+  {
+    "source": "search",
+    "source_id": "dragon green",
+    "planned_at": "2027-01-02T18:38:59.716260+08:00",
+    "styles": [
+      "装饰艺术平面"
+    ],
+    "track": "装饰艺术平面",
+    "immersive": false,
+    "style_family": "graphic",
+    "creative_device": "transformation",
+    "motifs": [
+      "shed emerald scale",
+      "stepped green terrace",
+      "gold fan-ray arcade",
+      "brass tray mender"
+    ],
+    "market_slot": "longtail",
+    "style_tradition": "欧美",
+    "medium": "Matte Art Deco screenprint with stepped silhouettes, fan-shaped rays, enamel green fills and selective gold",
+    "audience": "喜欢明快几何、龙与微型日常机关的壁纸用户；适合想要不喧闹但每张都有小故事可看的手机壁纸。",
+    "subject": "A jade-green enamel dragon whose shed scales unfold into stepped terraces.",
+    "setting": "A cream-tiled arcade with green market stalls, brass trays and broad flat ground bands.",
+    "palette": "jade, emerald, pale mint, warm cream, mustard gold, tiny coral accents",
+    "composition": "Full-bleed vertical; quiet cream top quarter; radial fan rays and stepped terraces descend to calm flat lower bands.",
+    "story": "Each shed scale opens into working steps; a mis-opened terrace jams the arcade, then a snout-tap refolds it and lifts a stall.",
+    "creative_hook": "In the cream-tiled dragon arcade, each emerald scale the dragon sheds unfolds into a stepped terrace that people climb; when the dragon presses its snout to a terrace, the steps refold into a single scale and snap onto its back, lifting everyone standing there one floor.",
+    "layouts": [
+      "radial",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "frame-within-frame",
+      "low-horizon",
+      "vertical-axis",
+      "high-horizon",
+      "centered"
+    ],
+    "scales": [
+      "wide",
+      "close",
+      "medium",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "close",
+      "medium"
+    ],
+    "identity": "jade-green enamel dragon, cream stepped arcade, gold fan rays, emerald shed scales unfolding into stairs, green-aproned tile menders",
+    "pack_id": "pack-20270102-104203",
+    "title": "龙鳞开阶 (Dragon Scales Unfold into Stair Terraces)",
+    "theme_name": "龙鳞开阶",
+    "en_title": "Dragon Scales Unfold into Stair Terraces"
   }
 ]
