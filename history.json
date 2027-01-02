@@ -1957,5 +1957,59 @@
     "title": "龙鳞开阶 (Dragon Scales Unfold into Stair Terraces)",
     "theme_name": "龙鳞开阶",
     "en_title": "Dragon Scales Unfold into Stair Terraces"
+  },
+  {
+    "source": "search",
+    "source_id": "winter ice red",
+    "planned_at": "2027-01-02T21:57:01.394190+08:00",
+    "styles": [
+      "复古点阵抖动"
+    ],
+    "track": "复古点阵抖动",
+    "immersive": false,
+    "style_family": "retro-digital",
+    "creative_device": "visual-pun",
+    "motifs": [
+      "thumb-to-thumb red mitten pair",
+      "seal-shaped ice hole",
+      "two-runner mitten sled",
+      "cream parka skater"
+    ],
+    "market_slot": "seasonal",
+    "medium": "Two-color bitmap illustration with visible checkerboard dithering, rough stepped edges and open binary tone areas.",
+    "audience": "适合冬季想换一点亮红与不喧闹点阵质感的人，也适合喜欢轻巧小反转、愿意反复看细节的壁纸收藏者。",
+    "subject": "Thumb-to-thumb red mitten pairs that read as seals and flip into two-runner sleds, with tiny cream parka skaters.",
+    "setting": "Bright frozen canal between a flat red-brick quay and pale cream snow banks.",
+    "palette": "Vermilion red and ice-blue ink only, open checkerboard dithering, cream paper showing through.",
+    "composition": "Vertical full-bleed panels; quiet pale top quarter; diagonal canal vectors; flat red and ice-blue lower bands.",
+    "story": "Mitten seals glide between skaters, flip into sleds and leave seal-shaped holes; a final caravan flips together into a continuous zigzag ice path.",
+    "creative_hook": "On the frozen canal, every red mitten pair laid thumb-to-thumb reads as a small red seal; flipping the pair turns the same stepped silhouette into a two-runner sled, and every flip leaves a seal-shaped ice hole as its wake.",
+    "layouts": [
+      "centered",
+      "negative-space",
+      "diagonal",
+      "layered",
+      "frame-within-frame",
+      "low-horizon",
+      "radial",
+      "low-horizon",
+      "edge-led"
+    ],
+    "scales": [
+      "medium",
+      "close",
+      "wide",
+      "medium",
+      "macro",
+      "wide",
+      "close",
+      "medium",
+      "wide"
+    ],
+    "identity": "Bright two-ink red-and-ice-blue canal world of thumb-to-thumb mitten seals flipping into sleds, cream parka skaters, seal-shaped ice holes.",
+    "pack_id": "pack-20270102-135920",
+    "title": "红手套冰豹翻橇 (Red Mitten Ice Seals Flip into Sleds)",
+    "theme_name": "红手套冰豹翻橇",
+    "en_title": "Red Mitten Ice Seals Flip into Sleds"
   }
 ]
