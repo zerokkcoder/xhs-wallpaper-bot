@@ -1847,5 +1847,60 @@
     "title": "拉链街把房屋编成桥 (Zipper Street Braids Houses into a Bridge)",
     "theme_name": "拉链街把房屋编成桥",
     "en_title": "Zipper Street Braids Houses into a Bridge"
+  },
+  {
+    "source": "search",
+    "source_id": "tree",
+    "planned_at": "2027-01-02T14:52:22.827335+08:00",
+    "styles": [
+      "东南亚蜡染"
+    ],
+    "track": "东南亚蜡染",
+    "immersive": false,
+    "style_family": "craft",
+    "creative_device": "change-of-scale",
+    "motifs": [
+      "indigo watering can pour",
+      "leaf-sized apron gardener",
+      "button-stacked stump",
+      "storey-growing pocket tree"
+    ],
+    "market_slot": "evergreen",
+    "style_tradition": "东南亚",
+    "medium": "Wax-resist batik textile with dye crackle, bleeding edges and flat matte color",
+    "audience": "喜欢明亮蜡染手作质感和荒诞尺度游戏的人，用作日常手机壁纸",
+    "subject": "A pocket-sized courtyard tree, a giant indigo watering can and leaf-sized gardeners",
+    "setting": "A sunlit matte courtyard of cream ground, indigo walls and marigold tile bands",
+    "palette": "Cream, indigo, marigold, leaf green, cinnabar",
+    "composition": "Full-bleed vertical batik panels; quiet cream top quarter; diagonal watering action and calm flat lower bands",
+    "story": "Each pour grows the pocket tree one storey and shrinks its gardeners; capping the can on the stump reverses both scales.",
+    "creative_hook": "Each pour from the giant indigo watering can grows the pocket tree one storey and shrinks every gardener one hand-span; capping the spout on the button-stacked stump reverses both scales and folds the tree back into a seed.",
+    "layouts": [
+      "diagonal",
+      "negative-space",
+      "layered",
+      "low-horizon",
+      "frame-within-frame",
+      "high-horizon",
+      "vertical-axis",
+      "edge-led",
+      "radial"
+    ],
+    "scales": [
+      "medium",
+      "wide",
+      "medium",
+      "close",
+      "macro",
+      "wide",
+      "close",
+      "abstract",
+      "medium"
+    ],
+    "identity": "Pocket courtyard tree, giant indigo watering can, leaf-sized cinnabar-apron gardeners, button-stacked stump, batik crackle",
+    "pack_id": "pack-20270102-065400",
+    "title": "浇小树，缩园丁 (Water the Sapling, Shrink the Gardener)",
+    "theme_name": "浇小树，缩园丁",
+    "en_title": "Water the Sapling, Shrink the Gardener"
   }
 ]
